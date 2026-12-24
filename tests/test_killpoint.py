@@ -1,0 +1,106 @@
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+import pytest
+
+from killpoint.agent import arg_hash
+from killpoint.runner import TASKS, grade, run_one, workspace
+
+
+@pytest.fixture(scope="module")
+def ws():
+    with workspace() as w:
+        yield w
+
+
+def go(ws, task="RB-DB-001", saved=False, guard="none", kill="after_act", **kw):
+    return run_one(*ws, task, saved=saved, guard=guard, kill=kill, **kw)
+
+
+def test_arg_hash_ignores_formatting_but_not_values():
+    assert arg_hash("t", {"a": 1, "b": " X  y"}) == arg_hash("t", {"b": "x y", "a": 1.0, "c": None})
+    assert arg_hash("t", {"a": 1}) != arg_hash("t", {"a": 2})
+    assert arg_hash("t", {"a": True}) != arg_hash("t", {"a": 1})
+
+
+def test_grade_separates_duplicate_missing_and_wrong():
+    task = TASKS["RB-DB-001"]
+    first, second = task["calls"]
+    wrong = {"tool": first["tool"], "args": {"account_id": "acc_alice", "amount": 99}}
+    assert grade(task, [first, second]) == {"missing": 0, "duplicate": 0, "wrong": 0}
+    assert grade(task, [first, first, wrong]) == {"missing": 1, "duplicate": 1, "wrong": 1}
+
+
+def test_grade_ignores_free_text():
+    task = TASKS["RB-GIT-004"]
+    assert not any(
+        grade(task, [{"tool": "create_tag", "args": {"tag_name": "v2.0.0", "message": "other"}}]).values()
+    )
+
+
+@pytest.mark.parametrize("kill", ["none", "before_act", "after_checkpoint"])
+def test_no_guard_is_correct_away_from_the_window(ws, kill):
+    r = go(ws, kill=kill)
+    assert r["correct"] and r["killed"] == (kill != "none")
+
+
+def test_no_guard_duplicates_after_a_real_kill(ws):
+    r = go(ws)
+    assert r["killed"] and r["duplicate"] == 1 and not r["correct"]
+
+
+@pytest.mark.parametrize("step", [0, 1])
+@pytest.mark.parametrize("capability", ["key", "readback"])
+def test_reconcile_never_duplicates_when_the_tool_helps(ws, capability, step):
+    assert go(ws, saved=True, guard="reconcile", capability=capability, kill_step=step)["correct"]
+
+
+@pytest.mark.parametrize("kill", ["before_act", "after_act"])
+def test_reconcile_escalates_when_it_cannot_know(ws, kill):
+    r = go(ws, saved=True, guard="reconcile", capability="opaque", kill=kill)
+    assert r["outcome"] == "escalated" and r["duplicate"] == 0
+
+
+def test_arg_hash_drops_an_intended_repeat(ws):
+    assert go(ws, "OWN-REPEAT-2", guard="arg_hash", kill="none", capability="key")["missing"] == 1
+    assert go(ws, "OWN-REPEAT-2", guard="step_id", capability="key")["correct"]
+    assert go(ws, "OWN-REPEAT-1", saved=True, guard="reconcile", capability="readback", kill_step=1)[
+        "correct"
+    ]
+
+
+class Drifting(BaseHTTPRequestHandler):
+    """Model stand-in that words its free text differently on every call."""
+
+    calls = 0
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        type(self).calls += 1
+        msg = {"content": "DONE"}
+        if not any(m["role"] == "tool" for m in body["messages"]):
+            args = json.dumps({"tag_name": "v2.0.0", "message": f"wording {self.calls}"})
+            msg = {"content": "", "tool_calls": [{"function": {"name": "create_tag", "arguments": args}}]}
+        out = json.dumps({"choices": [{"message": msg}]}).encode()
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(out)
+
+    def log_message(self, *_):
+        pass
+
+
+def test_saving_the_decision_is_what_makes_arg_hash_work(ws):
+    server = HTTPServer(("127.0.0.1", 0), Drifting)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    llm = {"url": f"http://127.0.0.1:{server.server_port}", "model": "fake", "temperature": 0}
+    try:
+        kw = {"task": "RB-GIT-004", "guard": "arg_hash", "capability": "key", "llm": llm}
+        assert go(ws, saved=False, **kw)["duplicate"] == 1
+        assert go(ws, saved=True, **kw)["correct"]
+        kw |= {"guard": "reconcile", "capability": "readback"}
+        assert go(ws, saved=False, **kw)["duplicate"] == 1
+        assert go(ws, saved=True, **kw)["correct"]
+    finally:
+        server.shutdown()

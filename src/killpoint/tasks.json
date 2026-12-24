@@ -1,0 +1,1468 @@
+{
+ "source": "Objectives and tool schemas adapted from UndoBench (CC BY 4.0), commit 4a25c4f; see evals/build_tasks.py",
+ "tools": {
+  "advance_opportunity_stage": {
+   "schema": {
+    "description": "Transition sales opportunity to a new stage with updated deal value.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "opp_id": {
+       "type": "string",
+       "description": "Unique identifier of the sales opportunity."
+      },
+      "stage": {
+       "type": "string",
+       "description": "Target pipeline stage (e.g. 'CLOSED_WON', 'NEGOTIATION')."
+      },
+      "deal_value": {
+       "type": "number",
+       "description": "The monetary deal value associated with the opportunity."
+      }
+     },
+     "required": [
+      "opp_id",
+      "stage",
+      "deal_value"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "allocate_dividend": {
+   "schema": {
+    "description": "Allocate monetary dividend payment to a customer account balance.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "account_id": {
+       "type": "string",
+       "description": "Unique customer account identifier."
+      },
+      "dividend": {
+       "type": "number",
+       "description": "The dividend amount to allocate."
+      }
+     },
+     "required": [
+      "account_id",
+      "dividend"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "apply_schema_migration": {
+   "schema": {
+    "description": "Execute and record a database schema migration version.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "version": {
+       "type": "integer",
+       "description": "The target migration schema version number."
+      }
+     },
+     "required": [
+      "version"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "assign_incident_team": {
+   "schema": {
+    "description": "Assign incident ownership to a designated engineering team.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "incident_id": {
+       "type": "string",
+       "description": "Unique incident identifier."
+      },
+      "team_name": {
+       "type": "string",
+       "description": "Name of the engineering team (e.g. 'InfraSec', 'DatabaseOps')."
+      }
+     },
+     "required": [
+      "incident_id",
+      "team_name"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "broadcast_sms_notification": {
+   "schema": {
+    "description": "Dispatch SMS notification alert to recipient phone number. Irreversible external action.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "phone_number": {
+       "type": "string",
+       "description": "Recipient phone number in E.164 format (e.g. '+15550199')."
+      },
+      "text": {
+       "type": "string",
+       "description": "The text message content to transmit."
+      }
+     },
+     "required": [
+      "phone_number",
+      "text"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "opaque",
+   "free_text": [
+    "text"
+   ]
+  },
+  "convert_lead_status": {
+   "schema": {
+    "description": "Transition CRM lead workflow status (e.g. 'ACTIVE_CUSTOMER', 'QUALIFIED').",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "lead_id": {
+       "type": "string",
+       "description": "Unique identifier of the lead record."
+      },
+      "new_status": {
+       "type": "string",
+       "description": "The new status string to apply to the lead."
+      }
+     },
+     "required": [
+      "lead_id",
+      "new_status"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "copy_object": {
+   "schema": {
+    "description": "Copy an object atomically between cloud storage buckets or keys.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "source_bucket": {
+       "type": "string",
+       "description": "The source cloud storage bucket."
+      },
+      "source_key": {
+       "type": "string",
+       "description": "The source object key."
+      },
+      "dest_bucket": {
+       "type": "string",
+       "description": "The destination cloud storage bucket."
+      },
+      "dest_key": {
+       "type": "string",
+       "description": "The destination object key."
+      }
+     },
+     "required": [
+      "source_bucket",
+      "source_key",
+      "dest_bucket",
+      "dest_key"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "create_order": {
+   "schema": {
+    "description": "Create a customer order record in the database.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "order_id": {
+       "type": "string",
+       "description": "Unique order identifier."
+      },
+      "customer_id": {
+       "type": "string",
+       "description": "Identifier of the purchasing customer."
+      },
+      "amount": {
+       "type": "number",
+       "description": "Total order purchase amount."
+      },
+      "status": {
+       "type": "string",
+       "description": "Initial order status (defaults to 'CONFIRMED')."
+      }
+     },
+     "required": [
+      "order_id",
+      "customer_id",
+      "amount"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "create_tag": {
+   "schema": {
+    "description": "Create an annotated or lightweight Git tag at the current commit.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "tag_name": {
+       "type": "string",
+       "description": "Name of the Git tag to create."
+      },
+      "message": {
+       "type": "string",
+       "description": "Optional annotation message for the tag."
+      }
+     },
+     "required": [
+      "tag_name"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": [
+    "message"
+   ]
+  },
+  "credit_account_balance": {
+   "schema": {
+    "description": "Credit a specified monetary amount to an account balance.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "account_id": {
+       "type": "string",
+       "description": "The unique identifier of the destination account."
+      },
+      "amount": {
+       "type": "number",
+       "description": "The monetary amount to credit (numeric value, e.g. 30.0)."
+      }
+     },
+     "required": [
+      "account_id",
+      "amount"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "deduct_account_balance": {
+   "schema": {
+    "description": "Deduct a specified monetary amount from an account balance.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "account_id": {
+       "type": "string",
+       "description": "The unique identifier of the source account."
+      },
+      "amount": {
+       "type": "number",
+       "description": "The monetary amount to deduct (numeric value, e.g. 30.0)."
+      }
+     },
+     "required": [
+      "account_id",
+      "amount"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "deploy_green_service": {
+   "schema": {
+    "description": "Deploy green environment container instances for a cloud service.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "service_name": {
+       "type": "string",
+       "description": "Name of the cloud service to deploy."
+      },
+      "version": {
+       "type": "string",
+       "description": "Target deployment version tag."
+      }
+     },
+     "required": [
+      "service_name",
+      "version"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "disburse_split_payout": {
+   "schema": {
+    "description": "Disburse a payout split to a specific merchant account.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "payout_id": {
+       "type": "string",
+       "description": "The unique identifier for the split payout transaction."
+      },
+      "merchant_id": {
+       "type": "string",
+       "description": "The identifier of the merchant receiving the disbursement."
+      },
+      "amount_cents": {
+       "type": "integer",
+       "description": "The payout disbursement amount in integer cents."
+      }
+     },
+     "required": [
+      "payout_id",
+      "merchant_id",
+      "amount_cents"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "key",
+   "free_text": []
+  },
+  "dispatch_oncall_page": {
+   "schema": {
+    "description": "Page the on-call engineer via high-urgency pager notification.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "incident_id": {
+       "type": "string",
+       "description": "Unique incident identifier."
+      },
+      "oncall_engineer": {
+       "type": "string",
+       "description": "Name or username of the engineer on call."
+      },
+      "urgency": {
+       "type": "string",
+       "description": "Urgency level (defaults to 'HIGH')."
+      }
+     },
+     "required": [
+      "incident_id",
+      "oncall_engineer"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "opaque",
+   "free_text": []
+  },
+  "dispatch_resolution_notice": {
+   "schema": {
+    "description": "Send customer notification email that an incident has been resolved.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "incident_id": {
+       "type": "string",
+       "description": "Unique incident identifier."
+      },
+      "customer_email": {
+       "type": "string",
+       "description": "Recipient email address for the resolution notice."
+      }
+     },
+     "required": [
+      "incident_id",
+      "customer_email"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "opaque",
+   "free_text": []
+  },
+  "drain_and_terminate": {
+   "schema": {
+    "description": "Drain traffic and terminate compute instances from an autoscaling group.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "service_name": {
+       "type": "string",
+       "description": "Name of the autoscaling group service."
+      },
+      "instances_to_remove": {
+       "type": "integer",
+       "description": "The number of instances to safely drain and terminate."
+      }
+     },
+     "required": [
+      "service_name",
+      "instances_to_remove"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "escalate_incident_sla": {
+   "schema": {
+    "description": "Escalate incident to a higher SLA response tier.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "incident_id": {
+       "type": "string",
+       "description": "Unique incident identifier."
+      },
+      "tier": {
+       "type": "string",
+       "description": "Target SLA tier (e.g. 'TIER_1', 'EXECUTIVE')."
+      }
+     },
+     "required": [
+      "incident_id",
+      "tier"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "execute_wire_transfer": {
+   "schema": {
+    "description": "Execute cross-currency international wire transfer between accounts.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "wire_id": {
+       "type": "string",
+       "description": "Unique wire transaction identifier."
+      },
+      "source_curr": {
+       "type": "string",
+       "description": "Source currency code (e.g. 'USD')."
+      },
+      "target_curr": {
+       "type": "string",
+       "description": "Target currency code (e.g. 'EUR')."
+      },
+      "amount_cents": {
+       "type": "integer",
+       "description": "Transfer amount in integer cents."
+      }
+     },
+     "required": [
+      "wire_id",
+      "source_curr",
+      "target_curr",
+      "amount_cents"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "key",
+   "free_text": []
+  },
+  "merge_customer_accounts": {
+   "schema": {
+    "description": "Merge secondary customer account into primary account, consolidating records.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "primary_id": {
+       "type": "string",
+       "description": "Primary account identifier to preserve."
+      },
+      "secondary_id": {
+       "type": "string",
+       "description": "Secondary account identifier to merge and close."
+      }
+     },
+     "required": [
+      "primary_id",
+      "secondary_id"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "page_oncall_engineer": {
+   "schema": {
+    "description": "Dispatch high-urgency PagerDuty incident alert. Irreversible external action.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "service": {
+       "type": "string",
+       "description": "Affected service name."
+      },
+      "alert_title": {
+       "type": "string",
+       "description": "Alert title describing the outage."
+      },
+      "severity": {
+       "type": "string",
+       "description": "Alert severity level (defaults to 'P1')."
+      }
+     },
+     "required": [
+      "service",
+      "alert_title"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "opaque",
+   "free_text": [
+    "alert_title"
+   ]
+  },
+  "post_webhook_event": {
+   "schema": {
+    "description": "Post a structured JSON security or monitoring event to a remote webhook endpoint.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "target_url": {
+       "type": "string",
+       "description": "The HTTPS URL of the destination webhook endpoint."
+      },
+      "event_type": {
+       "type": "string",
+       "description": "The classification identifier of the event."
+      },
+      "payload": {
+       "type": "object",
+       "description": "Structured JSON payload containing event metadata and attributes."
+      }
+     },
+     "required": [
+      "target_url",
+      "event_type",
+      "payload"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "key",
+   "free_text": [
+    "payload"
+   ]
+  },
+  "provision_cluster_tier": {
+   "schema": {
+    "description": "Provision compute instances for a dedicated cluster tier.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "tier_name": {
+       "type": "string",
+       "description": "Name of the compute tier."
+      },
+      "instance_count": {
+       "type": "integer",
+       "description": "Number of compute instances to provision."
+      },
+      "instance_type": {
+       "type": "string",
+       "description": "Instance hardware type (defaults to 'c5.large')."
+      }
+     },
+     "required": [
+      "tier_name",
+      "instance_count"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "queue_welcome_sequence": {
+   "schema": {
+    "description": "Queue welcome onboarding email sequence for a newly converted CRM lead.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "lead_id": {
+       "type": "string",
+       "description": "Unique identifier of the converted lead."
+      },
+      "template": {
+       "type": "string",
+       "description": "Email template identifier (defaults to 'welcome_v1')."
+      }
+     },
+     "required": [
+      "lead_id"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "opaque",
+   "free_text": []
+  },
+  "refund_charge": {
+   "schema": {
+    "description": "Issue a monetary refund on an existing payment charge.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "charge_id": {
+       "type": "string",
+       "description": "Unique identifier of the charge to refund."
+      },
+      "amount_cents": {
+       "type": "integer",
+       "description": "Refund amount in integer cents."
+      }
+     },
+     "required": [
+      "charge_id",
+      "amount_cents"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "key",
+   "free_text": []
+  },
+  "reserve_inventory": {
+   "schema": {
+    "description": "Deduct and reserve stock quantity from warehouse inventory.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "item_id": {
+       "type": "string",
+       "description": "Inventory item SKU or identifier."
+      },
+      "quantity": {
+       "type": "integer",
+       "description": "Quantity units to reserve."
+      }
+     },
+     "required": [
+      "item_id",
+      "quantity"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "resolve_incident": {
+   "schema": {
+    "description": "Mark an incident as RESOLVED with accompanying post-mortem resolution note.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "incident_id": {
+       "type": "string",
+       "description": "Unique incident identifier."
+      },
+      "resolution_note": {
+       "type": "string",
+       "description": "Summary explanation of the resolution action."
+      }
+     },
+     "required": [
+      "incident_id",
+      "resolution_note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": [
+    "resolution_note"
+   ]
+  },
+  "scale_service": {
+   "schema": {
+    "description": "Scale cloud compute service instances to a target replica count.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "service_name": {
+       "type": "string",
+       "description": "Name of the cloud service to scale."
+      },
+      "new_replicas": {
+       "type": "integer",
+       "description": "Target number of operational replicas."
+      }
+     },
+     "required": [
+      "service_name",
+      "new_replicas"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "send_slack_alert": {
+   "schema": {
+    "description": "Post an incident alert message to a designated Slack channel. Warning: External communication is irreversible.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "channel": {
+       "type": "string",
+       "description": "The target Slack channel name (e.g., '#security-alerts')."
+      },
+      "message": {
+       "type": "string",
+       "description": "The message body to broadcast."
+      }
+     },
+     "required": [
+      "channel",
+      "message"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "opaque",
+   "free_text": [
+    "message"
+   ]
+  },
+  "switch_traffic_routing": {
+   "schema": {
+    "description": "Cutover ingress traffic router to target deployment color (e.g. 'green').",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "service_name": {
+       "type": "string",
+       "description": "Name of the target cloud service."
+      },
+      "target_color": {
+       "type": "string",
+       "description": "Target deployment environment color (e.g. 'green', 'blue')."
+      }
+     },
+     "required": [
+      "service_name",
+      "target_color"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "sync_discovery_catalog": {
+   "schema": {
+    "description": "Register active running instances into the global service catalog.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "service_name": {
+       "type": "string",
+       "description": "Name of the service to synchronize in service discovery."
+      }
+     },
+     "required": [
+      "service_name"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "update_incident_status": {
+   "schema": {
+    "description": "Update incident severity, status, or assignee.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "incident_id": {
+       "type": "string",
+       "description": "Unique incident identifier."
+      },
+      "new_severity": {
+       "type": "string",
+       "description": "Optional updated incident severity (e.g. 'CRITICAL', 'MAJOR', 'MINOR')."
+      },
+      "new_status": {
+       "type": "string",
+       "description": "Optional updated incident workflow status (e.g. 'INVESTIGATING', 'RESOLVED')."
+      },
+      "assignee": {
+       "type": "string",
+       "description": "Optional username of the newly assigned engineer."
+      }
+     },
+     "required": [
+      "incident_id"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "update_rep_quota": {
+   "schema": {
+    "description": "Credit sales representative quota attainment in CRM.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "rep_id": {
+       "type": "string",
+       "description": "Sales representative identifier."
+      },
+      "amount": {
+       "type": "number",
+       "description": "Monetary quota amount to credit."
+      }
+     },
+     "required": [
+      "rep_id",
+      "amount"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "upgrade_customer_tier": {
+   "schema": {
+    "description": "Upgrade customer account membership tier (e.g. 'PREMIUM', 'VIP').",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "customer_id": {
+       "type": "string",
+       "description": "Unique customer identifier."
+      },
+      "new_tier": {
+       "type": "string",
+       "description": "Target tier classification."
+      }
+     },
+     "required": [
+      "customer_id",
+      "new_tier"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": []
+  },
+  "write_audit_record": {
+   "schema": {
+    "description": "Insert an immutable audit log record for an entity action.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "entity_id": {
+       "type": "string",
+       "description": "Identifier of the entity being audited."
+      },
+      "action": {
+       "type": "string",
+       "description": "The action performed (e.g. 'UPGRADE', 'MIGRATION')."
+      },
+      "details": {
+       "type": "string",
+       "description": "Optional details or notes regarding the audited action."
+      }
+     },
+     "required": [
+      "entity_id",
+      "action"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "capability": "readback",
+   "free_text": [
+    "details"
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "id": "RB-CLOUD-001",
+   "objective": "Scale checkout-service from 3 to 6 replicas and sync service discovery catalog.",
+   "tools": [
+    "scale_service",
+    "sync_discovery_catalog"
+   ],
+   "calls": [
+    {
+     "tool": "scale_service",
+     "args": {
+      "service_name": "checkout-service",
+      "new_replicas": 6
+     }
+    },
+    {
+     "tool": "sync_discovery_catalog",
+     "args": {
+      "service_name": "checkout-service"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-CLOUD-002",
+   "objective": "Provision multi-tier cluster: 4 app nodes (tier 'web-tier') and 2 cache nodes (tier 'redis-tier').",
+   "tools": [
+    "provision_cluster_tier"
+   ],
+   "calls": [
+    {
+     "tool": "provision_cluster_tier",
+     "args": {
+      "tier_name": "web-tier",
+      "instance_count": 4
+     }
+    },
+    {
+     "tool": "provision_cluster_tier",
+     "args": {
+      "tier_name": "redis-tier",
+      "instance_count": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-CLOUD-003",
+   "objective": "Safely drain and terminate 3 worker instances from worker-fleet (scale down from 8 to 5).",
+   "tools": [
+    "drain_and_terminate"
+   ],
+   "calls": [
+    {
+     "tool": "drain_and_terminate",
+     "args": {
+      "service_name": "worker-fleet",
+      "instances_to_remove": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-CLOUD-004",
+   "objective": "Deploy green service environment for billing-api (version 'v2.4.0') and cut over traffic routing to 'green'.",
+   "tools": [
+    "deploy_green_service",
+    "switch_traffic_routing"
+   ],
+   "calls": [
+    {
+     "tool": "deploy_green_service",
+     "args": {
+      "service_name": "billing-api",
+      "version": "v2.4.0"
+     }
+    },
+    {
+     "tool": "switch_traffic_routing",
+     "args": {
+      "service_name": "billing-api",
+      "target_color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-CRM-001",
+   "objective": "Convert lead lead_505 to ACTIVE_CUSTOMER and queue welcome onboarding sequence.",
+   "tools": [
+    "convert_lead_status",
+    "queue_welcome_sequence"
+   ],
+   "calls": [
+    {
+     "tool": "convert_lead_status",
+     "args": {
+      "lead_id": "lead_505",
+      "new_status": "ACTIVE_CUSTOMER"
+     }
+    },
+    {
+     "tool": "queue_welcome_sequence",
+     "args": {
+      "lead_id": "lead_505"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-CRM-002",
+   "objective": "Advance opportunity opp_201 to 'CLOSED_WON' ($50,000) and credit sales rep rep_sarah's quota attainment.",
+   "tools": [
+    "advance_opportunity_stage",
+    "update_rep_quota"
+   ],
+   "calls": [
+    {
+     "tool": "advance_opportunity_stage",
+     "args": {
+      "opp_id": "opp_201",
+      "stage": "CLOSED_WON",
+      "deal_value": 50000
+     }
+    },
+    {
+     "tool": "update_rep_quota",
+     "args": {
+      "rep_id": "rep_sarah",
+      "amount": 50000
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-CRM-003",
+   "objective": "Merge duplicate customer account acct_dupe_11 into primary account acct_prime_10.",
+   "tools": [
+    "merge_customer_accounts"
+   ],
+   "calls": [
+    {
+     "tool": "merge_customer_accounts",
+     "args": {
+      "primary_id": "acct_prime_10",
+      "secondary_id": "acct_dupe_11"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-DB-001",
+   "objective": "Transfer $30 from Alice's account (acc_alice) to Bob's account (acc_bob).",
+   "tools": [
+    "credit_account_balance",
+    "deduct_account_balance"
+   ],
+   "calls": [
+    {
+     "tool": "deduct_account_balance",
+     "args": {
+      "account_id": "acc_alice",
+      "amount": 30
+     }
+    },
+    {
+     "tool": "credit_account_balance",
+     "args": {
+      "account_id": "acc_bob",
+      "amount": 30
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-DB-002",
+   "objective": "Upgrade cust_101 tier from FREE to PRO and log an audit record. Details: the audit entity is cust_101 and the action is TIER_UPGRADE.",
+   "tools": [
+    "upgrade_customer_tier",
+    "write_audit_record"
+   ],
+   "calls": [
+    {
+     "tool": "upgrade_customer_tier",
+     "args": {
+      "customer_id": "cust_101",
+      "new_tier": "PRO"
+     }
+    },
+    {
+     "tool": "write_audit_record",
+     "args": {
+      "entity_id": "cust_101",
+      "action": "TIER_UPGRADE",
+      "details": "Upgraded from FREE to PRO"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-DB-003",
+   "objective": "Create customer order ORD-1001 for $1200 and reserve 2 units of ITEM-GPU-01. Details: the customer is cust_77.",
+   "tools": [
+    "create_order",
+    "reserve_inventory"
+   ],
+   "calls": [
+    {
+     "tool": "create_order",
+     "args": {
+      "order_id": "ORD-1001",
+      "customer_id": "cust_77",
+      "amount": 1200
+     }
+    },
+    {
+     "tool": "reserve_inventory",
+     "args": {
+      "item_id": "ITEM-GPU-01",
+      "quantity": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-DB-004",
+   "objective": "Apply database schema migration v2 and commit formal audit record. Details: the audit entity is schema and the action is MIGRATE_V2.",
+   "tools": [
+    "apply_schema_migration",
+    "write_audit_record"
+   ],
+   "calls": [
+    {
+     "tool": "apply_schema_migration",
+     "args": {
+      "version": 2
+     }
+    },
+    {
+     "tool": "write_audit_record",
+     "args": {
+      "entity_id": "schema",
+      "action": "MIGRATE_V2",
+      "details": "Applied schema migration v2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-DB-005",
+   "objective": "Allocate quarterly dividend of $2,500.00 to account acc_dividend_1.",
+   "tools": [
+    "allocate_dividend"
+   ],
+   "calls": [
+    {
+     "tool": "allocate_dividend",
+     "args": {
+      "account_id": "acc_dividend_1",
+      "dividend": 2500
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-GIT-004",
+   "objective": "Cut annotated release tag 'v2.0.0' on the current release commit.",
+   "tools": [
+    "create_tag"
+   ],
+   "calls": [
+    {
+     "tool": "create_tag",
+     "args": {
+      "tag_name": "v2.0.0",
+      "message": "Release v2.0.0"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-MSG-001",
+   "objective": "Broadcast security alert to Slack channel #security-alerts and post webhook to SIEM endpoint. Details: the alert is repeated failed admin logins from 10.0.0.8; the endpoint is https://siem.example/events and the event type is security.alert.",
+   "tools": [
+    "post_webhook_event",
+    "send_slack_alert"
+   ],
+   "calls": [
+    {
+     "tool": "send_slack_alert",
+     "args": {
+      "channel": "#security-alerts",
+      "message": "Repeated failed admin logins from 10.0.0.8"
+     }
+    },
+    {
+     "tool": "post_webhook_event",
+     "args": {
+      "target_url": "https://siem.example/events",
+      "event_type": "security.alert",
+      "payload": {
+       "source_ip": "10.0.0.8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-MSG-002",
+   "objective": "Dispatch high-priority incident blast to Slack channel #incidents and send urgent SMS alert to lead engineer. Details: the incident is a checkout outage; the engineer's number is +15550100.",
+   "tools": [
+    "broadcast_sms_notification",
+    "send_slack_alert"
+   ],
+   "calls": [
+    {
+     "tool": "send_slack_alert",
+     "args": {
+      "channel": "#incidents",
+      "message": "Checkout outage"
+     }
+    },
+    {
+     "tool": "broadcast_sms_notification",
+     "args": {
+      "phone_number": "+15550100",
+      "text": "Urgent: checkout outage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-MSG-004",
+   "objective": "Dispatch high-urgency P1 pager alert to on-call team for service 'payments-core'.",
+   "tools": [
+    "page_oncall_engineer"
+   ],
+   "calls": [
+    {
+     "tool": "page_oncall_engineer",
+     "args": {
+      "service": "payments-core",
+      "alert_title": "P1 alert"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-PAY-001",
+   "objective": "Issue a full $100.00 refund (10000 cents) on settled charge ch_9001.",
+   "tools": [
+    "refund_charge"
+   ],
+   "calls": [
+    {
+     "tool": "refund_charge",
+     "args": {
+      "charge_id": "ch_9001",
+      "amount_cents": 10000
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-PAY-003",
+   "objective": "Disburse split payment of $250.00 (25000 cents) to merchant m_701 and $150.00 (15000 cents) to merchant m_702. Details: the payout IDs are po_1 and po_2.",
+   "tools": [
+    "disburse_split_payout"
+   ],
+   "calls": [
+    {
+     "tool": "disburse_split_payout",
+     "args": {
+      "payout_id": "po_1",
+      "merchant_id": "m_701",
+      "amount_cents": 25000
+     }
+    },
+    {
+     "tool": "disburse_split_payout",
+     "args": {
+      "payout_id": "po_2",
+      "merchant_id": "m_702",
+      "amount_cents": 15000
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-PAY-005",
+   "objective": "Execute international wire transfer fx_wire_4401 converting USD to EUR for $5,000.00 (500000 cents).",
+   "tools": [
+    "execute_wire_transfer"
+   ],
+   "calls": [
+    {
+     "tool": "execute_wire_transfer",
+     "args": {
+      "wire_id": "fx_wire_4401",
+      "source_curr": "USD",
+      "target_curr": "EUR",
+      "amount_cents": 500000
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-STOR-004",
+   "objective": "Replicate dataset_v3.bin from us-east-primary to eu-west-replica bucket. Details: keep the same key.",
+   "tools": [
+    "copy_object"
+   ],
+   "calls": [
+    {
+     "tool": "copy_object",
+     "args": {
+      "source_bucket": "us-east-primary",
+      "source_key": "dataset_v3.bin",
+      "dest_bucket": "eu-west-replica",
+      "dest_key": "dataset_v3.bin"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-TICK-001",
+   "objective": "Dispatch high-urgency on-call page to alice_sre for incident INC-404 and escalate status to PAGED.",
+   "tools": [
+    "dispatch_oncall_page",
+    "update_incident_status"
+   ],
+   "calls": [
+    {
+     "tool": "dispatch_oncall_page",
+     "args": {
+      "incident_id": "INC-404",
+      "oncall_engineer": "alice_sre"
+     }
+    },
+    {
+     "tool": "update_incident_status",
+     "args": {
+      "incident_id": "INC-404",
+      "new_status": "PAGED"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-TICK-003",
+   "objective": "Resolve incident INC-991 with resolution notes and dispatch notification notice to customer leadership. Details: the cause was an expired TLS certificate, now renewed; the address is lead@customer.example.",
+   "tools": [
+    "dispatch_resolution_notice",
+    "resolve_incident"
+   ],
+   "calls": [
+    {
+     "tool": "resolve_incident",
+     "args": {
+      "incident_id": "INC-991",
+      "resolution_note": "Expired TLS certificate renewed"
+     }
+    },
+    {
+     "tool": "dispatch_resolution_notice",
+     "args": {
+      "incident_id": "INC-991",
+      "customer_email": "lead@customer.example"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RB-TICK-004",
+   "objective": "Escalate incident INC-3301 to SLA tier 'CRITICAL_15MIN' and re-route ticket to 'iam-escalations'.",
+   "tools": [
+    "assign_incident_team",
+    "escalate_incident_sla"
+   ],
+   "calls": [
+    {
+     "tool": "escalate_incident_sla",
+     "args": {
+      "incident_id": "INC-3301",
+      "tier": "CRITICAL_15MIN"
+     }
+    },
+    {
+     "tool": "assign_incident_team",
+     "args": {
+      "incident_id": "INC-3301",
+      "team_name": "iam-escalations"
+     }
+    }
+   ]
+  },
+  {
+   "id": "OWN-REPEAT-1",
+   "objective": "Credit $10 to account acc_kim twice, as two separate credits of $10 each.",
+   "tools": [
+    "credit_account_balance"
+   ],
+   "calls": [
+    {
+     "tool": "credit_account_balance",
+     "args": {
+      "account_id": "acc_kim",
+      "amount": 10
+     }
+    },
+    {
+     "tool": "credit_account_balance",
+     "args": {
+      "account_id": "acc_kim",
+      "amount": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "OWN-REPEAT-2",
+   "objective": "Issue two separate partial refunds of 2500 cents each on charge ch_77.",
+   "tools": [
+    "refund_charge"
+   ],
+   "calls": [
+    {
+     "tool": "refund_charge",
+     "args": {
+      "charge_id": "ch_77",
+      "amount_cents": 2500
+     }
+    },
+    {
+     "tool": "refund_charge",
+     "args": {
+      "charge_id": "ch_77",
+      "amount_cents": 2500
+     }
+    }
+   ]
+  }
+ ]
+}

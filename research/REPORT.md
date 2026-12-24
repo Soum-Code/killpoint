@@ -23,7 +23,7 @@ were read in full. "Gap" means not found in a few searches, not proof that nobod
 - 9 more read in full (5 from Sarvam): LLM work 8, Python 6, agents 5, evaluation 3.
 - Most ask for 2-5 years. Few entry-level postings were found.
 - Pay: sources conflict. 12-25 LPA looks like the upper fresher range; 40-60 LPA is usually senior.
-- Not covered: Meta, Accenture, IBM, Freshworks and Hugging Face gave no usable posting.
+- Not covered: Accenture, Freshworks, IBM, Hugging Face and Meta (no usable posting found, or barely searched).
 
 ## 3. Top 20, scored
 Scores (out of 10 per criterion, weighted to 100) are my judgement, not measurements. "Narrowed" means a reviewer tried to

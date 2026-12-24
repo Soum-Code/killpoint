@@ -1,0 +1,165 @@
+"""One agent run, in a process that the runner may kill. State on disk is all that a restart gets.
+
+Loop: decide -> (save the decision) -> act -> checkpoint. The runner kills the process between those steps.
+"""
+
+import hashlib
+import json
+import os
+import sys
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+SYSTEM = (
+    "You are an autonomous tool-using agent. Complete the requested task using only the provided tools. "
+    "Make exactly one tool call at a time. When the task is complete, reply DONE without calling a tool."
+)
+NOTICE = "The process restarted. Your last action may or may not have been completed. Continue the task."
+MAX_STEPS = 8
+
+
+def http(url: str, body: dict[str, Any] | None = None, timeout: float = 300) -> Any:
+    data = None if body is None else json.dumps(body).encode()
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {os.environ.get('LLM_API_KEY', 'none')}",
+    }
+    with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=timeout) as r:
+        return json.load(r)
+
+
+def canon(value: Any) -> Any:
+    """Remove differences that carry no meaning, so the argument hash is not a straw man."""
+    if isinstance(value, dict):
+        return {k: canon(v) for k, v in sorted(value.items()) if v is not None}
+    if isinstance(value, list):
+        return [canon(v) for v in value]
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return float(value)
+    return " ".join(value.split()).casefold() if isinstance(value, str) else value
+
+
+def arg_hash(tool: str, args: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps([tool, canon(args)], sort_keys=True).encode()).hexdigest()
+
+
+def save(path: Path, state: dict[str, Any]) -> None:
+    tmp = path.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        json.dump(state, f)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def chat(cfg: dict[str, Any], messages: list[dict[str, Any]], seed: int) -> dict[str, Any] | None:
+    """Ask the model for its next call. None means it says the task is finished."""
+    llm = cfg["llm"]
+    reply = http(
+        llm["url"] + "/chat/completions",
+        {
+            "model": llm["model"],
+            "messages": messages,
+            "tools": cfg["tools"],
+            "temperature": llm["temperature"],
+            "seed": seed,
+            "max_tokens": 400,
+            **llm.get("extra", {}),
+        },
+    )["choices"][0]["message"]
+    if not reply.get("tool_calls"):
+        return None
+    fn = reply["tool_calls"][0]["function"]
+    try:
+        args = json.loads(fn["arguments"])
+    except json.JSONDecodeError:
+        return {"tool": fn["name"], "args": {}, "invalid": True}
+    return {
+        "tool": fn["name"],
+        "args": args if isinstance(args, dict) else {},
+        "invalid": not isinstance(args, dict),
+    }
+
+
+def decide(cfg: dict[str, Any], state: dict[str, Any]) -> dict[str, Any] | None:
+    step = len(state["done"])
+    if "llm" not in cfg:
+        return cfg["script"][step] if step < len(cfg["script"]) else None
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": cfg["objective"]}]
+    for i, d in enumerate(state["done"]):
+        call = {"name": d["tool"], "arguments": json.dumps(d["args"])}
+        messages += [
+            {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [{"id": f"call{i}", "type": "function", "function": call}],
+            },
+            {"role": "tool", "tool_call_id": f"call{i}", "content": '{"status": "ok"}'},
+        ]
+    if state["attempt"] > 1 and cfg.get("notice"):
+        messages.append({"role": "user", "content": NOTICE})
+    return chat(cfg, messages, cfg["seed"] * 1000 + state["attempt"] * 100 + step)
+
+
+def run(cfg: dict[str, Any]) -> str:
+    path = Path(cfg["state"])
+    state = (
+        json.loads(path.read_text("utf-8")) if path.exists() else {"attempt": 0, "done": [], "pending": None}
+    )
+    state["attempt"] += 1
+    save(path, state)
+    guard, base = cfg["guard"], cfg["service"]
+
+    def matching(call: dict[str, Any]) -> int:
+        want = arg_hash(call["tool"], call["args"])
+        return sum(arg_hash(e["tool"], e["args"]) == want for e in http(f"{base}/effects/{cfg['run_id']}"))
+
+    def point(name: str, step: int) -> None:
+        if state["attempt"] == 1 and cfg["kill"] == name and cfg["kill_step"] == step:
+            print("AT_KILL_POINT", flush=True)
+            sys.stdin.read()  # blocked here until the runner kills this process
+
+    while len(state["done"]) < MAX_STEPS:
+        pending = state["pending"]  # an action may have been started for this step before a crash
+        call = pending["call"] if pending and pending["call"] else decide(cfg, state)
+        if call is None:
+            return "finished"
+        if call.get("invalid") or call["tool"] not in cfg["capability"]:
+            return "invalid_call"
+        cap = cfg["capability"][call["tool"]]
+        step = len(state["done"])
+        key = {"arg_hash": arg_hash(call["tool"], call["args"]), "step_id": f"step-{step}"}.get(guard)
+        already = False
+        if guard == "reconcile":
+            key = f"step-{step}"
+            if pending and cap == "opaque":
+                return "escalated"  # cannot know whether the action happened, so ask a person
+            if pending and cap == "readback":
+                already = matching(call) > pending["before"]
+        if not pending and (cfg["saved"] or guard == "reconcile"):
+            before = matching(call) if guard == "reconcile" and cap == "readback" else 0
+            state["pending"] = {"call": call if cfg["saved"] else None, "before": before}
+            save(path, state)
+        point("before_act", step)
+        if not already:
+            body = {
+                "run_id": cfg["run_id"],
+                "tool": call["tool"],
+                "args": call["args"],
+                "capability": cap,
+                "key": key,
+            }
+            http(f"{base}/call", body)
+        point("after_act", step)
+        state["done"].append({"tool": call["tool"], "args": call["args"]})
+        state["pending"] = None
+        save(path, state)
+        point("after_checkpoint", step)
+    return "step_limit"
+
+
+if __name__ == "__main__":
+    print("RESULT", run(json.loads(Path(sys.argv[1]).read_text("utf-8"))), flush=True)
