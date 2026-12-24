@@ -47,7 +47,11 @@ Scripted matrix and tests: any laptop CPU and CI. Live arm: free Kaggle T4 (logi
 Linux kernel. Other Docker containers on the author's laptop are unrelated: never stop them.
 
 ## Changes made while building, before the full live run
-- Two models from the start (Qwen2.5 7B and Llama 3.1 8B, 4-bit, on Ollama), one per T4, not one with a fallback.
+- Two models, one per T4: Qwen2.5 7B, and the first of Llama 3.1 8B, Mistral Nemo 12B, Granite 3.3 8B and Hermes 3 8B
+  that passes the no-crash gate. Set after a 4-task pilot in which Llama got 1 of 4 no-crash runs right.
+- Pilot findings that changed the harness: the restart notice was repeated before every later decision, which made
+  models loop and inflated duplicates, so it now appears once; numbers sent as text are converted by the schema.
+  Pilot numbers are discarded.
 - Added a notice arm: the restarted model is told that its last action may or may not have completed. Without the
   notice, a restart sends the very same request, so greedy decoding has little reason to change its answer.
 - Dropped the "during compensation" kill. PAY-002 needs a charge ID from an earlier result, which the tools do not

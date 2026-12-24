@@ -13,7 +13,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
-MODELS = ("qwen2.5:7b-instruct", "llama3.1:8b-instruct-q4_K_M")
+# One list per GPU. The first model in a list that passes the no-crash gate is used.
+MODELS = (["qwen2.5:7b-instruct"], ["llama3.1:8b", "mistral-nemo:12b", "granite3.3:8b", "hermes3:8b"])
 SCRIPT = """
 import base64, io, os, subprocess, sys, time, urllib.request, zipfile
 os.makedirs("/tmp/kp", exist_ok=True)
@@ -23,7 +24,7 @@ sh("nvidia-smi -L; (apt-get update -qq && apt-get install -y -qq zstd) >/dev/nul
 sh("curl -fsSL https://ollama.com/install.sh | sh > /tmp/install.log 2>&1 || (tail -20 /tmp/install.log; exit 1)")
 sh("ollama --version; " + sys.executable + " -m pip install -q fastapi uvicorn")
 jobs = []
-for i, model in enumerate({models}):
+for i, names in enumerate({models}):
     port = 11434 + i
     env = dict(os.environ, OLLAMA_HOST=f"127.0.0.1:{{port}}", CUDA_VISIBLE_DEVICES=str(i), OLLAMA_NUM_PARALLEL="4",
                OLLAMA_CONTEXT_LENGTH="4096", OLLAMA_KEEP_ALIVE="-1", PYTHONPATH="/tmp/kp/src")
@@ -33,9 +34,10 @@ for i, model in enumerate({models}):
             urllib.request.urlopen(f"http://127.0.0.1:{{port}}", timeout=2); break
         except OSError:
             time.sleep(1)
-    subprocess.run(["ollama", "pull", model], env=env, check=True, stderr=subprocess.DEVNULL)
+    for name in names:
+        subprocess.run(["ollama", "pull", name], env=env, check=True, stderr=subprocess.DEVNULL)
     subprocess.run(["ollama", "list"], env=env)
-    jobs.append(subprocess.Popen([sys.executable, "/tmp/kp/evals/live.py", f"http://127.0.0.1:{{port}}/v1", model,
+    jobs.append(subprocess.Popen([sys.executable, "/tmp/kp/evals/live.py", f"http://127.0.0.1:{{port}}/v1", ",".join(names),
                                   "/kaggle/working/live", "{seeds}", "4", "{limit}"], env=env))
 sys.exit(max(p.wait() for p in jobs))
 """

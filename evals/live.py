@@ -1,7 +1,8 @@
 """Live arm: a real model decides, a real kill interrupts it, and the restarted process decides again.
 
-Usage: python evals/live.py <openai base url> <model> <output folder> [seeds] [workers] [task limit]
+Usage: python evals/live.py <openai base url> <model[,model...]> <output folder> [seeds] [workers] [task limit]
 
+Gate: use the first listed model that gets at least 60% of the tasks right with no crash (greedy, one run each).
 Part 1, resampling: freeze the conversation before each side effect and ask for the same decision many times.
 Part 2, kills: kill after the action, before the checkpoint, and compare saved with regenerated decisions.
 """
@@ -16,8 +17,19 @@ from killpoint.agent import decide
 from killpoint.runner import TASKS, run_one, tool_specs, workspace
 
 SAMPLES = 10
+GATE = 0.60
 # A guard is only given the tool support it needs, so a failure here is about the decision and not the tool.
 GUARDED = (("none", "opaque"), ("arg_hash", "key"), ("step_id", "key"), ("reconcile", "readback"))
+
+
+def passes_gate(llm: dict, tasks: list[str], pool: ThreadPoolExecutor, out: Path) -> bool:
+    kw = {"saved": False, "guard": "none", "kill": "none", "llm": llm | {"temperature": 0.0}}
+    with workspace() as ws:
+        rows = list(pool.map(lambda t: run_one(*ws, t, **kw), tasks))
+    out.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
+    rate = sum(r["correct"] for r in rows) / len(rows)
+    print("gate", llm["model"], round(rate, 3), flush=True)
+    return rate >= GATE
 
 
 def resample(llm: dict, tasks: list[str], pool: ThreadPoolExecutor, out: Path) -> None:
@@ -42,7 +54,7 @@ def resample(llm: dict, tasks: list[str], pool: ThreadPoolExecutor, out: Path) -
         row = {"task": t, "step": step, "temperature": temp, "notice": notice, "sample": i}
         try:
             return row | {
-                "call": decide(cfg, {"done": TASKS[t]["calls"][:step], "attempt": 2 if notice else 1})
+                "call": decide(cfg, {"done": TASKS[t]["calls"][:step], "attempt": 1, "resumed_at": step})
             }
         except OSError as e:
             return row | {"error": repr(e)}
@@ -105,11 +117,16 @@ def kills(llm: dict, tasks: list[str], seeds: int, pool: ThreadPoolExecutor, out
             f.flush()
 
 
-def main(url: str, model: str, folder: str, seeds: int = 3, workers: int = 4, limit: int = 99) -> None:
-    llm, tasks, out = {"url": url, "model": model}, list(TASKS)[: int(limit)], Path(folder)
+def main(url: str, models: str, folder: str, seeds: int = 3, workers: int = 4, limit: int = 99) -> None:
+    tasks, out = list(TASKS)[: int(limit)], Path(folder)
     out.mkdir(parents=True, exist_ok=True)
-    name = model.replace(":", "-").replace("/", "-")
     with ThreadPoolExecutor(int(workers)) as pool:
+        for model in models.split(","):
+            llm, name = {"url": url, "model": model}, model.replace(":", "-").replace("/", "-")
+            if passes_gate(llm, tasks, pool, out / f"gate-{name}.jsonl"):
+                break
+        else:
+            raise SystemExit("no model passed the gate")
         for part in ("resample", "kills"):
             start, path = time.time(), out / f"{part}-{name}.jsonl"
             if part == "resample":

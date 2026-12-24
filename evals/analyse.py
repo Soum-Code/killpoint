@@ -105,9 +105,17 @@ def kills(rows: list[dict]) -> dict:
         }
         arms: dict[tuple, dict[tuple, dict]] = defaultdict(dict)
         for r in rows:
-            if r["kill"] != "none" and "error" not in r and r["temperature"] == temp:
-                assert r["killed"] or r["outcome"] != "finished" or not ok.get((r["task"], temp, r["seed"]))
+            if (
+                r["kill"] == "none"
+                or "error" in r
+                or r["temperature"] != temp
+                or not ok.get((r["task"], temp, r["seed"]))
+            ):
+                continue
+            if r["killed"]:
                 arms[r["guard"], r["saved"], r["notice"]][r["task"], r["seed"]] = r
+            else:
+                out["never_reached_kill_point"] += 1
         for (guard, saved, notice), cell in sorted(arms.items()):
             res = {}
             for metric in ("duplicate", "missing", "wrong", "correct"):

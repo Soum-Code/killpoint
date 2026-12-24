@@ -3,6 +3,7 @@
 Loop: decide -> (save the decision) -> act -> checkpoint. The runner kills the process between those steps.
 """
 
+import contextlib
 import hashlib
 import json
 import os
@@ -55,6 +56,19 @@ def save(path: Path, state: dict[str, Any]) -> None:
     os.replace(tmp, path)
 
 
+def coerce(tools: list[dict[str, Any]], name: str, args: dict[str, Any]) -> dict[str, Any]:
+    """Turn "4" into 4 where the schema asks for a number, as most tool gateways do."""
+    schema = next(
+        (t["function"]["parameters"]["properties"] for t in tools if t["function"]["name"] == name), {}
+    )
+    out = dict(args)
+    for k, v in args.items():
+        if isinstance(v, str) and schema.get(k, {}).get("type") in ("integer", "number"):
+            with contextlib.suppress(ValueError):
+                out[k] = float(v)
+    return out
+
+
 def chat(cfg: dict[str, Any], messages: list[dict[str, Any]], seed: int) -> dict[str, Any] | None:
     """Ask the model for its next call. None means it says the task is finished."""
     llm = cfg["llm"]
@@ -76,12 +90,10 @@ def chat(cfg: dict[str, Any], messages: list[dict[str, Any]], seed: int) -> dict
     try:
         args = json.loads(fn["arguments"])
     except json.JSONDecodeError:
+        args = None
+    if not isinstance(args, dict):
         return {"tool": fn["name"], "args": {}, "invalid": True}
-    return {
-        "tool": fn["name"],
-        "args": args if isinstance(args, dict) else {},
-        "invalid": not isinstance(args, dict),
-    }
+    return {"tool": fn["name"], "args": coerce(cfg["tools"], fn["name"], args)}
 
 
 def decide(cfg: dict[str, Any], state: dict[str, Any]) -> dict[str, Any] | None:
@@ -89,7 +101,12 @@ def decide(cfg: dict[str, Any], state: dict[str, Any]) -> dict[str, Any] | None:
     if "llm" not in cfg:
         return cfg["script"][step] if step < len(cfg["script"]) else None
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": cfg["objective"]}]
+    # The notice stays where the crash happened. Repeating it later would keep telling the model that its newest
+    # action may have failed, which makes it loop.
+    notice_at = state.get("resumed_at") if cfg.get("notice") else None
     for i, d in enumerate(state["done"]):
+        if i == notice_at:
+            messages.append({"role": "user", "content": NOTICE})
         call = {"name": d["tool"], "arguments": json.dumps(d["args"])}
         messages += [
             {
@@ -99,7 +116,7 @@ def decide(cfg: dict[str, Any], state: dict[str, Any]) -> dict[str, Any] | None:
             },
             {"role": "tool", "tool_call_id": f"call{i}", "content": '{"status": "ok"}'},
         ]
-    if state["attempt"] > 1 and cfg.get("notice"):
+    if step == notice_at:
         messages.append({"role": "user", "content": NOTICE})
     return chat(cfg, messages, cfg["seed"] * 1000 + state["attempt"] * 100 + step)
 
@@ -110,6 +127,8 @@ def run(cfg: dict[str, Any]) -> str:
         json.loads(path.read_text("utf-8")) if path.exists() else {"attempt": 0, "done": [], "pending": None}
     )
     state["attempt"] += 1
+    if state["attempt"] > 1:
+        state["resumed_at"] = len(state["done"])
     save(path, state)
     guard, base = cfg["guard"], cfg["service"]
 

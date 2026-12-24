@@ -4,8 +4,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from killpoint.agent import arg_hash
-from killpoint.runner import TASKS, grade, run_one, workspace
+from killpoint import agent
+from killpoint.agent import NOTICE, arg_hash, coerce
+from killpoint.runner import TASKS, grade, run_one, tool_specs, workspace
 
 
 @pytest.fixture(scope="module")
@@ -68,6 +69,24 @@ def test_arg_hash_drops_an_intended_repeat(ws):
     assert go(ws, "OWN-REPEAT-1", saved=True, guard="reconcile", capability="readback", kill_step=1)[
         "correct"
     ]
+
+
+@pytest.mark.parametrize("done", [1, 2])
+def test_the_restart_notice_appears_once_where_the_crash_was(monkeypatch, done):
+    monkeypatch.setattr(agent, "chat", lambda _cfg, messages, _seed: messages)
+    call = {"tool": "t", "args": {}}
+    cfg = {"llm": {}, "objective": "o", "notice": True, "seed": 0}
+    messages = agent.decide(cfg, {"done": [call] * done, "attempt": 2, "resumed_at": 1})
+    assert [i for i, m in enumerate(messages) if m["content"] == NOTICE] == [
+        4
+    ]  # after system, user, call, result
+
+
+def test_numbers_sent_as_text_follow_the_schema():
+    tools = tool_specs(TASKS["RB-CLOUD-001"])
+    args = {"service_name": "7", "new_replicas": "6"}
+    assert coerce(tools, "scale_service", args) == {"service_name": "7", "new_replicas": 6}
+    assert coerce(tools, "scale_service", {"new_replicas": "six"}) == {"new_replicas": "six"}
 
 
 class Drifting(BaseHTTPRequestHandler):
