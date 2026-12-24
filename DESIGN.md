@@ -1,0 +1,50 @@
+# killpoint: design
+
+## Question
+An AI agent is killed after a tool acted but before that was recorded. On restart its model must decide again.
+Which duplicate-prevention methods then fail, how often, and does saving the decision first fix it?
+
+## What is not new (do not claim it)
+- Killing real processes and reconciling afterwards: arXiv 2611.23353, 2608.03836.
+- That regenerated calls can defeat content-derived or model-supplied keys: ACRFence (2603.20625), 2611.31554,
+  Rubicon (Zenodo 23362959, 29 of 66 recoveries regenerated the key).
+- Lost-acknowledgement behaviour of models: UndoBench, Limbo (2609.29095).
+
+## What this measures
+Not found in the papers above, from partial reading (absence is not proven):
+1. saved versus regenerated decision as a controlled factor, after a real kill, on the same tasks;
+2. which argument fields change, split into structured fields (ids, amounts, enums) and free text;
+3. greedy decoding versus one preset temperature (0.7), both always reported.
+
+## Parts
+- `service.py`: FastAPI tool service in its own process with an SQLite effect ledger. It outlives the agent.
+  A tool is `key` (accepts an idempotency key), `readback` (state can be queried) or `opaque` (neither).
+- `agent.py`: separate process. Loop: decide, optionally save the decision, act, [kill point], checkpoint.
+- `runner.py`: starts both, waits until the agent reports that it reached the kill point and is blocked there,
+  kills it for real (`Popen.kill`: SIGKILL on Linux, TerminateProcess on Windows), restarts it, grades.
+- `tasks.json`: UndoBench objectives and tool schemas (CC BY 4.0 / Apache-2.0, commit 4a25c4f). Expected calls are
+  written by hand from the objectives. UndoBench's own sandboxes are in-memory, so they are not used.
+- Drivers: scripted (control) and an OpenAI-compatible chat endpoint (live model).
+
+## Policies
+naive | arg_hash (canonicalised) | step_id | saved_decision + step_id | saved_decision + readback, escalate if opaque
+
+## Kill points
+none (control) | before_act | after_act (before checkpoint) | after_checkpoint | during compensation (scripted only)
+
+## Rules set before any result
+- Run the scripted matrix first; report it as pass/fail per task, with no confidence intervals.
+- Naive replay must duplicate at `after_act`, or the harness is wrong.
+- Gate for the live arm: at least 60% of no-crash runs correct. Otherwise try one other model, then publish scripted only.
+- Main live comparison: same model, saved minus regenerated, only on runs whose no-crash control is correct.
+  Bootstrap over tasks.
+- Resampling study: freeze the context before each side-effecting call, sample the call many times, compare fields.
+- Always count escalations separately, so a policy cannot win by always escalating.
+- Report null results. No "first", no "exactly-once" claims. No UI, Kubernetes or multi-agent parts.
+
+## Where it runs
+Scripted matrix and tests: any laptop CPU and CI. Live arm: free Kaggle T4 (login works), whole harness inside the
+Linux kernel. Other Docker containers on the author's laptop are unrelated: never stop them.
+
+## Status
+See `git log`. Order: core and tests, scripted matrix, Kaggle live arm, review, README, CI.
