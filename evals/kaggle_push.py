@@ -39,7 +39,7 @@ for i, names in enumerate({models}):
     subprocess.run(["ollama", "list"], env=env)
     jobs.append(subprocess.Popen([sys.executable, "/tmp/kp/evals/live.py", f"http://127.0.0.1:{{port}}/v1", ",".join(names),
                                   "/kaggle/working/live", "{seeds}", "4", "{limit}"], env=env))
-sys.exit(max(p.wait() for p in jobs))
+sys.exit(any([p.wait() for p in jobs]))
 """
 
 

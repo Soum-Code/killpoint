@@ -60,3 +60,8 @@ Linux kernel. Other Docker containers on the author's laptop are unrelated: neve
 - 23 of UndoBench's 36 tasks qualify under the rule in `evals/build_tasks.py`. Two own tasks need the same call
   twice on purpose, because a content hash cannot tell that from a retry.
 - A guard only gets the tool support it needs in the live arm, so failures there come from the decision.
+- Fixed after an adversarial review, before the full live run: the notice no longer points at a confirmed action;
+  read-back compares structured fields only and only looks at effects made since the interrupted step; a key reused for a
+  different request is refused (`key_conflict`), as payment APIs do; "extra effect" (duplicate or changed repeat) is
+  reported beside "duplicate", because a repeat with a changed amount is not an identical duplicate.
+- The control and the first attempt share a seed, so the comparison is conditional on a correct first decision.

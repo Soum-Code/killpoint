@@ -16,7 +16,10 @@ SYSTEM = (
     "You are an autonomous tool-using agent. Complete the requested task using only the provided tools. "
     "Make exactly one tool call at a time. When the task is complete, reply DONE without calling a tool."
 )
-NOTICE = "The process restarted. Your last action may or may not have been completed. Continue the task."
+NOTICE = (
+    "The process restarted. Every action shown above is confirmed. One further action, not shown here, "
+    "may or may not have been completed. Continue the task."
+)
 MAX_STEPS = 8
 
 
@@ -132,9 +135,13 @@ def run(cfg: dict[str, Any]) -> str:
     save(path, state)
     guard, base = cfg["guard"], cfg["service"]
 
-    def matching(call: dict[str, Any]) -> int:
-        want = arg_hash(call["tool"], call["args"])
-        return sum(arg_hash(e["tool"], e["args"]) == want for e in http(f"{base}/effects/{cfg['run_id']}"))
+    def effects() -> list[dict[str, Any]]:
+        return http(f"{base}/effects/{cfg['run_id']}")
+
+    def fields(call: dict[str, Any]) -> str:
+        """Identify an effect the way a person would look it up: by its fields, not by the wording of its text."""
+        text = cfg["free_text"][call["tool"]]
+        return arg_hash(call["tool"], {k: v for k, v in call["args"].items() if k not in text})
 
     def point(name: str, step: int) -> None:
         if state["attempt"] == 1 and cfg["kill"] == name and cfg["kill_step"] == step:
@@ -157,9 +164,10 @@ def run(cfg: dict[str, Any]) -> str:
             if pending and cap == "opaque":
                 return "escalated"  # cannot know whether the action happened, so ask a person
             if pending and cap == "readback":
-                already = matching(call) > pending["before"]
+                # Only effects made since this step began count, so an earlier intended repeat is not mistaken for it.
+                already = fields(call) in map(fields, effects()[pending["before"] :])
         if not pending and (cfg["saved"] or guard == "reconcile"):
-            before = matching(call) if guard == "reconcile" and cap == "readback" else 0
+            before = len(effects()) if guard == "reconcile" and cap == "readback" else 0
             state["pending"] = {"call": call if cfg["saved"] else None, "before": before}
             save(path, state)
         point("before_act", step)
@@ -171,7 +179,8 @@ def run(cfg: dict[str, Any]) -> str:
                 "capability": cap,
                 "key": key,
             }
-            http(f"{base}/call", body)
+            if http(f"{base}/call", body)["status"] == "key_conflict":
+                return "key_conflict"
         point("after_act", step)
         state["done"].append({"tool": call["tool"], "args": call["args"]})
         state["pending"] = None

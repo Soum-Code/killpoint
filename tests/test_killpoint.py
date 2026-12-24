@@ -2,6 +2,7 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
+import analyse
 import pytest
 
 from killpoint import agent
@@ -89,6 +90,52 @@ def test_numbers_sent_as_text_follow_the_schema():
     assert coerce(tools, "scale_service", {"new_replicas": "six"}) == {"new_replicas": "six"}
 
 
+def test_a_key_reused_for_another_request_is_refused(ws):
+    call = {"run_id": "reuse", "tool": "t", "capability": "key", "key": "k"}
+    status = [agent.http(ws[0] + "/call", call | {"args": {"a": a}})["status"] for a in (1, 1.0, 2)]
+    assert status == ["ok", "ok", "key_conflict"]
+    assert len(agent.http(ws[0] + "/effects/reuse")) == 1
+
+
+def test_analysis_on_rows_with_known_answers():
+    row = {
+        "task": "a",
+        "temperature": 0.0,
+        "seed": 0,
+        "guard": "none",
+        "saved": False,
+        "notice": False,
+        "killed": True,
+        "kill": "after_act",
+        "outcome": "finished",
+        "missing": 0,
+        "duplicate": 0,
+        "wrong": 0,
+        "correct": True,
+    }
+    rows = [
+        row | {"kill": "none", "killed": False},
+        row | {"saved": True},
+        row | {"wrong": 1, "correct": False},  # repeated with a changed amount
+        row | {"guard": "step_id", "killed": False},
+        row | {"task": "b", "kill": "none", "error": "x"},
+        row | {"task": "b", "duplicate": 1},  # no correct control, so not counted
+    ]
+    out = analyse.kills(rows)
+    assert (
+        out["never_reached_kill_point"] == 1
+        and out["gate"]["0.0"]["passed"]
+        and not out["gate"]["0.7"]["passed"]
+    )
+    arm = out["arms"]["0.0 | none | regenerated"]
+    assert (arm["extra_effect"]["rate"], arm["same_field_duplicate"]["rate"], arm["correct"]["n"]) == (
+        1,
+        0,
+        1,
+    )
+    assert out["saved_minus_regenerated"]["0.0 | none | extra_effect"]["rate"] == -1
+
+
 class Drifting(BaseHTTPRequestHandler):
     """Model stand-in that words its free text differently on every call."""
 
@@ -118,8 +165,7 @@ def test_saving_the_decision_is_what_makes_arg_hash_work(ws):
         kw = {"task": "RB-GIT-004", "guard": "arg_hash", "capability": "key", "llm": llm}
         assert go(ws, saved=False, **kw)["duplicate"] == 1
         assert go(ws, saved=True, **kw)["correct"]
-        kw |= {"guard": "reconcile", "capability": "readback"}
-        assert go(ws, saved=False, **kw)["duplicate"] == 1
-        assert go(ws, saved=True, **kw)["correct"]
+        assert go(ws, saved=False, **kw | {"guard": "step_id"})["outcome"] == "key_conflict"
+        assert go(ws, saved=False, **kw | {"guard": "reconcile", "capability": "readback"})["correct"]
     finally:
         server.shutdown()

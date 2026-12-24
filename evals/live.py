@@ -25,7 +25,14 @@ GUARDED = (("none", "opaque"), ("arg_hash", "key"), ("step_id", "key"), ("reconc
 def passes_gate(llm: dict, tasks: list[str], pool: ThreadPoolExecutor, out: Path) -> bool:
     kw = {"saved": False, "guard": "none", "kill": "none", "llm": llm | {"temperature": 0.0}}
     with workspace() as ws:
-        rows = list(pool.map(lambda t: run_one(*ws, t, **kw), tasks))
+
+        def one(t: str) -> dict:
+            try:
+                return run_one(*ws, t, **kw)
+            except (RuntimeError, OSError) as e:
+                return {"task": t, "correct": False, "error": repr(e)}
+
+        rows = list(pool.map(one, tasks))
     out.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     rate = sum(r["correct"] for r in rows) / len(rows)
     print("gate", llm["model"], round(rate, 3), flush=True)

@@ -9,6 +9,8 @@ from typing import Any, Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
+from killpoint.agent import arg_hash
+
 Capability = Literal["key", "readback", "opaque"]
 
 
@@ -45,7 +47,14 @@ def create_app(path: str) -> FastAPI:
                 "INSERT INTO effects (run_id, tool, args, key) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING",
                 (c.run_id, c.tool, json.dumps(c.args, sort_keys=True), key),
             )
-        return {"status": "ok", "replayed": cur.rowcount == 0}
+            if cur.rowcount:
+                return {"status": "ok"}
+            tool, args = db.execute(
+                "SELECT tool, args FROM effects WHERE run_id = ? AND key = ?", (c.run_id, key)
+            ).fetchone()
+        # A key reused for a different request is refused, as payment APIs do, and never silently accepted.
+        same = arg_hash(tool, json.loads(args)) == arg_hash(c.tool, c.args)
+        return {"status": "ok" if same else "key_conflict"}
 
     @app.get("/effects/{run_id}")
     def effects(run_id: str) -> list[dict[str, Any]]:

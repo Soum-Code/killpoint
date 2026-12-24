@@ -114,6 +114,7 @@ def run_one(
         "kill_step": kill_step,
         "seed": seed,
         "notice": notice,
+        "free_text": {n: DATA["tools"][n]["free_text"] for n in task["tools"]},
         "capability": {
             n: DATA["tools"][n]["capability"] if capability == "native" else capability for n in task["tools"]
         },
