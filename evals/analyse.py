@@ -1,0 +1,152 @@
+"""Turn raw live rows into results/live.json and a short table. Written before the full live run.
+
+Usage: python evals/analyse.py <folder with resample-*.jsonl and kills-*.jsonl>
+
+Kill runs count only when the matching no-crash run (same task, temperature and seed) was correct.
+Intervals: 95% percentile bootstrap over tasks, because runs of one task are not independent.
+"""
+
+import json
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+from killpoint.agent import arg_hash, canon
+from killpoint.runner import DATA
+
+OUT = Path(__file__).parents[1] / "results" / "live.json"
+GATE = 0.60
+
+
+def read(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.open(encoding="utf-8")]
+
+
+def interval(by_task: dict[str, list[float]]) -> dict:
+    """Pooled mean with a bootstrap over tasks."""
+    tasks, rng = sorted(by_task), random.Random(0)
+    values = [v for t in tasks for v in by_task[t]]
+    if not values:
+        return {"n": 0, "tasks": 0}
+    means = []
+    for _ in range(2000):
+        pick = [v for t in rng.choices(tasks, k=len(tasks)) for v in by_task[t]]
+        means.append(sum(pick) / len(pick))
+    means.sort()
+    return {
+        "rate": round(sum(values) / len(values), 3),
+        "low": round(means[49], 3),
+        "high": round(means[1949], 3),
+        "n": len(values),
+        "tasks": len(tasks),
+    }
+
+
+def drift(rows: list[dict]) -> dict:
+    """How often two independent answers to the same frozen conversation differ, and in which fields."""
+    groups: dict[tuple, dict[int, dict]] = defaultdict(dict)
+    errors = 0
+    for r in rows:
+        if "error" in r:
+            errors += 1
+        else:
+            groups[r["task"], r["step"], r["temperature"], r["notice"]][r["sample"]] = r["call"]
+    out: dict = {"errors": errors}
+    for temp in (0.0, 0.7):
+        for notice in (False, True):
+            changed, stopped, structured, free = (defaultdict(list) for _ in range(4))
+            for (task, step, t, n), after in groups.items():
+                if (t, n) != (temp, notice):
+                    continue
+                before = groups.get((task, step, temp, False), {})
+                # The first decision never sees the notice. Pairs use different samples, so no answer meets itself.
+                for i in range(0, 10, 2):
+                    a, b = before.get(i, "gone"), after.get(i + 1, "gone")
+                    if a in ("gone", None) or b == "gone" or a.get("invalid"):
+                        continue
+                    stopped[task].append(b is None)
+                    if b is None:
+                        continue
+                    changed[task].append(arg_hash(a["tool"], a["args"]) != arg_hash(b["tool"], b["args"]))
+                    if a["tool"] != b["tool"] or a["tool"] not in DATA["tools"]:
+                        continue
+                    text = set(DATA["tools"][a["tool"]]["free_text"])
+                    for k in set(a["args"]) | set(b["args"]):
+                        (free if k in text else structured)[task].append(
+                            canon(a["args"].get(k)) != canon(b["args"].get(k))
+                        )
+            out[f"temperature {temp}, notice {notice}"] = {
+                "call_changed": interval(changed),
+                "model_stopped": interval(stopped),
+                "structured_field_changed": interval(structured),
+                "free_text_field_changed": interval(free),
+            }
+    return out
+
+
+def kills(rows: list[dict]) -> dict:
+    ok = {
+        (r["task"], r["temperature"], r["seed"]): r.get("correct", False) for r in rows if r["kill"] == "none"
+    }
+    out: dict = {
+        "errors": sum("error" in r for r in rows),
+        "gate": {},
+        "arms": {},
+        "saved_minus_regenerated": {},
+    }
+    for temp in (0.0, 0.7):
+        base = defaultdict(list)
+        for (t, tt, _), good in ok.items():
+            if tt == temp:
+                base[t].append(good)
+        out["gate"][str(temp)] = interval(base) | {
+            "passed": sum(map(sum, base.values())) >= GATE * sum(map(len, base.values()))
+        }
+        arms: dict[tuple, dict[tuple, dict]] = defaultdict(dict)
+        for r in rows:
+            if r["kill"] != "none" and "error" not in r and r["temperature"] == temp and r["killed"]:
+                if ok.get((r["task"], temp, r["seed"])):
+                    arms[r["guard"], r["saved"], r["notice"]][r["task"], r["seed"]] = r
+        for (guard, saved, notice), cell in sorted(arms.items()):
+            res = {}
+            for metric in ("duplicate", "missing", "wrong", "correct"):
+                by = defaultdict(list)
+                for (t, _), r in cell.items():
+                    by[t].append(bool(r[metric]))
+                res[metric] = interval(by)
+            out["arms"][
+                f"{temp} | {guard} | {'saved' if saved else 'regenerated'}{' + notice' if notice else ''}"
+            ] = res
+        for guard in ("none", "arg_hash", "step_id", "reconcile"):
+            for notice in (False, True):
+                a, b, by = arms[guard, True, False], arms[guard, False, notice], defaultdict(list)
+                for k in a.keys() & b.keys():
+                    by[k[0]].append(int(a[k]["correct"]) - int(b[k]["correct"]))
+                name = f"{temp} | {guard}{' + notice' if notice else ''}"
+                out["saved_minus_regenerated"][name] = interval(by)
+    return out
+
+
+def main(folder: Path) -> None:
+    result = {}
+    for path in sorted(folder.glob("kills-*.jsonl")):
+        model = path.stem.removeprefix("kills-")
+        result[model] = {"drift": drift(read(folder / f"resample-{model}.jsonl")), "kills": kills(read(path))}
+    OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
+    show = lambda m: f"{m['rate']:.3f} [{m['low']:.3f}, {m['high']:.3f}] n={m['n']}" if m["n"] else "-"  # noqa: E731
+    for model, r in result.items():
+        print(f"\n## {model}\nerrors {r['drift']['errors']} {r['kills']['errors']}")
+        for k, v in r["drift"].items():
+            if k != "errors":
+                print(k, "\n   ", "\n    ".join(f"{m:26}{show(x)}" for m, x in v.items()))
+        print("gate", {k: (show(v), v["passed"]) for k, v in r["kills"]["gate"].items()})
+        for k, v in r["kills"]["arms"].items():
+            print(f"{k:42} dup {show(v['duplicate']):34} correct {show(v['correct'])}")
+        print("saved minus regenerated, correct:")
+        for k, v in r["kills"]["saved_minus_regenerated"].items():
+            print(f"  {k:28}{show(v)}")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
