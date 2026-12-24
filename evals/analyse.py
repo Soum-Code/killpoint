@@ -105,9 +105,9 @@ def kills(rows: list[dict]) -> dict:
         }
         arms: dict[tuple, dict[tuple, dict]] = defaultdict(dict)
         for r in rows:
-            if r["kill"] != "none" and "error" not in r and r["temperature"] == temp and r["killed"]:
-                if ok.get((r["task"], temp, r["seed"])):
-                    arms[r["guard"], r["saved"], r["notice"]][r["task"], r["seed"]] = r
+            if r["kill"] != "none" and "error" not in r and r["temperature"] == temp:
+                assert r["killed"] or r["outcome"] != "finished" or not ok.get((r["task"], temp, r["seed"]))
+                arms[r["guard"], r["saved"], r["notice"]][r["task"], r["seed"]] = r
         for (guard, saved, notice), cell in sorted(arms.items()):
             res = {}
             for metric in ("duplicate", "missing", "wrong", "correct"):
@@ -134,7 +134,7 @@ def main(folder: Path) -> None:
         model = path.stem.removeprefix("kills-")
         result[model] = {"drift": drift(read(folder / f"resample-{model}.jsonl")), "kills": kills(read(path))}
     OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
-    show = lambda m: f"{m['rate']:.3f} [{m['low']:.3f}, {m['high']:.3f}] n={m['n']}" if m["n"] else "-"  # noqa: E731
+    show = lambda m: f"{m['rate']:.3f} [{m['low']:.3f}, {m['high']:.3f}] n={m['n']}" if m["n"] else "-"
     for model, r in result.items():
         print(f"\n## {model}\nerrors {r['drift']['errors']} {r['kills']['errors']}")
         for k, v in r["drift"].items():

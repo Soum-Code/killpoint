@@ -48,7 +48,9 @@ def main(workers: int) -> None:
         if r["guard"] != "none" and label(r) not in ("correct", "escalated")
     ]
     OUT.write_text(
-        json.dumps({"runs": len(rows), "table": table, "guard_failures": failures}, indent=1) + "\n", "utf-8"
+        json.dumps({"runs": len(rows), "table": table, "guard_failures": failures}, indent=1) + "\n",
+        "utf-8",
+        newline="\n",
     )
     print(len(rows), "runs,", sum(r["killed"] for r in rows), "kills")
     for k, v in table.items():

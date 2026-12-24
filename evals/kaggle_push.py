@@ -19,7 +19,7 @@ import base64, io, os, subprocess, sys, time, urllib.request, zipfile
 os.makedirs("/tmp/kp", exist_ok=True)
 zipfile.ZipFile(io.BytesIO(base64.b64decode("{blob}"))).extractall("/tmp/kp")
 sh = lambda c: subprocess.run(c, shell=True, check=True)
-sh("nvidia-smi -L; apt-get install -y -qq zstd >/dev/null 2>&1 || true")
+sh("nvidia-smi -L; (apt-get update -qq && apt-get install -y -qq zstd) >/dev/null 2>&1")
 sh("curl -fsSL https://ollama.com/install.sh | sh > /tmp/install.log 2>&1 || (tail -20 /tmp/install.log; exit 1)")
 sh("ollama --version; " + sys.executable + " -m pip install -q fastapi uvicorn")
 jobs = []
