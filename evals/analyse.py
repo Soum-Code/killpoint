@@ -9,11 +9,11 @@ Intervals: 95% percentile bootstrap over tasks, because runs of one task are not
 import json
 import random
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from killpoint.agent import arg_hash, canon
-from killpoint.runner import DATA
+from killpoint.runner import DATA, TASKS
 
 OUT = Path(__file__).parents[1] / "results" / "live.json"
 GATE = 0.60
@@ -96,6 +96,15 @@ def drift(rows: list[dict]) -> dict:
     return out
 
 
+def task_type(task: str) -> str:
+    """Split chosen after seeing round 1, so read it as a description and not as a test."""
+    if task.startswith("OWN-REPEAT"):
+        return "same call needed twice"
+    if any(DATA["tools"][c["tool"]]["free_text"] for c in TASKS[task]["calls"]):
+        return "has free text"
+    return "structured only"
+
+
 def kills(rows: list[dict]) -> dict:
     ok = {
         (r["task"], r["temperature"], r["seed"]): r["correct"]
@@ -107,6 +116,7 @@ def kills(rows: list[dict]) -> dict:
         "never_reached_kill_point": 0,
         "gate": {},
         "arms": {},
+        "arms_by_task_type": {},
         "saved_minus_regenerated": {},
     }
     for temp in (0.0, 0.7):
@@ -137,9 +147,14 @@ def kills(rows: list[dict]) -> dict:
                 for (t, _), r in cell.items():
                     by[t].append(metric(r))
                 res[name] = interval(by)
-            out["arms"][
-                f"{temp} | {guard} | {'saved' if saved else 'regenerated'}{' + notice' if notice else ''}"
-            ] = res
+            label = f"{temp} | {guard} | {'saved' if saved else 'regenerated'}{' + notice' if notice else ''}"
+            out["arms"][label] = res
+            split: dict[str, Counter] = defaultdict(Counter)
+            for (t, _), r in cell.items():
+                split[task_type(t)].update(
+                    {"runs": 1} | {name: metric(r) for name, metric in METRICS.items()}
+                )
+            out["arms_by_task_type"][label] = {k: dict(v) for k, v in sorted(split.items())}
         for guard in ("none", "arg_hash", "step_id", "reconcile"):
             for notice in (False, True):
                 a, b = arms[guard, True, False], arms[guard, False, notice]

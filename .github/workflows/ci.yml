@@ -14,6 +14,8 @@ jobs:
           - uv run pytest -q
           # Fails if a guard duplicates an effect where it did not before, using a real SIGKILL.
           - uv run python evals/scripted.py 8 && git diff --exit-code results/scripted.json
+          # Fails if the published live numbers no longer follow from the raw rows.
+          - uv run python evals/analyse.py results/live && git diff --exit-code results/live.json
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7

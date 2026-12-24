@@ -45,7 +45,43 @@ CI repeats all runs on Linux and fails if any count changes.
 
 ## Result 2: a live model decides again
 
-Pending: the full run is queued on a free Kaggle T4. No live numbers are claimed until it finishes.
+If the decision was not saved, the restarted agent asks the model again, and the model may answer differently.
+Qwen2.5 7B ran on a free Kaggle T4: 25 tasks, 3 seeds, 1,800 real kills, no errors. It got every task right without a crash.
+Kills are after the action and before the checkpoint. Each guard gets the tool support it needs. 75 runs per cell.
+
+**Runs with an extra effect** (a duplicate, or a repeat with changed values), then **runs stopped for a person**:
+
+| Guard | Saved decision | Asked again, temp 0 | Asked again, temp 0.7 | Asked again + restart notice, temp 0 / 0.7 |
+|---|---|---|---|---|
+| None | 100% | 100% | 100% | 100% / 100% |
+| Key from a hash of the arguments | **0%** | 0% | **16%** | 20% / 23% |
+| Key from the step number | 0% | 0%, 1% stopped | 0%, 16% stopped | 3%, 15% stopped / 1%, 23% stopped |
+| Reconcile by reading back | 0% at temp 0, 1% at 0.7 | 0% | 3% | 5% / 5% |
+
+- **Reworded text defeats the argument hash.** At temperature 0.7, tasks with a free-text field repeated the action in 12 of
+  21 runs. Tasks with only structured fields did so in 0 of 48. This split was chosen after seeing the data.
+- **Saving the decision before acting fixes it.** With an argument hash at 0.7, saved minus asked again is -16 points
+  (95% interval -29 to -4, bootstrap over tasks).
+- **Telling the model about the restart made things worse.** At temperature 0 the call changed in 1% of paired samples without
+  the notice and in 18% with it. Only one wording was tested.
+- **A step-number key turns most duplicates into stops.** The service refuses a reused key with new content, so the agent is stuck, not wrong.
+- **An argument hash still loses work** when a task needs the same call twice: all 6 such runs per arm, saved or not.
+
+Where saving made no clear difference: at temperature 0 without the notice, and with read-back (the intervals include zero).
+The one extra effect in the saved read-back arm was not a missed crash duplicate: the guard caught that, then the model
+repeated a finished step by itself.
+
+One live run (`RB-CLOUD-003`, temperature 0, read-back, with the notice). The task was to remove 3 instances:
+
+| Ledger | |
+|---|---|
+| drain_and_terminate worker-fleet, 3 | before the crash |
+| drain_and_terminate worker-fleet, **2** | after the restart, so read-back found no match |
+| drain_and_terminate worker-fleet, **1** | 6 instances gone in total |
+
+Four other models failed the no-crash gate of 60% and were not used: Llama 3.1 8B (44%), Hermes 3 8B (36%), Mistral Nemo 12B
+(32%) and Granite 3.3 8B (0%). A second round with larger models is running, so for now this is a **one-model result**.
+All intervals are in [live.json](results/live.json), and the raw rows are in [results/live](results/live). CI recomputes one from the other.
 
 ## Run it
 

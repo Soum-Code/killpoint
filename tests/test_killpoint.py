@@ -99,7 +99,7 @@ def test_a_key_reused_for_another_request_is_refused(ws):
 
 def test_analysis_on_rows_with_known_answers():
     row = {
-        "task": "a",
+        "task": "RB-GIT-004",
         "temperature": 0.0,
         "seed": 0,
         "guard": "none",
@@ -118,8 +118,8 @@ def test_analysis_on_rows_with_known_answers():
         row | {"saved": True},
         row | {"wrong": 1, "correct": False},  # repeated with a changed amount
         row | {"guard": "step_id", "killed": False},
-        row | {"task": "b", "kill": "none", "error": "x"},
-        row | {"task": "b", "duplicate": 1},  # no correct control, so not counted
+        row | {"task": "RB-CLOUD-001", "kill": "none", "error": "x"},
+        row | {"task": "RB-CLOUD-001", "duplicate": 1},  # no correct control, so not counted
     ]
     out = analyse.kills(rows)
     assert (
@@ -134,6 +134,8 @@ def test_analysis_on_rows_with_known_answers():
         1,
     )
     assert out["saved_minus_regenerated"]["0.0 | none | extra_effect"]["rate"] == -1
+    split = out["arms_by_task_type"]["0.0 | none | regenerated"]
+    assert list(split) == ["has free text"] and split["has free text"]["extra_effect"] == 1
 
 
 class Drifting(BaseHTTPRequestHandler):
