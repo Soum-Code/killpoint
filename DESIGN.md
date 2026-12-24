@@ -46,5 +46,13 @@ none (control) | before_act | after_act (before checkpoint) | after_checkpoint |
 Scripted matrix and tests: any laptop CPU and CI. Live arm: free Kaggle T4 (login works), whole harness inside the
 Linux kernel. Other Docker containers on the author's laptop are unrelated: never stop them.
 
-## Status
-See `git log`. Order: core and tests, scripted matrix, Kaggle live arm, review, README, CI.
+## Changes made while building, before the full live run
+- Two models from the start (Qwen2.5 7B and Llama 3.1 8B, 4-bit, on Ollama), one per T4, not one with a fallback.
+- Added a notice arm: the restarted model is told that its last action may or may not have completed. Without the
+  notice, a restart sends the very same request, so greedy decoding has little reason to change its answer.
+- Dropped the "during compensation" kill. PAY-002 needs a charge ID from an earlier result, which the tools do not
+  return. To this harness a compensating call is one more step, and every step is already a kill target.
+- Dropped DBOS. It would test DBOS's own journal, which is the saved-decision arm again, and add a dependency.
+- 23 of UndoBench's 33 listed tasks qualify under the rule in `evals/build_tasks.py`. Two own tasks need the same call
+  twice on purpose, because a content hash cannot tell that from a retry.
+- A guard only gets the tool support it needs in the live arm, so failures there come from the decision.
