@@ -65,3 +65,13 @@ Linux kernel. Other Docker containers on the author's laptop are unrelated: neve
   different request is refused (`key_conflict`), as payment APIs do; "extra effect" (duplicate or changed repeat) is
   reported beside "duplicate", because a repeat with a changed amount is not an identical duplicate.
 - The control and the first attempt share a seed, so the comparison is conditional on a correct first decision.
+
+### Round 2 of the live run, written before it started
+
+In round 1 only `qwen2.5:7b-instruct` passed the no-crash gate (25 of 25 tasks). `llama3.1:8b` got 11, `hermes3:8b` 9,
+`mistral-nemo:12b` 8 and `granite3.3:8b` 0. They mostly stopped before the task was finished. One model is thin evidence,
+so round 2 tries `ministral-3:14b` (then `ministral-3:8b`) from another family and `qwen2.5:14b-instruct` for size.
+
+These were picked after the round 1 results were seen, but whether they are used depends only on the no-crash gate.
+Same tasks, seeds, prompts, code and 60% gate. Every model that passes is reported, whatever it shows. If none passes,
+the result stays a one-model result and says so. There is no round 3.

@@ -1,1940 +1,1264 @@
 {
- "llama3.1-8b-instruct-q4_K_M": {
-  "drift": {
-   "errors": 0,
-   "temperature 0.0, notice False": {
-    "call_changed": {
-     "rate": 0.04,
-     "low": 0.0,
-     "high": 0.15,
-     "n": 25,
-     "tasks": 4
-    },
-    "model_stopped": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 25,
-     "tasks": 4
-    },
-    "structured_field_changed": {
-     "rate": 0.02,
-     "low": 0.0,
-     "high": 0.075,
-     "n": 50,
-     "tasks": 4
-    },
-    "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
-    }
-   },
-   "temperature 0.0, notice True": {
-    "call_changed": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 25,
-     "tasks": 4
-    },
-    "model_stopped": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 25,
-     "tasks": 4
-    },
-    "structured_field_changed": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 50,
-     "tasks": 4
-    },
-    "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
-    }
-   },
-   "temperature 0.7, notice False": {
-    "call_changed": {
-     "rate": 0.4,
-     "low": 0.2,
-     "high": 0.8,
-     "n": 25,
-     "tasks": 4
-    },
-    "model_stopped": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 25,
-     "tasks": 4
-    },
-    "structured_field_changed": {
-     "rate": 0.13,
-     "low": 0.056,
-     "high": 0.3,
-     "n": 46,
-     "tasks": 4
-    },
-    "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
-    }
-   },
-   "temperature 0.7, notice True": {
-    "call_changed": {
-     "rate": 0.32,
-     "low": 0.133,
-     "high": 0.6,
-     "n": 25,
-     "tasks": 4
-    },
-    "model_stopped": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 25,
-     "tasks": 4
-    },
-    "structured_field_changed": {
-     "rate": 0.122,
-     "low": 0.038,
-     "high": 0.25,
-     "n": 49,
-     "tasks": 4
-    },
-    "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
-    }
-   }
-  },
-  "kills": {
-   "errors": 0,
-   "gate": {
-    "0.0": {
-     "rate": 0.25,
-     "low": 0.0,
-     "high": 0.75,
-     "n": 4,
-     "tasks": 4,
-     "passed": false
-    },
-    "0.7": {
-     "rate": 0.25,
-     "low": 0.0,
-     "high": 0.75,
-     "n": 4,
-     "tasks": 4,
-     "passed": false
-    }
-   },
-   "arms": {
-    "0.0 | arg_hash | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | arg_hash | regenerated + notice": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | arg_hash | saved": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | none | regenerated": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | none | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | none | saved": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | reconcile | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | reconcile | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | reconcile | saved": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | step_id | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | step_id | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.0 | step_id | saved": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | arg_hash | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | arg_hash | regenerated + notice": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | arg_hash | saved": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | none | regenerated": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | none | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | none | saved": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | reconcile | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | reconcile | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | reconcile | saved": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | step_id | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | step_id | regenerated + notice": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     }
-    },
-    "0.7 | step_id | saved": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 1,
-      "tasks": 1
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 1,
-      "tasks": 1
-     }
-    }
-   },
-   "saved_minus_regenerated": {
-    "0.0 | none": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | none + notice": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | arg_hash": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | arg_hash + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | step_id": {
-     "rate": -1.0,
-     "low": -1.0,
-     "high": -1.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | step_id + notice": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | reconcile": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.0 | reconcile + notice": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | none": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | none + notice": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | arg_hash": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | arg_hash + notice": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | step_id": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | step_id + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | reconcile": {
-     "rate": 0.0,
-     "low": 0.0,
-     "high": 0.0,
-     "n": 1,
-     "tasks": 1
-    },
-    "0.7 | reconcile + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 1,
-     "tasks": 1
-    }
-   }
-  }
- },
  "qwen2.5-7b-instruct": {
   "drift": {
    "errors": 0,
+   "invalid_calls": 0,
    "temperature 0.0, notice False": {
     "call_changed": {
-     "rate": 0.0,
+     "rate": 0.01,
      "low": 0.0,
-     "high": 0.0,
-     "n": 35,
-     "tasks": 4
+     "high": 0.03,
+     "n": 210,
+     "tasks": 25
     },
     "model_stopped": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 35,
-     "tasks": 4
+     "n": 210,
+     "tasks": 25
     },
     "structured_field_changed": {
+     "rate": 0.005,
+     "low": 0.0,
+     "high": 0.014,
+     "n": 430,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 65,
-     "tasks": 4
-    },
-    "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
+     "n": 45,
+     "tasks": 7
     }
    },
    "temperature 0.0, notice True": {
     "call_changed": {
-     "rate": 0.143,
-     "low": 0.0,
-     "high": 0.375,
-     "n": 35,
-     "tasks": 4
+     "rate": 0.176,
+     "low": 0.065,
+     "high": 0.302,
+     "n": 210,
+     "tasks": 25
     },
     "model_stopped": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 35,
-     "tasks": 4
+     "n": 210,
+     "tasks": 25
     },
     "structured_field_changed": {
-     "rate": 0.071,
+     "rate": 0.014,
      "low": 0.0,
-     "high": 0.167,
-     "n": 70,
-     "tasks": 4
+     "high": 0.038,
+     "n": 435,
+     "tasks": 25
     },
     "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
+     "rate": 0.689,
+     "low": 0.4,
+     "high": 0.92,
+     "n": 45,
+     "tasks": 7
     }
    },
    "temperature 0.7, notice False": {
     "call_changed": {
-     "rate": 0.086,
-     "low": 0.0,
-     "high": 0.225,
-     "n": 35,
-     "tasks": 4
+     "rate": 0.176,
+     "low": 0.07,
+     "high": 0.303,
+     "n": 210,
+     "tasks": 25
     },
     "model_stopped": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 35,
-     "tasks": 4
+     "n": 210,
+     "tasks": 25
     },
     "structured_field_changed": {
-     "rate": 0.043,
+     "rate": 0.007,
      "low": 0.0,
-     "high": 0.103,
-     "n": 69,
-     "tasks": 4
+     "high": 0.018,
+     "n": 428,
+     "tasks": 25
     },
     "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
+     "rate": 0.75,
+     "low": 0.55,
+     "high": 0.907,
+     "n": 44,
+     "tasks": 7
     }
    },
    "temperature 0.7, notice True": {
     "call_changed": {
-     "rate": 0.114,
-     "low": 0.0,
-     "high": 0.3,
-     "n": 35,
-     "tasks": 4
+     "rate": 0.238,
+     "low": 0.111,
+     "high": 0.38,
+     "n": 210,
+     "tasks": 25
     },
     "model_stopped": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 35,
-     "tasks": 4
+     "n": 210,
+     "tasks": 25
     },
     "structured_field_changed": {
-     "rate": 0.057,
+     "rate": 0.019,
      "low": 0.0,
-     "high": 0.133,
-     "n": 70,
-     "tasks": 4
+     "high": 0.046,
+     "n": 432,
+     "tasks": 25
     },
     "free_text_field_changed": {
-     "n": 0,
-     "tasks": 0
+     "rate": 0.929,
+     "low": 0.86,
+     "high": 1.0,
+     "n": 42,
+     "tasks": 7
     }
    }
   },
   "kills": {
    "errors": 0,
+   "never_reached_kill_point": 0,
    "gate": {
     "0.0": {
      "rate": 1.0,
      "low": 1.0,
      "high": 1.0,
-     "n": 4,
-     "tasks": 4,
+     "n": 75,
+     "tasks": 25,
      "passed": true
     },
     "0.7": {
      "rate": 1.0,
      "low": 1.0,
      "high": 1.0,
-     "n": 4,
-     "tasks": 4,
+     "n": 75,
+     "tasks": 25,
      "passed": true
     }
    },
    "arms": {
     "0.0 | arg_hash | regenerated": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.92,
+      "low": 0.8,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | arg_hash | regenerated + notice": {
-     "duplicate": {
-      "rate": 0.25,
-      "low": 0.0,
-      "high": 0.75,
-      "n": 4,
-      "tasks": 4
+     "correct": {
+      "rate": 0.72,
+      "low": 0.56,
+      "high": 0.867,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.2,
+      "low": 0.08,
+      "high": 0.333,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.16,
+      "low": 0.053,
+      "high": 0.28,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
-      "rate": 0.0,
+      "rate": 0.08,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | arg_hash | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.92,
+      "low": 0.8,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | none | regenerated": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 1.0,
       "low": 1.0,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | none | regenerated + notice": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 1.0,
       "low": 1.0,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | none | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 1.0,
       "low": 1.0,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | reconcile | regenerated": {
-     "duplicate": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | reconcile | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
+     "correct": {
+      "rate": 0.947,
+      "low": 0.867,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.053,
+      "low": 0.0,
+      "high": 0.133,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.027,
+      "low": 0.0,
+      "high": 0.08,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | reconcile | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | step_id | regenerated": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.987,
+      "low": 0.96,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
-      "rate": 0.0,
+      "rate": 0.013,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.04,
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
-      "rate": 0.0,
+     "stopped_for_a_person": {
+      "rate": 0.013,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.04,
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | step_id | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+     "correct": {
+      "rate": 0.827,
+      "low": 0.693,
+      "high": 0.933,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.027,
+      "low": 0.0,
+      "high": 0.08,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
-      "rate": 0.0,
+      "rate": 0.08,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.187,
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+     "stopped_for_a_person": {
+      "rate": 0.147,
+      "low": 0.04,
+      "high": 0.28,
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.0 | step_id | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | arg_hash | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+     "correct": {
+      "rate": 0.76,
+      "low": 0.6,
+      "high": 0.893,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.16,
+      "low": 0.04,
+      "high": 0.293,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.16,
+      "low": 0.04,
+      "high": 0.293,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | arg_hash | regenerated + notice": {
-     "duplicate": {
-      "rate": 0.25,
-      "low": 0.0,
-      "high": 0.75,
-      "n": 4,
-      "tasks": 4
+     "correct": {
+      "rate": 0.693,
+      "low": 0.533,
+      "high": 0.84,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.227,
+      "low": 0.093,
+      "high": 0.373,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.227,
+      "low": 0.093,
+      "high": 0.373,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
-      "rate": 0.0,
+      "rate": 0.08,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | arg_hash | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.92,
+      "low": 0.8,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | none | regenerated": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 1.0,
       "low": 1.0,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | none | regenerated + notice": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 1.0,
       "low": 1.0,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | none | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 1.0,
       "low": 1.0,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | reconcile | regenerated": {
-     "duplicate": {
-      "rate": 0.0,
+     "correct": {
+      "rate": 0.973,
+      "low": 0.933,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.027,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.067,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.027,
+      "low": 0.0,
+      "high": 0.067,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | reconcile | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
+     "correct": {
+      "rate": 0.947,
+      "low": 0.88,
       "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.053,
+      "low": 0.0,
+      "high": 0.12,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.053,
+      "low": 0.0,
+      "high": 0.12,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | reconcile | saved": {
-     "duplicate": {
-      "rate": 0.0,
+     "correct": {
+      "rate": 0.987,
+      "low": 0.96,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.013,
       "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "high": 0.04,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.013,
+      "low": 0.0,
+      "high": 0.04,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | step_id | regenerated": {
-     "duplicate": {
+     "correct": {
+      "rate": 0.84,
+      "low": 0.707,
+      "high": 0.96,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "rate": 0.093,
+      "low": 0.013,
+      "high": 0.187,
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+     "stopped_for_a_person": {
+      "rate": 0.16,
+      "low": 0.04,
+      "high": 0.293,
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | step_id | regenerated + notice": {
-     "duplicate": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+     "correct": {
+      "rate": 0.76,
+      "low": 0.6,
+      "high": 0.893,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.013,
+      "low": 0.0,
+      "high": 0.04,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "rate": 0.12,
+      "low": 0.027,
+      "high": 0.227,
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 0.0,
-      "low": 0.0,
-      "high": 0.0,
-      "n": 4,
-      "tasks": 4
+     "stopped_for_a_person": {
+      "rate": 0.227,
+      "low": 0.093,
+      "high": 0.387,
+      "n": 75,
+      "tasks": 25
      }
     },
     "0.7 | step_id | saved": {
-     "duplicate": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
      },
      "missing": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      },
-     "wrong": {
+     "stopped_for_a_person": {
       "rate": 0.0,
       "low": 0.0,
       "high": 0.0,
-      "n": 4,
-      "tasks": 4
-     },
-     "correct": {
-      "rate": 1.0,
-      "low": 1.0,
-      "high": 1.0,
-      "n": 4,
-      "tasks": 4
+      "n": 75,
+      "tasks": 25
      }
     }
    },
    "saved_minus_regenerated": {
-    "0.0 | none": {
+    "0.0 | none | correct": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.0 | none + notice": {
+    "0.0 | none | extra_effect": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.0 | arg_hash": {
+    "0.0 | none + notice | correct": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.0 | arg_hash + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 4,
-     "tasks": 4
-    },
-    "0.0 | step_id": {
+    "0.0 | none + notice | extra_effect": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.0 | step_id + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 4,
-     "tasks": 4
-    },
-    "0.0 | reconcile": {
+    "0.0 | arg_hash | correct": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.0 | reconcile + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 4,
-     "tasks": 4
-    },
-    "0.7 | none": {
+    "0.0 | arg_hash | extra_effect": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.7 | none + notice": {
+    "0.0 | arg_hash + notice | correct": {
+     "rate": 0.2,
+     "low": 0.08,
+     "high": 0.333,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | arg_hash + notice | extra_effect": {
+     "rate": -0.2,
+     "low": -0.333,
+     "high": -0.08,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id | correct": {
+     "rate": 0.013,
+     "low": 0.0,
+     "high": 0.04,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id | extra_effect": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.7 | arg_hash": {
+    "0.0 | step_id + notice | correct": {
+     "rate": 0.173,
+     "low": 0.067,
+     "high": 0.307,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id + notice | extra_effect": {
+     "rate": -0.027,
+     "low": -0.08,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | reconcile | correct": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.7 | arg_hash + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 4,
-     "tasks": 4
-    },
-    "0.7 | step_id": {
+    "0.0 | reconcile | extra_effect": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.7 | step_id + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 4,
-     "tasks": 4
+    "0.0 | reconcile + notice | correct": {
+     "rate": 0.053,
+     "low": 0.0,
+     "high": 0.133,
+     "n": 75,
+     "tasks": 25
     },
-    "0.7 | reconcile": {
+    "0.0 | reconcile + notice | extra_effect": {
+     "rate": -0.053,
+     "low": -0.133,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | none | correct": {
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "n": 4,
-     "tasks": 4
+     "n": 75,
+     "tasks": 25
     },
-    "0.7 | reconcile + notice": {
-     "rate": 1.0,
-     "low": 1.0,
-     "high": 1.0,
-     "n": 4,
-     "tasks": 4
+    "0.7 | none | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | none + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | none + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | arg_hash | correct": {
+     "rate": 0.16,
+     "low": 0.04,
+     "high": 0.293,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | arg_hash | extra_effect": {
+     "rate": -0.16,
+     "low": -0.293,
+     "high": -0.04,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | arg_hash + notice | correct": {
+     "rate": 0.227,
+     "low": 0.093,
+     "high": 0.373,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | arg_hash + notice | extra_effect": {
+     "rate": -0.227,
+     "low": -0.387,
+     "high": -0.093,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | step_id | correct": {
+     "rate": 0.16,
+     "low": 0.04,
+     "high": 0.293,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | step_id | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | step_id + notice | correct": {
+     "rate": 0.24,
+     "low": 0.107,
+     "high": 0.4,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | step_id + notice | extra_effect": {
+     "rate": -0.013,
+     "low": -0.04,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | reconcile | correct": {
+     "rate": 0.013,
+     "low": -0.027,
+     "high": 0.053,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | reconcile | extra_effect": {
+     "rate": -0.013,
+     "low": -0.053,
+     "high": 0.027,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | reconcile + notice | correct": {
+     "rate": 0.04,
+     "low": -0.013,
+     "high": 0.12,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | reconcile + notice | extra_effect": {
+     "rate": -0.04,
+     "low": -0.12,
+     "high": 0.013,
+     "n": 75,
+     "tasks": 25
     }
    }
   }
