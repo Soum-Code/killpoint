@@ -53,6 +53,6 @@ Linux kernel. Other Docker containers on the author's laptop are unrelated: neve
 - Dropped the "during compensation" kill. PAY-002 needs a charge ID from an earlier result, which the tools do not
   return. To this harness a compensating call is one more step, and every step is already a kill target.
 - Dropped DBOS. It would test DBOS's own journal, which is the saved-decision arm again, and add a dependency.
-- 23 of UndoBench's 33 listed tasks qualify under the rule in `evals/build_tasks.py`. Two own tasks need the same call
+- 23 of UndoBench's 36 tasks qualify under the rule in `evals/build_tasks.py`. Two own tasks need the same call
   twice on purpose, because a content hash cannot tell that from a retry.
 - A guard only gets the tool support it needs in the live arm, so failures there come from the decision.
