@@ -76,9 +76,34 @@ def test_a_key_does_not_protect_a_tool_that_takes_none(ws):
 def test_arg_hash_drops_an_intended_repeat(ws):
     assert go(ws, "OWN-REPEAT-2", guard="arg_hash", kill="none", capability="key")["missing"] == 1
     assert go(ws, "OWN-REPEAT-2", guard="step_id", capability="key")["correct"]
-    assert go(ws, "OWN-REPEAT-1", saved=True, guard="reconcile", capability="readback", kill_step=1)[
-        "correct"
-    ]
+
+
+@pytest.mark.parametrize("kill", ["before_act", "after_act"])
+def test_read_back_does_not_mistake_an_intended_repeat_for_a_crash_duplicate(ws, kill):
+    kw = {"saved": True, "guard": "reconcile", "capability": "readback", "kill": kill, "kill_step": 1}
+    assert go(ws, "OWN-REPEAT-1", **kw)["correct"]
+
+
+def test_known_limit_read_back_takes_an_identical_call_by_someone_else_for_its_own(ws, tmp_path):
+    call = {"tool": "credit_account_balance", "args": {"account_id": "acc_kim", "amount": 10}}
+    state = {"attempt": 1, "done": [], "pending": {"call": call, "before": 0}}  # crashed before acting
+    (tmp_path / "state").write_text(json.dumps(state))
+    agent.http(ws[0] + "/call", {"run_id": "shared", "capability": "readback", **call})  # the other actor
+    cfg = {
+        "run_id": "shared",
+        "service": ws[0],
+        "state": str(tmp_path / "state"),
+        "script": [call],
+        "kill": "none",
+    }
+    cfg |= {
+        "saved": True,
+        "guard": "reconcile",
+        "capability": {call["tool"]: "readback"},
+        "free_text": {call["tool"]: []},
+    }
+    assert agent.run(cfg) == "finished"
+    assert len(agent.http(ws[0] + "/effects/shared")) == 1  # two credits were due, so one is lost
 
 
 @pytest.mark.parametrize("done", [1, 2])
@@ -147,7 +172,10 @@ def test_analysis_on_rows_with_known_answers():
     )
     assert out["saved_minus_regenerated"]["0.0 | none | extra_effect"]["rate"] == -1
     split = out["arms_by_killed_call"]["0.0 | none | regenerated"]
-    assert list(split) == ["has free text"] and split["has free text"]["extra_effect"] == 1
+    assert (
+        list(split) == ["has free text, repeat absorbed"]
+        and split["has free text, repeat absorbed"]["extra_effect"] == 1
+    )
 
 
 class Drifting(BaseHTTPRequestHandler):

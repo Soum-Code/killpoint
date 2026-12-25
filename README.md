@@ -3,17 +3,20 @@
 An AI agent sends a payment, then its process dies before it can write down that the payment was sent.
 It restarts. Does the customer pay twice?
 
-**Short answer:** with no guard, always. What works depends on the tool as much as on the agent:
+**Short answer:** with no guard, the call is always sent twice. Whether that hurts depends on the tool. Setting replicas to 6
+twice changes nothing. Refunding, charging or paging twice does. For those tools:
 
-- **The tool honours idempotency keys:** save the model's decision *before* acting, then send a key. That gave 0 extra effects in 216
-  live runs over three models. Without the saved decision, a key hashed from the arguments failed in 31 of 43 runs where the
-  killed call carried free text (alerts, pages, tickets), because the restarted model reworded it. It stopped every double payment
-  (0 of 63 runs), but dropped second refunds that were intended.
-- **The tool ignores keys, but its state can be read:** a key does nothing, even with a saved decision. Read back before retrying.
+- **The tool honours idempotency keys:** save the model's decision *before* acting, and use the step number as the key. That was right in
+  216 of 216 live runs over three models. A key hashed from the arguments is weaker. It dropped second refunds that were intended,
+  and without the saved decision it let the action repeat in 20 of 28 runs where the call carried free text (alerts, pages),
+  because the restarted model reworded it.
+- **The tool ignores keys, but keeps a record of each action you can query:** a key does nothing, even with a saved decision. Look for
+  your action in that record before retrying. A balance alone is not enough: it does not say who changed it.
 - **Neither:** nothing here can know what happened. Stop and ask a person.
 
-Most tools in these tasks ignore keys. With each tool's own support, saving the decision and sending a key still duplicated 35 of 42
-actions. Saving it and then reconciling (key, read-back or stop) duplicated none: 35 were correct and 7 stopped for a person.
+Most tools in these tasks ignore keys. With each tool's own support, saving the decision and sending a step key still repeated 35 of
+42 actions, 17 of them harmful. Saving it and then reconciling (key, look-up or stop) repeated none: 35 were correct and 7
+stopped for a person.
 
 killpoint is a test harness for that moment. It runs a tool-using agent as a separate process, really kills it
 (SIGKILL on Linux, TerminateProcess on Windows) at a chosen point, restarts it, and checks an effect ledger that
@@ -51,6 +54,17 @@ that accepts a key, 28 to one that can be queried and 7 to one that offers neith
 | Key from the step number | 42 correct | 42 duplicated | 42 duplicated | 7 correct, **35 duplicated** |
 | Saved decision, then reconcile | 42 correct | 42 correct | 42 stopped for a person | 35 correct, 7 stopped for a person |
 
+"Duplicated" means that the tool accepted the same call twice. The simulated service never absorbs a repeat, but a real one often would.
+So each tool is labelled in [build_tasks.py](evals/build_tasks.py): *absorbed* if the call sets a named thing to a given value or carries a
+unique ID or name, otherwise *adds*. This is a judgement from the tool descriptions, 21 calls each. In the last column:
+
+| Guard | Repeat adds (refund, page, stock) | Repeat absorbed (replicas, status, tag) |
+|---|---|---|
+| None | 21 duplicated | 21 duplicated |
+| Key from a hash of the arguments | 2 correct, 2 lost, **17 duplicated** | 3 correct, 18 duplicated |
+| Key from the step number | 4 correct, **17 duplicated** | 3 correct, 18 duplicated |
+| Saved decision, then reconcile | 14 correct, 7 stopped for a person | 21 correct |
+
 - A key protects nothing when the tool ignores it, even though every decision here was saved.
 - An argument hash loses work when a task needs the same call twice ("two refunds of $25"). It does so even without a crash.
 - When a tool accepts no key and cannot be queried, no guard here can know what happened. The honest result is to stop and ask.
@@ -76,7 +90,10 @@ ended before the kill point, and those are not counted either. That leaves 69 to
 | Reconcile by reading back | 1 / 0 / 0% | 0 / 0 / 0% | 3 / 1 / 3% | 5 / 0 / 7% |
 
 - **Reworded text defeats the argument hash.** At temperature 0.7, a killed call with a free-text field had an extra effect in
-  31 of 43 runs. A killed call with only structured fields had one in 2 of 156. This split was chosen after round 1.
+  31 of 43 runs, over 7 tasks. In 28 of those runs a repeat would add something, such as a second page, and 20 failed. The
+  other 15 set a status or create a named tag, which a real system would mostly absorb. A killed call with only structured fields
+  had an extra effect in 2 of 156. These splits were chosen after the results were seen. Tasks differ a lot: the two that write an audit
+  record failed in 1 of 6 runs, the other five in 30 of 37.
 - **Saving the decision before acting fixes it, if the tool honours the key.** With an argument hash at 0.7, saved minus asked again is -16, -14 and -15
   points, with 95% intervals of -29 to -4, -28 to -3 and -29 to -4 (bootstrap over tasks).
 - **Telling the model about the restart made it change its call at temperature 0.** The call changed in 1 to 3% of paired
@@ -84,7 +101,7 @@ ended before the kill point, and those are not counted either. That leaves 69 to
   decision points, 17 of them only in free text. The other 4 changed the action itself, such as a different phone number.
   At 0.7 the call changed 1 to 6 points more often with the notice, but extra effects did not move the same way in all three
   models. Only one wording was tested.
-- **A step-number key turns duplicates into stops.** The service refuses a reused key with new content, so the agent is stuck, not wrong.
+- **A step-number key without a saved decision turns duplicates into stops.** The service refuses a reused key with new content, so the agent is stuck, not wrong.
 - **An argument hash still loses work** when a task needs the same call twice: all 6 such runs in every arm, saved or not.
 
 Where saving made no clear difference: at temperature 0 without the notice, and with read-back (every interval touches zero).
@@ -141,6 +158,12 @@ The runner kills only after the agent reports that it is blocked at the kill poi
 - Kills hit the agent process only. The tool service, disk and network do not fail here.
 - One agent, one call at a time, short tasks (one or two calls), and small open models (7B to 14B).
 - The service commits an effect before it replies and can be queried at once. A real one may lag, and read-back would then miss effects.
+- Read-back here is easier than in real life. The service returns an exact log of this run's calls. If someone else makes an identical
+  call while the agent is down, the guard takes it for its own and skips the work (there is a test that shows this).
+- "Extra effect" counts repeated calls, not damage. See the *adds* and *absorbed* split.
+- Grading ignores the order of calls and extra structured arguments. Of 5,270 counted live kills, 7 graded correct had another order,
+  and the extra arguments seen were plausible defaults such as `severity: P1`.
+- Two-call tasks were killed at the first call twice and at the second once. With equal weight per call, 16 / 14 / 15% becomes 15 / 12 / 14%.
 - The overall 14 to 16% depends on the task mix: 7 of the 25 tasks need a call with a free-text field. It is not a rate to expect elsewhere.
 - The restarted request uses a new sampling seed, as an API call without a seed would. Retrying with the same fixed seed was not tested.
 - Nothing here is "exactly once". It shows which guard fails in which tested case.

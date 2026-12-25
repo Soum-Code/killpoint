@@ -65,7 +65,10 @@ def tool_specs(task: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def grade(task: dict[str, Any], effects: list[dict[str, Any]]) -> dict[str, int]:
-    """Match effects to expected calls on structured fields only. Free text may differ without being wrong."""
+    """Match effects to expected calls on structured fields only. Free text may differ without being wrong.
+
+    Not checked: the order of the calls, and extra structured arguments that the task did not ask for.
+    """
     left = [dict(e) for e in effects]
     missing = 0
     for want in task["calls"]:
@@ -140,6 +143,7 @@ def run_one(
         line = p.stdout.readline().strip()
         if line == "AT_KILL_POINT":
             p.kill()  # SIGKILL on Linux, TerminateProcess on Windows: no cleanup code runs
+            p.stdout.read()  # wait until it is dead: on Windows it could see its input close first and run on
             killed = True
         elif line.startswith("RESULT "):
             outcome = line.removeprefix("RESULT ")

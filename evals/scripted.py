@@ -10,7 +10,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from killpoint.runner import GUARDS, KILLS, TASKS, run_one, workspace
+from killpoint.runner import DATA, GUARDS, KILLS, TASKS, run_one, workspace
 
 OUT = Path(__file__).parents[1] / "results" / "scripted.json"
 
@@ -41,6 +41,14 @@ def main(workers: int) -> None:
     table: dict[str, Counter] = {}
     for r in rows:
         table.setdefault(f"{r['guard']} | {r['capability']} | {r['kill']}", Counter())[label(r)] += 1
+    # The same runs with each tool's own support, split by whether a real system would absorb the repeat.
+    split: dict[str, Counter] = {}
+    for r in rows:
+        if r["capability"] == "native":
+            tool = TASKS[r["task"]]["calls"][r["kill_step"]]["tool"]
+            split.setdefault(f"{r['guard']} | repeat {DATA['tools'][tool]['repeat']}", Counter())[
+                label(r)
+            ] += 1
     naive = [r for r in rows if r["guard"] == "none" and r["kill"] == "after_act"]
     assert all(r["duplicate"] for r in naive), "the harness is wrong: no guard must duplicate at after_act"
     failures = [
@@ -49,12 +57,16 @@ def main(workers: int) -> None:
         if r["guard"] != "none" and label(r) not in ("correct", "escalated")
     ]
     OUT.write_text(
-        json.dumps({"runs": len(rows), "table": table, "guard_failures": failures}, indent=1) + "\n",
+        json.dumps(
+            {"runs": len(rows), "table": table, "native_by_repeat": split, "guard_failures": failures},
+            indent=1,
+        )
+        + "\n",
         "utf-8",
         newline="\n",
     )
     print(len(rows), "runs,", sum(r["killed"] for r in rows), "kills")
-    for k, v in table.items():
+    for k, v in (table | split).items():
         print(f"{k:42}", dict(v))
 
 

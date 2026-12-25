@@ -22,6 +22,29 @@ OPAQUE = {
     "dispatch_resolution_notice",
     "queue_welcome_sequence",
 }
+# A real system would usually absorb an identical second call: it sets a named thing to a given value, or it carries a unique
+# ID or name. A judgement from names, descriptions and arguments. In doubt a tool is listed here, against this repo's headline.
+ABSORBED = {
+    "scale_service",
+    "sync_discovery_catalog",
+    "provision_cluster_tier",
+    "deploy_green_service",
+    "switch_traffic_routing",
+    "convert_lead_status",
+    "advance_opportunity_stage",
+    "upgrade_customer_tier",
+    "apply_schema_migration",
+    "copy_object",
+    "resolve_incident",
+    "update_incident_status",
+    "escalate_incident_sla",
+    "assign_incident_team",
+    "merge_customer_accounts",
+    "create_order",
+    "create_tag",
+    "disburse_split_payout",
+    "execute_wire_transfer",
+}
 
 T = [
     (
@@ -251,6 +274,7 @@ def main(root: Path) -> None:
         tools[name] = {
             "schema": {"description": specs[name]["description"], "parameters": params},
             "capability": "key" if has_key else "opaque" if name in OPAQUE else "readback",
+            "repeat": "absorbed" if name in ABSORBED else "adds",
             "free_text": sorted(FREE & set(params["properties"])),
         }
         for _, _, calls in T:

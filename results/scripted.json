@@ -166,6 +166,38 @@
    "correct": 42
   }
  },
+ "native_by_repeat": {
+  "none | repeat absorbed": {
+   "duplicate": 21
+  },
+  "arg_hash | repeat absorbed": {
+   "duplicate": 18,
+   "correct": 3
+  },
+  "step_id | repeat absorbed": {
+   "duplicate": 18,
+   "correct": 3
+  },
+  "reconcile | repeat absorbed": {
+   "correct": 21
+  },
+  "none | repeat adds": {
+   "duplicate": 21
+  },
+  "arg_hash | repeat adds": {
+   "duplicate": 17,
+   "correct": 2,
+   "missing_or_wrong": 2
+  },
+  "step_id | repeat adds": {
+   "duplicate": 17,
+   "correct": 4
+  },
+  "reconcile | repeat adds": {
+   "correct": 14,
+   "escalated": 7
+  }
+ },
  "guard_failures": [
   {
    "task": "RB-CLOUD-001",

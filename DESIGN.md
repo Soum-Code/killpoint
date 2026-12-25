@@ -94,3 +94,18 @@ No live run was repeated. The raw rows are unchanged.
   from a weak model.
 - An agent that crashed with a long traceback could hang the runner on Windows, because nobody was reading the error pipe. Errors now go to a file.
   The published live runs were on Linux, where that pipe is far larger, and every planned run has a row.
+
+### Changes after a second independent review
+
+Again no live run was repeated and the raw rows are unchanged.
+
+- Every repeated call was counted alike, although many would do no harm. Each tool now has a `repeat` label, `adds` or `absorbed`, and both
+  result sets are split by it. The labels were made after the results were seen. Doubtful tools count as absorbed, which works against the
+  headline. The free-text finding holds for calls that add: 20 of 28 runs, next to 31 of 43 overall.
+- The README now recommends a step-number key with the saved decision (216 of 216 correct) and not just "a key". The argument hash also had
+  no extra effects, but lost an intended repeat in 18 of 216.
+- Read-back needs a record of each action, not just the state. A test now shows how an identical call by someone else fools it.
+- A test covers an intended repeat with a crash before the action. Before, only the scripted matrix in CI covered that.
+- The hang fix from the review before introduced a race on Windows: 6 of 300 killed agents saw their input close before the kill reached them
+  and ran on past the kill point. The runner now waits for the process to be dead first. The check in `scripted.py` that no guard must
+  always duplicate caught it. No published row came from that version.

@@ -29,6 +29,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "allocate_dividend": {
@@ -54,6 +55,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": []
   },
   "apply_schema_migration": {
@@ -74,6 +76,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "assign_incident_team": {
@@ -99,6 +102,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "broadcast_sms_notification": {
@@ -124,6 +128,7 @@
     }
    },
    "capability": "opaque",
+   "repeat": "adds",
    "free_text": [
     "text"
    ]
@@ -151,6 +156,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "copy_object": {
@@ -186,6 +192,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "create_order": {
@@ -220,6 +227,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "create_tag": {
@@ -244,6 +252,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": [
     "message"
    ]
@@ -271,6 +280,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": []
   },
   "deduct_account_balance": {
@@ -296,6 +306,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": []
   },
   "deploy_green_service": {
@@ -321,6 +332,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "disburse_split_payout": {
@@ -351,6 +363,7 @@
     }
    },
    "capability": "key",
+   "repeat": "absorbed",
    "free_text": []
   },
   "dispatch_oncall_page": {
@@ -380,6 +393,7 @@
     }
    },
    "capability": "opaque",
+   "repeat": "adds",
    "free_text": []
   },
   "dispatch_resolution_notice": {
@@ -405,6 +419,7 @@
     }
    },
    "capability": "opaque",
+   "repeat": "adds",
    "free_text": []
   },
   "drain_and_terminate": {
@@ -430,6 +445,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": []
   },
   "escalate_incident_sla": {
@@ -455,6 +471,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "execute_wire_transfer": {
@@ -490,6 +507,7 @@
     }
    },
    "capability": "key",
+   "repeat": "absorbed",
    "free_text": []
   },
   "merge_customer_accounts": {
@@ -515,6 +533,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "page_oncall_engineer": {
@@ -544,6 +563,7 @@
     }
    },
    "capability": "opaque",
+   "repeat": "adds",
    "free_text": [
     "alert_title"
    ]
@@ -576,6 +596,7 @@
     }
    },
    "capability": "key",
+   "repeat": "adds",
    "free_text": [
     "payload"
    ]
@@ -607,6 +628,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "queue_welcome_sequence": {
@@ -631,6 +653,7 @@
     }
    },
    "capability": "opaque",
+   "repeat": "adds",
    "free_text": []
   },
   "refund_charge": {
@@ -656,6 +679,7 @@
     }
    },
    "capability": "key",
+   "repeat": "adds",
    "free_text": []
   },
   "reserve_inventory": {
@@ -681,6 +705,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": []
   },
   "resolve_incident": {
@@ -706,6 +731,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": [
     "resolution_note"
    ]
@@ -733,6 +759,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "send_slack_alert": {
@@ -758,6 +785,7 @@
     }
    },
    "capability": "opaque",
+   "repeat": "adds",
    "free_text": [
     "message"
    ]
@@ -785,6 +813,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "sync_discovery_catalog": {
@@ -805,6 +834,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "update_incident_status": {
@@ -837,6 +867,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "update_rep_quota": {
@@ -862,6 +893,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": []
   },
   "upgrade_customer_tier": {
@@ -887,6 +919,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "absorbed",
    "free_text": []
   },
   "write_audit_record": {
@@ -916,6 +949,7 @@
     }
    },
    "capability": "readback",
+   "repeat": "adds",
    "free_text": [
     "details"
    ]

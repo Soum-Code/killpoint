@@ -96,15 +96,12 @@ def drift(rows: list[dict]) -> dict:
 
 
 def killed_call(r: dict) -> str:
-    """Split chosen after seeing round 1, so read it as a description and not as a test."""
+    """Splits chosen after seeing the results, so read them as a description and not as a test."""
     if r["task"].startswith("OWN-REPEAT"):
         return "same call needed twice"
     # Kills are after the action, so the ledger holds the killed call at that position.
-    return (
-        "has free text"
-        if DATA["tools"][r["effects"][r["kill_step"]]["tool"]]["free_text"]
-        else "structured only"
-    )
+    tool = DATA["tools"][r["effects"][r["kill_step"]]["tool"]]
+    return f"{'has free text' if tool['free_text'] else 'structured only'}, repeat {tool['repeat']}"
 
 
 def kills(rows: list[dict]) -> dict:
