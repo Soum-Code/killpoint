@@ -3,12 +3,17 @@
 An AI agent sends a payment, then its process dies before it can write down that the payment was sent.
 It restarts. Does the customer pay twice?
 
-**Short answer:** with no guard, always. An idempotency key hashed from the arguments stopped every double payment here (0 of 63
-runs), because amounts and account IDs did not change when the model was asked again, but it also dropped second refunds that were
-intended. It failed for actions that carry
-free text, such as alerts, pages and tickets: the restarted model reworded its request, the key changed, and tasks with free text
-repeated an action in 31 of 58 runs at temperature 0.7. Saving the model's decision *before* acting on it brought
-that to 0 of 216 runs over all tasks and three models.
+**Short answer:** with no guard, always. What works depends on the tool as much as on the agent:
+
+- **The tool honours idempotency keys:** save the model's decision *before* acting, then send a key. That gave 0 extra effects in 216
+  live runs over three models. Without the saved decision, a key hashed from the arguments failed in 31 of 43 runs where the
+  killed call carried free text (alerts, pages, tickets), because the restarted model reworded it. It stopped every double payment
+  (0 of 63 runs), but dropped second refunds that were intended.
+- **The tool ignores keys, but its state can be read:** a key does nothing, even with a saved decision. Read back before retrying.
+- **Neither:** nothing here can know what happened. Stop and ask a person.
+
+Most tools in these tasks ignore keys. With each tool's own support, saving the decision and sending a key still duplicated 35 of 42
+actions. Saving it and then reconciling (key, read-back or stop) duplicated none: 35 were correct and 7 stopped for a person.
 
 killpoint is a test harness for that moment. It runs a tool-using agent as a separate process, really kills it
 (SIGKILL on Linux, TerminateProcess on Windows) at a chosen point, restarts it, and checks an effect ledger that
@@ -33,17 +38,20 @@ checkpoint. Both ledgers come from real runs of this repo.
 
 ## Result 1: scripted decisions
 
-1,812 runs with 1,512 real kills over 25 tasks. Decisions are fixed, so every failure comes from the guard and not from a model.
+1,980 runs with 1,680 real kills over 25 tasks. Decisions are fixed, so every failure comes from the guard and not from a model.
 The table shows kills in the dangerous window (`after_act`), 42 kill targets per cell.
 
-| Guard | Tool accepts a key | Tool can be queried | Tool offers neither |
-|---|---|---|---|
-| None | 42 duplicated | 42 duplicated | 42 duplicated |
-| Key from a hash of the arguments | 38 correct, **4 lost** | 42 duplicated | 42 duplicated |
-| Key from the step number | 42 correct | 42 duplicated | 42 duplicated |
-| Saved decision, then reconcile | 42 correct | 42 correct | 42 stopped for a person |
+The first three columns give every tool the same support. The last uses each tool's own: 7 of the 42 calls go to a tool
+that accepts a key, 28 to one that can be queried and 7 to one that offers neither.
 
-- A key protects nothing when the tool ignores it.
+| Guard | Tool accepts a key | Tool can be queried | Tool offers neither | Each tool's own support |
+|---|---|---|---|---|
+| None | 42 duplicated | 42 duplicated | 42 duplicated | 42 duplicated |
+| Key from a hash of the arguments | 38 correct, **4 lost** | 42 duplicated | 42 duplicated | 5 correct, 2 lost, **35 duplicated** |
+| Key from the step number | 42 correct | 42 duplicated | 42 duplicated | 7 correct, **35 duplicated** |
+| Saved decision, then reconcile | 42 correct | 42 correct | 42 stopped for a person | 35 correct, 7 stopped for a person |
+
+- A key protects nothing when the tool ignores it, even though every decision here was saved.
 - An argument hash loses work when a task needs the same call twice ("two refunds of $25"). It does so even without a crash.
 - When a tool accepts no key and cannot be queried, no guard here can know what happened. The honest result is to stop and ask.
   This also stops runs where the action had not happened yet (42 of 42 `before_act` kills).
@@ -54,7 +62,8 @@ CI repeats all runs on Linux and fails if any count changes.
 
 If the decision was not saved, the restarted agent asks the model again, and the model may answer differently.
 Three models ran on free Kaggle T4s: 25 tasks, 3 seeds, 5,317 real kills after the action and before the checkpoint.
-Each guard gets the tool support it needs. Only runs whose no-crash twin was correct count. Another 55 planned kills never happened because the run
+**Each guard gets the tool support it needs**, so both key guards run against tools that honour keys, which most of these tools
+do not do by themselves. The table is about the model's decision, not about how safe the real tools are. Only runs whose no-crash twin was correct count. Another 55 planned kills never happened because the run
 ended before the kill point, and those are not counted either. That leaves 69 to 75 runs per cell.
 
 **Runs with an extra effect** (a duplicate, or a repeat with changed values), as Qwen2.5 7B / Qwen2.5 14B / Ministral-3 8B:
@@ -66,13 +75,15 @@ ended before the kill point, and those are not counted either. That leaves 69 to
 | Key from the step number | 0 / 0 / 0% | 0 / 0 / 0% | 0 / 0 / 0% (**16 / 16 / 16% stopped**) | 3 / 0 / 0% (15 / 16 / 15% stopped) |
 | Reconcile by reading back | 1 / 0 / 0% | 0 / 0 / 0% | 3 / 1 / 3% | 5 / 0 / 7% |
 
-- **Reworded text defeats the argument hash.** At temperature 0.7, tasks with a free-text field had an extra effect in 31 of
-  58 runs. Tasks with only structured fields had one in 2 of 159. This split was chosen after round 1.
-- **Saving the decision before acting fixes it.** With an argument hash at 0.7, saved minus asked again is -16, -14 and -15
+- **Reworded text defeats the argument hash.** At temperature 0.7, a killed call with a free-text field had an extra effect in
+  31 of 43 runs. A killed call with only structured fields had one in 2 of 156. This split was chosen after round 1.
+- **Saving the decision before acting fixes it, if the tool honours the key.** With an argument hash at 0.7, saved minus asked again is -16, -14 and -15
   points, with 95% intervals of -29 to -4, -28 to -3 and -29 to -4 (bootstrap over tasks).
-- **Telling the model about the restart made it change its mind at temperature 0.** The call changed in 1 to 3% of paired
-  samples without the notice and in 16 to 18% with it. At 0.7 the call changed 2 to 6 points more often with the
-  notice, but extra effects did not move the same way in all three models. Only one wording was tested.
+- **Telling the model about the restart made it change its call at temperature 0.** The call changed in 1 to 3% of paired
+  samples without the notice and in 16 to 18% with it. Most of that is rewording: the usual answer changed at 21 of 126
+  decision points, 17 of them only in free text. The other 4 changed the action itself, such as a different phone number.
+  At 0.7 the call changed 1 to 6 points more often with the notice, but extra effects did not move the same way in all three
+  models. Only one wording was tested.
 - **A step-number key turns duplicates into stops.** The service refuses a reused key with new content, so the agent is stuck, not wrong.
 - **An argument hash still loses work** when a task needs the same call twice: all 6 such runs in every arm, saved or not.
 
@@ -90,6 +101,8 @@ One live run (Qwen2.5 7B, `RB-CLOUD-003`, temperature 0, read-back, with the not
 
 **What was left out.** Eight models were tried against a gate of 60% of tasks correct without a crash. Five failed and were not
 used: Llama 3.1 8B (44%), Hermes 3 8B (36%), Mistral Nemo 12B (32%), Ministral-3 14B (32%) and Granite 3.3 8B (0%).
+Read these as "failed in this setup", not as model rankings. Granite made no tool call in any task and Ministral-3 14B made none in 17 of
+25. A server that cannot parse a model's tool calls would look the same, and the raw replies were not kept. They are now.
 The round 2 models were picked after round 1 was seen, under rules written down first in [DESIGN.md](DESIGN.md).
 31 Ministral runs, all of one free-text task (`RB-MSG-001`), are excluded because the model server answered HTTP 500.
 All intervals are in [live.json](results/live.json), and the raw rows are in [results/live](results/live). CI recomputes one from the other.
@@ -99,10 +112,16 @@ All intervals are in [live.json](results/live.json), and the raw rows are in [re
 ```
 uv sync
 uv run pytest
-uv run python evals/scripted.py          # about 3.5 minutes on an 8-core laptop
+uv run python evals/scripted.py          # about 4 minutes on an 8-core laptop
 uv run python evals/live.py http://localhost:11434/v1 qwen2.5:7b-instruct out   # any OpenAI-compatible server
 uv run python evals/analyse.py out        # writes live.json next to the folder
 ```
+
+A full live run is 1,680 single requests plus 1,950 agent runs per model, which took 1.5 to 3 hours on one T4. For a quick look, add
+`1 4 5` after `out` (seeds, workers, tasks). Set `LLM_API_KEY` if the server needs a key.
+
+The published runs used Ollama 0.40.25 on T4s with a 4,096-token context and these 4-bit (Q4_K_M) builds, by Ollama ID:
+`qwen2.5:7b-instruct` 845dbda0ea48, `qwen2.5:14b-instruct` 7cdf5a0187d5, `ministral-3:8b` 1922accd5827.
 
 ## How it works
 

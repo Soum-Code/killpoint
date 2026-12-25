@@ -123,24 +123,28 @@ def run_one(
         cfg["llm"] = llm
     cfg_path = folder / f"{run_id}.json"
     cfg_path.write_text(json.dumps(cfg), "utf-8")
+    log = (
+        folder / f"{run_id}.log"
+    )  # a file, because a long traceback fills a pipe and both sides then wait for ever
     start, killed, outcome = time.perf_counter(), False, "crashed"
     for _ in range(2):
-        p = subprocess.Popen(
-            [sys.executable, "-m", "killpoint.agent", str(cfg_path)],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-        )
-        assert p.stdout and p.stderr
+        with log.open("w") as stderr:
+            p = subprocess.Popen(
+                [sys.executable, "-m", "killpoint.agent", str(cfg_path)],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=stderr,
+                text=True,
+            )
+        assert p.stdout
         line = p.stdout.readline().strip()
         if line == "AT_KILL_POINT":
             p.kill()  # SIGKILL on Linux, TerminateProcess on Windows: no cleanup code runs
             killed = True
         elif line.startswith("RESULT "):
             outcome = line.removeprefix("RESULT ")
-        error = p.stderr.read()
         p.communicate()
+        error = log.read_text(errors="replace")
         if line != "AT_KILL_POINT":
             if not line:
                 raise RuntimeError(f"agent failed by itself: {error[-600:]}")
@@ -162,6 +166,7 @@ def run_one(
         "correct": outcome == "finished" and not any(g.values()),
         "seconds": round(time.perf_counter() - start, 3),
         "effects": effects,
+        "log": error[-600:],
     }
 
 

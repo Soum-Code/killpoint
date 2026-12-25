@@ -39,11 +39,9 @@ def canon(value: Any) -> Any:
         return {k: canon(v) for k, v in sorted(value.items()) if v is not None}
     if isinstance(value, list):
         return [canon(v) for v in value]
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, (int, float)):
-        return float(value)
-    return " ".join(value.split()).casefold() if isinstance(value, str) else value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)  # 30.0 is 30, but large whole numbers stay exact
+    return " ".join(value.split()) if isinstance(value, str) else value  # case can matter, as in IDs
 
 
 def arg_hash(tool: str, args: dict[str, Any]) -> str:
@@ -67,15 +65,16 @@ def coerce(tools: list[dict[str, Any]], name: str, args: dict[str, Any]) -> dict
     out = dict(args)
     for k, v in args.items():
         if isinstance(v, str) and schema.get(k, {}).get("type") in ("integer", "number"):
-            with contextlib.suppress(ValueError):
-                out[k] = float(v)
+            for number in (float, int):  # int last, because float loses digits of large whole numbers
+                with contextlib.suppress(ValueError):
+                    out[k] = number(v)
     return out
 
 
 def chat(cfg: dict[str, Any], messages: list[dict[str, Any]], seed: int) -> dict[str, Any] | None:
     """Ask the model for its next call. None means it says the task is finished."""
     llm = cfg["llm"]
-    reply = http(
+    choice = http(
         llm["url"] + "/chat/completions",
         {
             "model": llm["model"],
@@ -86,8 +85,11 @@ def chat(cfg: dict[str, Any], messages: list[dict[str, Any]], seed: int) -> dict
             "max_tokens": 400,
             **llm.get("extra", {}),
         },
-    )["choices"][0]["message"]
+    )["choices"][0]
+    reply = choice["message"]
     if not reply.get("tool_calls"):
+        # Kept because a tool call that the server failed to parse also arrives as plain text.
+        cfg["last_reply"] = {"content": reply.get("content"), "finish_reason": choice.get("finish_reason")}
         return None
     fn = reply["tool_calls"][0]["function"]
     try:
@@ -152,6 +154,7 @@ def run(cfg: dict[str, Any]) -> str:
         pending = state["pending"]  # an action may have been started for this step before a crash
         call = pending["call"] if pending and pending["call"] else decide(cfg, state)
         if call is None:
+            print(json.dumps(cfg.get("last_reply")), file=sys.stderr)
             return "finished"
         if call.get("invalid") or call["tool"] not in cfg["capability"]:
             return "invalid_call"

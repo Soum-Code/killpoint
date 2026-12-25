@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from killpoint.agent import arg_hash, canon
-from killpoint.runner import DATA, TASKS
+from killpoint.runner import DATA
 
 GATE = 0.60
 METRICS = {
@@ -95,13 +95,16 @@ def drift(rows: list[dict]) -> dict:
     return out
 
 
-def task_type(task: str) -> str:
+def killed_call(r: dict) -> str:
     """Split chosen after seeing round 1, so read it as a description and not as a test."""
-    if task.startswith("OWN-REPEAT"):
+    if r["task"].startswith("OWN-REPEAT"):
         return "same call needed twice"
-    if any(DATA["tools"][c["tool"]]["free_text"] for c in TASKS[task]["calls"]):
-        return "has free text"
-    return "structured only"
+    # Kills are after the action, so the ledger holds the killed call at that position.
+    return (
+        "has free text"
+        if DATA["tools"][r["effects"][r["kill_step"]]["tool"]]["free_text"]
+        else "structured only"
+    )
 
 
 def kills(rows: list[dict]) -> dict:
@@ -115,7 +118,7 @@ def kills(rows: list[dict]) -> dict:
         "never_reached_kill_point": 0,
         "gate": {},
         "arms": {},
-        "arms_by_task_type": {},
+        "arms_by_killed_call": {},
         "saved_minus_regenerated": {},
     }
     for temp in (0.0, 0.7):
@@ -149,11 +152,11 @@ def kills(rows: list[dict]) -> dict:
             label = f"{temp} | {guard} | {'saved' if saved else 'regenerated'}{' + notice' if notice else ''}"
             out["arms"][label] = res
             split: dict[str, Counter] = defaultdict(Counter)
-            for (t, _), r in cell.items():
-                split[task_type(t)].update(
+            for r in cell.values():
+                split[killed_call(r)].update(
                     {"runs": 1} | {name: metric(r) for name, metric in METRICS.items()}
                 )
-            out["arms_by_task_type"][label] = {k: dict(v) for k, v in sorted(split.items())}
+            out["arms_by_killed_call"][label] = {k: dict(v) for k, v in sorted(split.items())}
         for guard in ("none", "arg_hash", "step_id", "reconcile"):
             for notice in (False, True):
                 a, b = arms[guard, True, False], arms[guard, False, notice]

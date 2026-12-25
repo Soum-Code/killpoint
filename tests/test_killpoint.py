@@ -21,9 +21,11 @@ def go(ws, task="RB-DB-001", saved=False, guard="none", kill="after_act", **kw):
 
 
 def test_arg_hash_ignores_formatting_but_not_values():
-    assert arg_hash("t", {"a": 1, "b": " X  y"}) == arg_hash("t", {"b": "x y", "a": 1.0, "c": None})
+    assert arg_hash("t", {"a": 1, "b": " x  y"}) == arg_hash("t", {"b": "x y", "a": 1.0, "c": None})
     assert arg_hash("t", {"a": 1}) != arg_hash("t", {"a": 2})
     assert arg_hash("t", {"a": True}) != arg_hash("t", {"a": 1})
+    assert arg_hash("t", {"id": "aB1"}) != arg_hash("t", {"id": "Ab1"})
+    assert arg_hash("t", {"id": 2**53}) != arg_hash("t", {"id": 2**53 + 1})
 
 
 def test_grade_separates_duplicate_missing_and_wrong():
@@ -64,6 +66,13 @@ def test_reconcile_escalates_when_it_cannot_know(ws, kill):
     assert r["outcome"] == "escalated" and r["duplicate"] == 0
 
 
+def test_a_key_does_not_protect_a_tool_that_takes_none(ws):
+    """RB-GIT-004 creates a tag with a message. The real tool can be queried but takes no key."""
+    assert go(ws, "RB-GIT-004", saved=True, guard="arg_hash", capability="key")["correct"]
+    assert go(ws, "RB-GIT-004", saved=True, guard="arg_hash")["duplicate"] == 1
+    assert go(ws, "RB-GIT-004", saved=True, guard="reconcile")["correct"]
+
+
 def test_arg_hash_drops_an_intended_repeat(ws):
     assert go(ws, "OWN-REPEAT-2", guard="arg_hash", kill="none", capability="key")["missing"] == 1
     assert go(ws, "OWN-REPEAT-2", guard="step_id", capability="key")["correct"]
@@ -87,6 +96,7 @@ def test_numbers_sent_as_text_follow_the_schema():
     tools = tool_specs(TASKS["RB-CLOUD-001"])
     args = {"service_name": "7", "new_replicas": "6"}
     assert coerce(tools, "scale_service", args) == {"service_name": "7", "new_replicas": 6}
+    assert coerce(tools, "scale_service", {"new_replicas": str(2**53 + 1)}) == {"new_replicas": 2**53 + 1}
     assert coerce(tools, "scale_service", {"new_replicas": "six"}) == {"new_replicas": "six"}
 
 
@@ -112,6 +122,8 @@ def test_analysis_on_rows_with_known_answers():
         "duplicate": 0,
         "wrong": 0,
         "correct": True,
+        "kill_step": 0,
+        "effects": [{"tool": "create_tag"}],
     }
     rows = [
         row | {"kill": "none", "killed": False},
@@ -134,7 +146,7 @@ def test_analysis_on_rows_with_known_answers():
         1,
     )
     assert out["saved_minus_regenerated"]["0.0 | none | extra_effect"]["rate"] == -1
-    split = out["arms_by_task_type"]["0.0 | none | regenerated"]
+    split = out["arms_by_killed_call"]["0.0 | none | regenerated"]
     assert list(split) == ["has free text"] and split["has free text"]["extra_effect"] == 1
 
 
@@ -159,6 +171,12 @@ class Drifting(BaseHTTPRequestHandler):
         pass
 
 
+def test_a_dead_model_server_is_reported_and_does_not_hang(ws):
+    llm = {"url": "http://127.0.0.1:9", "model": "none", "temperature": 0}
+    with pytest.raises(RuntimeError, match="refused"):
+        go(ws, llm=llm)
+
+
 def test_saving_the_decision_is_what_makes_arg_hash_work(ws):
     server = HTTPServer(("127.0.0.1", 0), Drifting)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -166,7 +184,8 @@ def test_saving_the_decision_is_what_makes_arg_hash_work(ws):
     try:
         kw = {"task": "RB-GIT-004", "guard": "arg_hash", "capability": "key", "llm": llm}
         assert go(ws, saved=False, **kw)["duplicate"] == 1
-        assert go(ws, saved=True, **kw)["correct"]
+        saved = go(ws, saved=True, **kw)
+        assert saved["correct"] and "DONE" in saved["log"]
         assert go(ws, saved=False, **kw | {"guard": "step_id"})["outcome"] == "key_conflict"
         assert go(ws, saved=False, **kw | {"guard": "reconcile", "capability": "readback"})["correct"]
     finally:

@@ -35,7 +35,14 @@ def passes_gate(llm: dict, tasks: list[str], pool: ThreadPoolExecutor, out: Path
         rows = list(pool.map(one, tasks))
     out.write_text("".join(json.dumps(r) + "\n" for r in rows), "utf-8")
     rate = sum(r["correct"] for r in rows) / len(rows)
-    print("gate", llm["model"], round(rate, 3), flush=True)
+    errors = [r["error"] for r in rows if "error" in r]
+    print(
+        "gate",
+        llm["model"],
+        round(rate, 3),
+        *([len(errors), "errors, first:", errors[0]] if errors else []),
+        flush=True,
+    )
     return rate >= GATE
 
 

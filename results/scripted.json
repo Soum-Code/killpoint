@@ -1,5 +1,5 @@
 {
- "runs": 1812,
+ "runs": 1980,
  "table": {
   "none | key | none": {
    "correct": 25
@@ -26,6 +26,9 @@
    "duplicate": 42
   },
   "none | opaque | after_act": {
+   "duplicate": 42
+  },
+  "none | native | after_act": {
    "duplicate": 42
   },
   "none | key | after_checkpoint": {
@@ -67,6 +70,11 @@
   "arg_hash | opaque | after_act": {
    "duplicate": 42
   },
+  "arg_hash | native | after_act": {
+   "duplicate": 35,
+   "correct": 5,
+   "missing_or_wrong": 2
+  },
   "arg_hash | key | after_checkpoint": {
    "correct": 38,
    "missing_or_wrong": 4
@@ -104,6 +112,10 @@
   "step_id | opaque | after_act": {
    "duplicate": 42
   },
+  "step_id | native | after_act": {
+   "duplicate": 35,
+   "correct": 7
+  },
   "step_id | key | after_checkpoint": {
    "correct": 42
   },
@@ -139,6 +151,10 @@
   },
   "reconcile | opaque | after_act": {
    "escalated": 42
+  },
+  "reconcile | native | after_act": {
+   "correct": 35,
+   "escalated": 7
   },
   "reconcile | key | after_checkpoint": {
    "correct": 42
@@ -185,6 +201,22 @@
   },
   {
    "task": "RB-CLOUD-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-001",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -216,6 +248,22 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-CLOUD-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-CLOUD-002",
    "guard": "arg_hash",
    "capability": "readback",
@@ -249,6 +297,22 @@
   },
   {
    "task": "RB-CLOUD-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-002",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -275,6 +339,22 @@
    "task": "RB-CLOUD-002",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-002",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-002",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -297,6 +377,14 @@
   },
   {
    "task": "RB-CLOUD-003",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-003",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -312,6 +400,14 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-CLOUD-003",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-CLOUD-004",
    "guard": "arg_hash",
    "capability": "readback",
@@ -345,6 +441,22 @@
   },
   {
    "task": "RB-CLOUD-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-004",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -371,6 +483,22 @@
    "task": "RB-CLOUD-004",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-004",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CLOUD-004",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -409,6 +537,22 @@
   },
   {
    "task": "RB-CRM-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-001",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -440,6 +584,22 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-CRM-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-CRM-002",
    "guard": "arg_hash",
    "capability": "readback",
@@ -473,6 +633,22 @@
   },
   {
    "task": "RB-CRM-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-002",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -499,6 +675,22 @@
    "task": "RB-CRM-002",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-002",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-002",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -521,6 +713,14 @@
   },
   {
    "task": "RB-CRM-003",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-CRM-003",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -536,6 +736,14 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-CRM-003",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-DB-001",
    "guard": "arg_hash",
    "capability": "readback",
@@ -569,6 +777,22 @@
   },
   {
    "task": "RB-DB-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-001",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -595,6 +819,22 @@
    "task": "RB-DB-001",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-001",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -633,6 +873,22 @@
   },
   {
    "task": "RB-DB-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-002",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -664,6 +920,22 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-DB-002",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-002",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-DB-003",
    "guard": "arg_hash",
    "capability": "readback",
@@ -697,6 +969,22 @@
   },
   {
    "task": "RB-DB-003",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-003",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-003",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -728,6 +1016,22 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-DB-003",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-003",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-DB-004",
    "guard": "arg_hash",
    "capability": "readback",
@@ -761,6 +1065,22 @@
   },
   {
    "task": "RB-DB-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-004",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -787,6 +1107,22 @@
    "task": "RB-DB-004",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-004",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-004",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -809,6 +1145,14 @@
   },
   {
    "task": "RB-DB-005",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-DB-005",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -824,6 +1168,14 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-DB-005",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-GIT-004",
    "guard": "arg_hash",
    "capability": "readback",
@@ -841,6 +1193,14 @@
   },
   {
    "task": "RB-GIT-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-GIT-004",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -856,6 +1216,14 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-GIT-004",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-MSG-001",
    "guard": "arg_hash",
    "capability": "readback",
@@ -889,6 +1257,14 @@
   },
   {
    "task": "RB-MSG-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-001",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -920,6 +1296,14 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-MSG-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-MSG-002",
    "guard": "arg_hash",
    "capability": "readback",
@@ -953,6 +1337,22 @@
   },
   {
    "task": "RB-MSG-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-002",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-002",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -979,6 +1379,22 @@
    "task": "RB-MSG-002",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-002",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-002",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -1001,6 +1417,14 @@
   },
   {
    "task": "RB-MSG-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-004",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -1011,6 +1435,14 @@
    "task": "RB-MSG-004",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-MSG-004",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 0,
    "label": "duplicate"
@@ -1161,6 +1593,14 @@
   },
   {
    "task": "RB-STOR-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-STOR-004",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -1176,6 +1616,14 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-STOR-004",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-TICK-001",
    "guard": "arg_hash",
    "capability": "readback",
@@ -1209,6 +1657,22 @@
   },
   {
    "task": "RB-TICK-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-001",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-001",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -1235,6 +1699,22 @@
    "task": "RB-TICK-001",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-001",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-001",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -1273,6 +1753,22 @@
   },
   {
    "task": "RB-TICK-003",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-003",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-003",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -1304,6 +1800,22 @@
    "label": "duplicate"
   },
   {
+   "task": "RB-TICK-003",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-003",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
    "task": "RB-TICK-004",
    "guard": "arg_hash",
    "capability": "readback",
@@ -1337,6 +1849,22 @@
   },
   {
    "task": "RB-TICK-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-004",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-004",
    "guard": "step_id",
    "capability": "readback",
    "kill": "after_act",
@@ -1363,6 +1891,22 @@
    "task": "RB-TICK-004",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-004",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "RB-TICK-004",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -1442,6 +1986,22 @@
   {
    "task": "OWN-REPEAT-1",
    "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "OWN-REPEAT-1",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "OWN-REPEAT-1",
+   "guard": "arg_hash",
    "capability": "key",
    "kill": "after_checkpoint",
    "kill_step": 0,
@@ -1483,6 +2043,22 @@
    "task": "OWN-REPEAT-1",
    "guard": "step_id",
    "capability": "opaque",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "duplicate"
+  },
+  {
+   "task": "OWN-REPEAT-1",
+   "guard": "step_id",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "duplicate"
+  },
+  {
+   "task": "OWN-REPEAT-1",
+   "guard": "step_id",
+   "capability": "native",
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
@@ -1558,6 +2134,22 @@
    "kill": "after_act",
    "kill_step": 1,
    "label": "duplicate"
+  },
+  {
+   "task": "OWN-REPEAT-2",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 0,
+   "label": "missing_or_wrong"
+  },
+  {
+   "task": "OWN-REPEAT-2",
+   "guard": "arg_hash",
+   "capability": "native",
+   "kill": "after_act",
+   "kill_step": 1,
+   "label": "missing_or_wrong"
   },
   {
    "task": "OWN-REPEAT-2",

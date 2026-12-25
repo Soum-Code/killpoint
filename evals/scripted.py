@@ -24,8 +24,9 @@ def label(r: dict) -> str:
 def main(workers: int) -> None:
     jobs = [
         (t, g, k, s, c)
-        for t, g, k, c in itertools.product(TASKS, GUARDS, KILLS, ("key", "readback", "opaque"))
+        for t, g, k, c in itertools.product(TASKS, GUARDS, KILLS, ("key", "readback", "opaque", "native"))
         for s in range(len(TASKS[t]["calls"]) if k != "none" else 1)
+        if c != "native" or k == "after_act"  # each tool's own support matters only in the dangerous window
     ]
     with workspace() as ws, ThreadPoolExecutor(workers) as pool:
         rows = list(

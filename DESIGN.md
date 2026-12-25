@@ -78,3 +78,19 @@ Same tasks, seeds, prompts, code and 60% gate. Every model that passes is report
 the result stays a one-model result and says so. There is no round 3.
 
 Outcome: `qwen2.5:14b-instruct` (100%) and `ministral-3:8b` (96%) passed; `ministral-3:14b` (32%) failed. Both are in the README.
+
+### Changes after round 2, from an independent review
+
+No live run was repeated. The raw rows are unchanged.
+
+- The scripted matrix also runs `after_act` with each tool's own support. Until then every published kill used the same support for all
+  tools, and the README did not say at the top that a saved decision needs a tool that honours the key.
+- The free-text split now looks at the killed call and not at the whole task: 31 of 43 runs, where it used to say 31 of 58.
+- The argument hash no longer ignores letter case, and large whole numbers stay exact, because `aB1` and `Ab1` can be two accounts.
+  Regrading every live row with the new rule changes no grade, and `live.json` uses it for how often calls changed. The live runs
+  themselves used the old, more forgiving hash. A repeat that differed only in case was absorbed then and would be an extra
+  effect now, so the reported argument-hash failures may be slightly low.
+- Agent runs now keep the model's last text reply, and the gate prints server errors, so a parsing or connection fault can be told apart
+  from a weak model.
+- An agent that crashed with a long traceback could hang the runner on Windows, because nobody was reading the error pipe. Errors now go to a file.
+  The published live runs were on Linux, where that pipe is far larger, and every planned run has a row.
