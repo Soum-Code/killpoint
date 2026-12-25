@@ -54,7 +54,7 @@
      "additionalProperties": false
     }
    },
-   "capability": "readback",
+   "capability": "opaque",
    "repeat": "adds",
    "free_text": []
   },
@@ -279,7 +279,7 @@
      "additionalProperties": false
     }
    },
-   "capability": "readback",
+   "capability": "opaque",
    "repeat": "adds",
    "free_text": []
   },
@@ -305,7 +305,7 @@
      "additionalProperties": false
     }
    },
-   "capability": "readback",
+   "capability": "opaque",
    "repeat": "adds",
    "free_text": []
   },
@@ -444,7 +444,7 @@
      "additionalProperties": false
     }
    },
-   "capability": "readback",
+   "capability": "opaque",
    "repeat": "adds",
    "free_text": []
   },
@@ -704,7 +704,7 @@
      "additionalProperties": false
     }
    },
-   "capability": "readback",
+   "capability": "opaque",
    "repeat": "adds",
    "free_text": []
   },
@@ -892,7 +892,7 @@
      "additionalProperties": false
     }
    },
-   "capability": "readback",
+   "capability": "opaque",
    "repeat": "adds",
    "free_text": []
   },

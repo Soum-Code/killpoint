@@ -153,8 +153,8 @@
    "escalated": 42
   },
   "reconcile | native | after_act": {
-   "correct": 35,
-   "escalated": 7
+   "correct": 27,
+   "escalated": 15
   },
   "reconcile | key | after_checkpoint": {
    "correct": 42
@@ -194,8 +194,8 @@
    "correct": 4
   },
   "reconcile | repeat adds": {
-   "correct": 14,
-   "escalated": 7
+   "escalated": 15,
+   "correct": 6
   }
  },
  "guard_failures": [

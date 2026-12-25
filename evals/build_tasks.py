@@ -13,7 +13,8 @@ import sys
 from pathlib import Path
 
 FREE = {"details", "memo", "text", "message", "resolution_note", "content", "alert_title", "payload", "data"}
-# Notifications cannot be read back or withdrawn. Tools with an idempotency_key field accept keys. The rest can be read.
+# Tools with an idempotency_key field accept keys. Notifications cannot be read back. Neither can a tool that only changes a number,
+# as these do in UndoBench's source: the number does not say who changed it. The rest leave a record or a named state.
 OPAQUE = {
     "send_slack_alert",
     "broadcast_sms_notification",
@@ -21,6 +22,12 @@ OPAQUE = {
     "page_oncall_engineer",
     "dispatch_resolution_notice",
     "queue_welcome_sequence",
+    "deduct_account_balance",
+    "credit_account_balance",
+    "allocate_dividend",
+    "reserve_inventory",
+    "update_rep_quota",
+    "drain_and_terminate",
 }
 # A real system would usually absorb an identical second call: it sets a named thing to a given value, or it carries a unique
 # ID or name. A judgement from names, descriptions and arguments. In doubt a tool is listed here, against this repo's headline.

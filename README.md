@@ -3,27 +3,24 @@
 An AI agent sends a payment, then its process dies before it can write down that the payment was sent.
 It restarts. Does the customer pay twice?
 
-**Short answer:** with no guard, the call is always sent twice. Whether that hurts depends on the tool. Setting replicas to 6
-twice changes nothing. Refunding, charging or paging twice does. For those tools:
+killpoint is an experiment on that moment. It runs its own small agent as a separate process, really kills it right after it
+acts, restarts it, and checks a ledger that outlived the crash: 1,680 kills with scripted decisions and 5,317 with three live models.
 
-- **The tool honours idempotency keys:** save the model's decision *before* acting, and use a key made of a run ID that survives the
-  restart plus the step number. That was right in 216 of 216 live runs over three models. The step number alone is dangerous: the
-  next job's step 1 would look like a retry of this one, and its payment would be skipped. A key hashed from the arguments is weaker.
-  It dropped second refunds that were intended. Without the saved decision it also let the action repeat in 20 of 28 runs
-  where the call carried free text, because the restarted model reworded it. (Those runs simulate key support. Most of the
-  alert and paging tools in them take no key by themselves.)
-- **The tool ignores keys, but keeps a record of each action you can query:** a key does nothing, even with a saved decision. Before
-  acting, save how many entries the record has. After a crash, look for your action among the newer entries only, or an
-  earlier identical action will be taken for it. A balance alone is not enough: it does not say who changed it.
-- **Neither:** nothing here can know what happened. Stop and ask a person.
+**Short answer:** with no guard, the call is always sent twice. That is harmless for "set replicas to 6", but not for a refund or a page.
+What to do depends on the tool:
 
-Most tools in these tasks ignore keys. With each tool's own support, saving the decision and sending a step key still repeated 35 of
-42 actions, 17 of them harmful. Saving it and then reconciling (key, look-up or stop) repeated none: 35 were correct and 7
-stopped for a person.
+| The tool | Do this | Result here |
+|---|---|---|
+| Honours idempotency keys | Save the model's decision *before* acting. Key: stored run ID + step number | 216 of 216 live runs correct |
+| Ignores keys, but records each action | Save the decision, then look for it among the new records | 42 of 42 scripted kills correct |
+| Neither, such as a bare balance or an alert | Stop and ask a person | No repeats, but a person is needed every time |
 
-killpoint is an experiment on that moment. It runs its own small tool-using agent as a separate process, really kills it
-(SIGKILL on Linux, TerminateProcess on Windows) at a chosen point, restarts it, and checks an effect ledger that
-outlived the crash.
+Two shortcuts fail:
+
+- **A key made from the call's content.** The restarted model rewords its text, so the key changes. At temperature 0.7, 20 of 28 calls
+  that carried free text and do harm when repeated were sent again (1 of 32 at temperature 0). It also drops an intended second refund.
+- **A key that the tool ignores.** With each tool's own support, a saved decision and a step key still repeated 35 of 42 actions, 17
+  of them harmful. Following the table repeated none: 27 were correct and 15 stopped for a person.
 
 ```
 decide -> [save decision] -> (before_act) -> act -> (after_act) -> checkpoint -> (after_checkpoint)
@@ -32,26 +29,35 @@ decide -> [save decision] -> (before_act) -> act -> (after_act) -> checkpoint ->
 
 ## Apply this to your agent
 
-killpoint tests its built-in agent and cannot be pointed at yours. The order of steps carries over:
+killpoint tests its built-in agent and cannot be pointed at yours. The order of steps carries over, with one tool call per step:
 
 ```
 run_id, step, pending = load_state()          # run_id is made once per job and stored
 if nothing is pending:
     decision = ask_model()
+    if the model says it is done: finish
     save_state(decision, record_length)       # on disk before anything happens
 elif the tool takes no key:                   # we crashed around this step
     if it keeps no record:      stop and ask a person
-    if decision in new entries: skip the call
-call_tool(decision, key=f"{run_id}:step-{step}")
-save_state(step done)
+    wait until the old request can no longer arrive
+    if decision in new entries: use that entry as the result and skip the call
+result = call_tool(decision, key=f"{run_id}:step-{step}")
+save_state(result, step + 1, nothing pending)
 ```
 
-[agent.py](src/killpoint/agent.py) is this loop in full.
+- **The wait matters.** If the crash hits while the request is under way, the action can land after you looked, and you would send it again.
+- **Keys expire.** Some services forget a key after a day or so. If the job was down for longer, treat the tool as one that takes no key.
+- **Keep the run ID in the key.** Without it, step 1 of the next job looks like a retry of this one, and its payment is skipped.
+- **Look at new entries only.** Otherwise an earlier identical action is taken for this one.
+
+[agent.py](src/killpoint/agent.py) is this loop in full, without the wait and the expiry check: its service commits before it replies and never
+forgets a key.
 
 ## One failure, traced
 
 Task: "Transfer $30 from Alice's account to Bob's account." The agent is killed right after the deduction, before the
 checkpoint. Both ledgers come from real runs of this repo.
+The right column needs a bank that lists each deduction. With only a balance to look at, the agent would stop and ask.
 
 | No guard | Saved decision + read-back |
 |---|---|
@@ -66,14 +72,14 @@ checkpoint. Both ledgers come from real runs of this repo.
 The table shows kills in the dangerous window (`after_act`), 42 kill targets per cell.
 
 The first three columns give every tool the same support. The last uses each tool's own: 7 of the 42 calls go to a tool
-that accepts a key, 28 to one that can be queried and 7 to one that offers neither.
+that accepts a key, 20 to one that can be queried and 15 to one that offers neither.
 
 | Guard | Tool accepts a key | Tool can be queried | Tool offers neither | Each tool's own support |
 |---|---|---|---|---|
 | None | 42 duplicated | 42 duplicated | 42 duplicated | 42 duplicated |
 | Key from a hash of the arguments | 38 correct, **4 lost** | 42 duplicated | 42 duplicated | 5 correct, 2 lost, **35 duplicated** |
 | Key from the step number | 42 correct | 42 duplicated | 42 duplicated | 7 correct, **35 duplicated** |
-| Saved decision, then reconcile | 42 correct | 42 correct | 42 stopped for a person | 35 correct, 7 stopped for a person |
+| Saved decision, then reconcile | 42 correct | 42 correct | 42 stopped for a person | 27 correct, 15 stopped for a person |
 
 "Duplicated" means that the tool accepted the same call twice. The simulated service never absorbs a repeat, but a real one often would.
 So each tool is labelled in [build_tasks.py](evals/build_tasks.py): *absorbed* if the call sets a named thing to a given value or carries a
@@ -84,7 +90,7 @@ unique ID or name, otherwise *adds*. This is a judgement from the tool descripti
 | None | 21 duplicated | 21 duplicated |
 | Key from a hash of the arguments | 2 correct, 2 lost, **17 duplicated** | 3 correct, 18 duplicated |
 | Key from the step number | 4 correct, **17 duplicated** | 3 correct, 18 duplicated |
-| Saved decision, then reconcile | 14 correct, 7 stopped for a person | 21 correct |
+| Saved decision, then reconcile | 6 correct, 15 stopped for a person | 21 correct |
 
 - A key protects nothing when the tool ignores it, even though every decision here was saved.
 - An argument hash loses work when a task needs the same call twice ("two refunds of $25"). It does so even without a crash.
@@ -92,7 +98,7 @@ unique ID or name, otherwise *adds*. This is a judgement from the tool descripti
   This also stops runs where the action had not happened yet (42 of 42 `before_act` kills).
 
 CI repeats all runs on Linux and Windows and fails if any count changes. Tests also crash the agent a second time while it recovers:
-reconcile still repeats and loses nothing.
+reconcile repeats nothing and loses nothing.
 
 ## Result 2: a live model decides again
 
@@ -181,7 +187,7 @@ The runner kills only after the agent reports that it is blocked at the kill poi
 - The tools are simulated. No real payment, mail or cloud service was tested.
 - Kills hit the agent process only. The tool service, disk and network do not fail here.
 - One agent, one call at a time, short tasks (one or two calls), and small open models (7B to 14B).
-- The service commits an effect before it replies and can be queried at once. A real one may lag, and read-back would then miss effects.
+- The service commits an effect before it replies and can be queried at once. A real one may lag, or commit after the crash, and read-back would then miss effects.
 - Read-back here is easier than in real life. The service returns an exact log of this run's calls. If someone else makes an identical
   call while the agent is down, the guard takes it for its own and skips the work (there is a test that shows this).
 - "Extra effect" counts repeated calls, not damage. See the *adds* and *absorbed* split.

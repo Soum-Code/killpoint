@@ -122,3 +122,11 @@ Again no live run was repeated and the raw rows are unchanged.
   stored run ID in every key, and a test runs the same refund in two jobs. Each published run already had its own namespace, so the
   results do not change.
 - The README now has the order of steps to copy, says that the agent is built in, and says that the free-text runs simulate key support.
+
+### Changes after a fourth independent review
+
+- Six tools that only change a number (balances, stock, quota, instance count) were labelled as readable, although the README says that a
+  balance is not enough. UndoBench's source shows that they keep no record. They now count as offering neither, so with each tool's own
+  support reconcile gives 27 correct and 15 stopped, where it used to say 35 and 7. The live kills assign support by arm and do not change.
+- The README opening is shorter and names the temperature: 20 of 28 at 0.7, but 1 of 32 at 0 without the restart notice.
+- The recipe now covers a request still under way, keys that expire, the end of the job, and the result of a skipped call.
