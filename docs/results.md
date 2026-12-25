@@ -120,5 +120,5 @@ The published runs used Ollama 0.40.25 on T4s with a 4,096-token context and the
 - Two-call tasks were killed at the first call twice and at the second once. With equal weight per call, 16 / 14 / 15% becomes 15 / 12 / 14%.
 - The overall 14 to 16% depends on the task mix: 7 of the 25 tasks need a call with a free-text field. It is not a rate to expect elsewhere.
 - The restarted request uses a new sampling seed, as an API call without a seed would. Retrying with the same fixed seed was not tested.
-- For your own agent, one kill per run is tested, always while a tool call waits. A crash between calls, a second crash and a request that lands late are not.
+- For your own agent, the basic test kills once per run, while a tool call waits. `--deep` adds a crash after a reply, a second crash and a request that lands late.
 - Nothing here is "exactly once". It shows which guard fails in which tested case.

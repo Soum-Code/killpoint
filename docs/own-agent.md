@@ -31,6 +31,7 @@ What your agent gets, as environment variables:
 | `KILLPOINT_URL` | Where its tools are |
 | `KILLPOINT_STATE` | An empty folder that survives the crash |
 | `KILLPOINT_RUN_ID` | An ID for the job, the same after the restart |
+| `KILLPOINT_LATE` | For how many seconds after a restart a request of the dead process can still arrive: 10 with `--deep`, else 0 |
 
 What it can call:
 
@@ -49,7 +50,24 @@ The command exits with 1 if anything was repeated, lost or wrong, or if the agen
 uv run killpoint --only RB-PAY-001 -- python examples/my_agent.py http://localhost:11434/v1 qwen2.5:7b-instruct
 ```
 
-**Your own tools:** `--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`.
+## The deep test
+
+`--deep` adds six harder crashes to the two basic ones, for every call:
+
+| In the report | What happens |
+|---|---|
+| `after_reply` | The agent got the reply and goes on. It dies a moment later, for example before it has saved the result |
+| `late` | The agent dies while its request is under way. The request takes effect about 9 seconds after the restart |
+| `before_act + before_act`, `before_act + after_act`, `after_act + before_act`, `after_act + after_act` | The restarted agent is killed as well, at the first call that it makes |
+
+- **To pass `late`**, an agent that looks at the records must first wait `KILLPOINT_LATE` seconds. If it looks at once, it finds nothing, acts again, and then the old
+  request lands too. A tool that honours keys needs no wait. If your agent needs more than 9 seconds to start, the request lands before it looks, and this test is too easy.
+- **`not reached`** means that the planned crash did not come and the result was right: the agent had already finished, or made no further call after the first crash.
+  A very fast agent often finishes before the `after_reply` kill, which comes about a tenth of a second after the reply.
+
+## Your own tools
+
+ `--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`.
 `free_text` (optional) lists arguments whose wording may differ without being graded wrong:
 
 ```json
@@ -64,5 +82,5 @@ uv run killpoint --only RB-PAY-001 -- python examples/my_agent.py http://localho
 ```
 
 **Before you start:** killpoint only sees calls to `KILLPOINT_URL`. If your agent still holds real payment or mail tools, they really run, every
-time it starts. The simulated tools answer `{"status": "ok"}` and nothing else. The full set starts your agent about 190 times, so use `--only` first if
+time it starts. The simulated tools answer `{"status": "ok"}` and nothing else. The full set starts your agent about 190 times (up to 870 with `--deep`), so use `--only` first if
 the model costs money. `--workers` sets how many run at once (4) and `--timeout` the seconds per start (120).

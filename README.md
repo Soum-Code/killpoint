@@ -53,6 +53,8 @@ RB-DB-001, killed after_act, call 1: repeated
 4 kills, 2 bad outcomes
 ```
 
+Add `--deep` to also crash the restarted agent, crash it right after a reply, and let a request of the dead process arrive late.
+
 The exit code is 1 if anything went wrong, so it can run in CI. **killpoint only sees calls to its own URL: take real payment or mail tools out first.**
 
 [How to connect an agent, use your own tools and tasks, and read the report](docs/own-agent.md) ·
@@ -81,7 +83,7 @@ save_state(result, step + 1, nothing pending)
 - **Keep the run ID in the key.** Without it, step 1 of the next job looks like a retry of this one, and its payment is skipped.
 - **Look at new entries only.** Otherwise an earlier identical action is taken for this one.
 
-The wait and the expiry check are advice. killpoint does not test them.
+`killpoint --deep` tests the wait. The expiry check is advice and is not tested.
 
 ## Three real frameworks
 
@@ -103,7 +105,7 @@ advice. Following it repeated and lost nothing here. The price: the careful agen
 - **The careful agents save something before each call.** LangGraph saves a checkpoint, the OpenAI SDK a `RunState` paused for an approval that the
   code gives itself, and DBOS a small step. The key is the run ID, the saved position in the run and the tool call ID. The ID alone is not enough, because some
   model providers reuse IDs. The OpenAI agent uses only the ID, since the SDK itself needs unique ones.
-- **They do not wait for late requests** before they look at the records. A real service needs that.
+- **Before they look at the records they wait** for late requests, as long as killpoint tells them to. A real service needs that too.
 - `SQLiteSession` stores the conversation and is not made for crash recovery. Starting again on the same session was this repo's choice.
 
 Versions: LangGraph 1.3.6 with its SQLite checkpointer, OpenAI Agents SDK 0.30.0, Pydantic AI 2.84.0 with DBOS 3.9.0 on SQLite.
