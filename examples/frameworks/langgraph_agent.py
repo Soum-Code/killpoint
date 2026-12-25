@@ -73,12 +73,15 @@ def make_tool(spec):
 
 tools = [make_tool(t["function"]) for t in info["tools"]]
 llm = ChatOpenAI(base_url=LLM, model=MODEL, api_key=os.environ.get("LLM_API_KEY", "none"), temperature=0)
-# One call per step, because "seen" and the restart logic are about one call.
+# One call per step, because "seen" and the restart logic are about one call. A server may ignore this, see model().
 llm = llm.bind_tools(tools, **({"parallel_tool_calls": False} if CAREFUL else {}))
 
 
 def model(state: State):
-    return {"messages": [llm.invoke(state["messages"])]}
+    reply = llm.invoke(state["messages"])
+    if CAREFUL:
+        reply.tool_calls = reply.tool_calls[:1]  # the model asks for the others again in the next step
+    return {"messages": [reply]}
 
 
 def record(state: State):

@@ -8,6 +8,7 @@ KILLPOINT_LATE is how many seconds after a restart a request of the dead process
 """
 
 import argparse
+import contextlib
 import json
 import os
 import shutil
@@ -46,7 +47,8 @@ def kill_tree(p: subprocess.Popen) -> None:
     if sys.platform == "win32":
         subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True, check=False)
     else:
-        os.killpg(p.pid, signal.SIGKILL)
+        with contextlib.suppress(PermissionError):  # macOS, if it has just ended by itself
+            os.killpg(p.pid, signal.SIGKILL)
     p.wait(10)
 
 
@@ -124,7 +126,7 @@ def run_agent(
                     else:
                         raise RuntimeError("the process that called the tool survived the kill of the agent")
                     break  # start it again
-                if time.monotonic() > start + timeout:
+                if time.monotonic() > start + timeout + (late if killed else 0):  # its wait is on us
                     outcome = "timed out"
                     break
                 time.sleep(0.05)
@@ -141,7 +143,7 @@ def run_agent(
         "kill": " + ".join(kills) or "none",
         "kill_step": kill_step,
         "kills": killed,
-        "label": result if killed == len(kills) or result in BAD else "not reached",
+        "label": result if killed == len(kills) or result in (*BAD, "stopped") else "not reached",
         "calls": run["calls"],
         "tool": run["held"][0] if killed else None,
         "effects": effects,

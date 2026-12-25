@@ -1,6 +1,6 @@
 """Crash-test one agent per framework. The model is a stand-in with fixed answers, so failures come from the framework's resume.
 
-Usage: uv run --group frameworks python evals/frameworks.py NAME [workers] [--deep]      NAME is a key of RUNS
+Usage: uv run --group frameworks python evals/frameworks.py NAME [workers [--deep]]      NAME is a key of RUNS
 """
 
 import subprocess
@@ -25,6 +25,11 @@ RUNS = {
         "careful",
         "sync",
     ],  # the model repeats its call IDs
+    "langgraph-careful-all-at-once": [
+        "langgraph_agent.py",
+        "careful",
+        "sync",
+    ],  # the model asks for all calls in one reply
     "openai-agents-plain": ["openai_agents_agent.py", "plain"],
     "openai-agents-careful": ["openai_agents_agent.py", "careful"],
     "pydantic-dbos-plain": ["pydantic_dbos_agent.py", "plain"],
@@ -39,7 +44,7 @@ def main(name: str, workers: str = "4", *flags: str) -> None:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     model = [
         f"http://127.0.0.1:{server.server_port}/v1",
-        "reused-ids" if name.endswith("reused-ids") else "oracle",
+        next((m for m in ("reused-ids", "all-at-once") if name.endswith(m)), "oracle"),
     ]
     command = [sys.executable, "-m", "killpoint.check", "--workers", workers, *flags, "--"]
     command += [sys.executable, str(AGENTS / agent), *options, *model]

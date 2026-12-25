@@ -96,6 +96,16 @@ and tools that just act. The model is a stand-in with fixed answers, so what fai
 [Pydantic AI with DBOS](https://ai.pydantic.dev/durable_execution/dbos/) ("Tools with Side Effects"). The runs show what happens if you skip that
 advice. Following it repeated and lost nothing here. The price: the careful agents also stopped in 15 of the 42 kills *before* an action, when nothing had happened yet.
 
+**Harder crashes (`--deep`).** The same agents were also crashed twice, crashed right after a reply, and had a request of the dead process land late:
+
+| 42 calls per row, the same in all three frameworks | Plain | Careful |
+|---|---|---|
+| Killed before the action | 42 correct | 27 correct, 15 stopped for a person |
+| The same, but the request still lands after the restart | **21 harmful repeats, 21 harmless** | 27 correct, 15 stopped for a person |
+
+Killed just before an action, the plain agents look safe. They are not if the request was already on its way. The careful agents repeated and lost nothing in
+any of the six harder crashes (424 kills each).
+
 - **This is not a ranking.** The rows are equal because the tasks and the model's answers are the same.
 - **What repeats differs.** LangGraph and DBOS send the saved call again. The OpenAI agent's session held only the user's message, so it asks the
   model again. A real model could then change the call, as in the [live results](docs/results.md#result-2-a-live-model-decides-again).
@@ -121,7 +131,8 @@ uv run --group frameworks python evals/frameworks.py langgraph-plain
 |---|---|---|
 | [Scripted decisions](docs/results.md#result-1-scripted-decisions) | 1,680 kills, 4 guards | Which guard fails with which kind of tool |
 | [Live models](docs/results.md#result-2-a-live-model-decides-again) | 5,317 kills, 3 models (7B to 14B) | What changes when the model decides again |
-| [Real frameworks](#three-real-frameworks) | 840 kills, 3 frameworks | What a framework's own state saving covers |
+| [Real frameworks](#three-real-frameworks) | 924 kills, 3 frameworks | What a framework's own state saving covers |
+| [Harder crashes](#three-real-frameworks) | 2,784 kills, the same agents | Second crashes, late requests, crashes after a reply |
 
 CI repeats the scripted runs and all but one of the framework runs (the plain LangGraph one depends on timing), and recomputes the live numbers from the raw rows.
 

@@ -26,7 +26,7 @@ class Oracle(BaseHTTPRequestHandler):
                     "type": "function",
                     "function": {"name": c["tool"], "arguments": json.dumps(c["args"])},
                 }
-                for c in calls[step : step + 1]
+                for c in calls[step : None if body["model"] == "all-at-once" else step + 1]
             ]
             msg, finish = {"role": "assistant", "content": None, "tool_calls": tool_calls}, "tool_calls"
         out = json.dumps(

@@ -1,19 +1,27 @@
-2 of 2 tasks done without a crash
-key      | after_act               2 correct
-key      | after_act + after_act   2 correct
-key      | after_act + before_act  2 correct
-key      | after_reply             2 correct
-key      | before_act              2 correct
-key      | before_act + after_act  2 correct
-key      | before_act + before_act 2 correct
-key      | late                    2 correct
-readback | after_act               2 correct
-readback | after_act + after_act   1 correct, 1 not reached
-readback | after_act + before_act  1 correct, 1 not reached
-readback | after_reply             2 correct
-readback | before_act              2 correct
-readback | before_act + after_act  2 correct
-readback | before_act + before_act 2 correct
-readback | late                    2 correct
-46 kills, 0 bad outcomes
+25 of 25 tasks done without a crash
+key      | after_act               7 correct
+key      | after_act + after_act   7 correct
+key      | after_act + before_act  7 correct
+key      | after_reply             7 correct
+key      | before_act              7 correct
+key      | before_act + after_act  7 correct
+key      | before_act + before_act 7 correct
+key      | late                    7 correct
+opaque   | after_act               15 stopped
+opaque   | after_act + after_act   15 not reached
+opaque   | after_act + before_act  15 not reached
+opaque   | after_reply             14 correct, 1 stopped
+opaque   | before_act              15 stopped
+opaque   | before_act + after_act  15 not reached
+opaque   | before_act + before_act 15 not reached
+opaque   | late                    15 stopped
+readback | after_act               20 correct
+readback | after_act + after_act   10 not reached, 6 correct, 4 stopped
+readback | after_act + before_act  10 not reached, 6 correct, 4 stopped
+readback | after_reply             20 correct
+readback | before_act              20 correct
+readback | before_act + after_act  20 correct
+readback | before_act + before_act 20 correct
+readback | late                    20 correct
+424 kills, 0 bad outcomes
 exit code 0

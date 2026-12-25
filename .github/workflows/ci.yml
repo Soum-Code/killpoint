@@ -30,6 +30,7 @@ jobs:
           - langgraph-plain-sync-slow-disk
           - langgraph-careful
           - langgraph-careful-reused-ids
+          - langgraph-careful-all-at-once
           - openai-agents-plain
           - openai-agents-careful
           - pydantic-dbos-plain
@@ -40,26 +41,26 @@ jobs:
       - run: uv sync --locked --group frameworks
       - run: uv run --group frameworks python evals/frameworks.py ${{ matrix.run }}
       - run: git add -N results && git diff --exit-code results/frameworks  # -N: a result that was never published fails too
-  deep:  # second crash, crash after a reply, late request: the careful agents must pass (0) and the plain ones be caught (1)
+  deep:  # second crash, crash after a reply, late request: the careful agents must pass and the plain ones be caught
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {run: langgraph-careful, code: 0}
-          - {run: openai-agents-careful, code: 0}
-          - {run: pydantic-dbos-careful, code: 0}
-          - {run: langgraph-plain-sync, code: 1}
-          - {run: openai-agents-plain, code: 1}
-          - {run: pydantic-dbos-plain, code: 1}
+          - {run: langgraph-careful, want: "exit code 0"}
+          - {run: openai-agents-careful, want: "exit code 0"}
+          - {run: pydantic-dbos-careful, want: "exit code 0"}
+          - {run: langgraph-plain-sync, want: "late .* repeated"}
+          - {run: openai-agents-plain, want: "late .* repeated"}
+          - {run: pydantic-dbos-plain, want: "late .* repeated"}
     steps:
       - uses: actions/checkout@v5
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked --group frameworks
       - run: uv run --group frameworks python evals/frameworks.py ${{ matrix.run }} 8 --deep
       # Not compared line by line: how many kills after a reply hit in time depends on the machine.
-      - run: grep "^exit code ${{ matrix.code }}$" results/frameworks/${{ matrix.run }}-deep.txt
+      - run: grep "${{ matrix.want }}" results/frameworks/${{ matrix.run }}-deep.txt
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10

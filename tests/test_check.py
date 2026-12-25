@@ -83,7 +83,8 @@ def test_the_example_agent_passes_the_deep_test(model):
         for kill in ("late", "before_act + before_act", "before_act + after_act"):
             assert f"{kind} | {kill:23} 1 correct" in out
     assert f"key      | {'after_act + after_act':23} 1 correct" in out  # with a record, nothing is sent again
-    assert f"opaque   | {'late':23} 1 stopped" in out
+    for kill in ("late", "before_act + after_act"):  # it stops after the first crash, which must show
+        assert f"opaque   | {kill:23} 1 stopped" in out
 
 
 def test_an_agent_that_looks_without_waiting_repeats_a_late_request(model, tmp_path):

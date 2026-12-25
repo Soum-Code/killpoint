@@ -137,7 +137,7 @@ Again no live run was repeated and the raw rows are unchanged.
   or after it commits, and the runner kills the agent while it waits. This works for any language and needs no change to the agent's loop.
 - The runner kills the whole process tree, since `uv run`, `npm` and a Windows venv start the real process as a child. The held connection must
   then close. If it stays open, the caller is still alive (say, in a container), and the test stops with an error instead of giving a verdict.
-- The kill at the call covers the dangerous window and the moment before it. There is no kill between the checkpoint and the next call.
+- The kill at the call covers the dangerous window and the moment before it. The basic test has no kill between the checkpoint and the next call; `--deep` adds one shortly after the reply.
 - Only tasks that the agent gets right without a crash are crash-tested, the same rule as for the live models.
 - Harm comes first in the verdict: an agent that repeats a payment and then stops for a person counts as repeated.
 
@@ -149,6 +149,17 @@ Again no live run was repeated and the raw rows are unchanged.
   the calls made in the run without a crash, and the table names the tool whose call was really killed.
 - A harmless repeat without a crash no longer excludes a task from crash testing.
 - The report no longer breaks on Windows when an agent prints characters that the pipe cannot encode.
+
+### The deep test
+
+- Added because three limits were listed that the tool service could remove: a second crash, a crash between calls, and a request that lands late.
+- **Second kill:** at the first call that the restarted agent makes, before or after it takes effect. Reading records is not a call.
+- **After a reply:** the runner kills as soon as it sees that the reply went out. The exact moment varies, so CI does not compare those counts.
+- **Late request:** it takes effect 9 seconds after the restart and the agent is told 10, so that an agent that waits in full is never blamed. The time
+  counts from the start of the process, because the runner cannot see when the agent looks. A process that needs more than 9 seconds to start gets an easy test.
+- A seventh independent review found that the wait counted against `--timeout`, that agents which stopped after the first of two crashes were
+  shown as "not reached", and that the careful LangGraph agent lost an action if the model asked for two identical calls in one reply. It now takes
+  one call per reply, and a run with a model that asks for all calls at once tests it.
 
 ## Framework agents
 
