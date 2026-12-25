@@ -104,7 +104,7 @@ advice. Following it repeated and lost nothing here. The price: the careful agen
 | The same, but the request still lands after the restart | **21 harmful repeats, 21 harmless** | 27 correct, 15 stopped for a person |
 
 Killed just before an action, the plain agents look safe. They are not if the request was already on its way. The careful agents repeated and lost nothing in
-any of the six harder crashes (424 kills each).
+any of the six harder crashes (340 kills each).
 
 - **This is not a ranking.** The rows are equal because the tasks and the model's answers are the same.
 - **What repeats differs.** LangGraph and DBOS send the saved call again. The OpenAI agent's session held only the user's message, so it asks the
@@ -157,7 +157,7 @@ uv run --group frameworks python evals/frameworks.py langgraph-plain
 | [Live models](docs/results.md#result-2-a-live-model-decides-again) | 5,317 kills, 3 models (7B to 14B) | What changes when the model decides again |
 | [Real frameworks](#three-real-frameworks) | 924 kills, 3 frameworks | What a framework's own state saving covers |
 | [Frameworks with a real model](#with-a-real-model) | 551 kills, Qwen2.5 7B | What parallel tool calls and a model's own mistakes add |
-| [Harder crashes](#three-real-frameworks) | 2,784 kills, the same agents | Second crashes, late requests, crashes after a reply |
+| [Harder crashes](#three-real-frameworks) | 2,784 kills with the basic ones, the same agents | Second crashes, late requests, crashes after a reply |
 
 CI repeats the scripted runs and all but one of the framework runs (the plain LangGraph one depends on timing), and recomputes the live numbers from the raw rows.
 

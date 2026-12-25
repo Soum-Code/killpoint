@@ -95,7 +95,9 @@ def test_an_agent_that_looks_without_waiting_repeats_a_late_request(model, tmp_p
 
         def go(agent):
             command = [sys.executable, str(agent), model, "oracle"]
-            return check.run_agent(url, folder, command, TASKS["RB-DB-002"], ("late",), 1, late=5)["label"]
+            # The wait of 5 seconds must not count against the time limit of 5 seconds.
+            r = check.run_agent(url, folder, command, TASKS["RB-DB-002"], ("late",), 1, timeout=5, late=5)
+            return r["label"]
 
         assert (go(EXAMPLE), go(hasty)) == ("correct", "repeated")
 

@@ -67,7 +67,7 @@ uv run killpoint --only RB-PAY-001 -- python examples/my_agent.py http://localho
 
 ## Your own tools
 
- `--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`.
+`--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`.
 `free_text` (optional) lists arguments whose wording may differ without being graded wrong:
 
 ```json
