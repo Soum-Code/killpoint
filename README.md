@@ -18,7 +18,7 @@ it should have done. It works on any agent that you can start from a command lin
 | Pydantic AI with DBOS | 21 harmful repeats, 21 harmless | 27 correct, 15 stopped for a person |
 
 A harmful repeat is a second refund or a second page. A harmless one sets the same value again.
-The model was a stand-in with fixed answers. [These are not framework bugs](#three-real-frameworks).
+The model was a stand-in with fixed answers; [a real model](#with-a-real-model) led to more repeats, not fewer. [These are not framework bugs](#three-real-frameworks).
 
 **The fix depends on the tool.** Save the model's decision *before* acting. After a crash:
 
@@ -118,6 +118,30 @@ any of the six harder crashes (424 kills each).
 - **Before they look at the records they wait** for late requests, as long as killpoint tells them to. A real service needs that too.
 - `SQLiteSession` stores the conversation and is not made for crash recovery. Starting again on the same session was this repo's choice.
 
+### With a real model
+
+The same agents with Qwen2.5 7B at temperature 0. Only tasks that an agent got right without a crash are crash-tested (23 to 25 of 25).
+
+| Agent | Kills | Repeated harmfully | Repeated harmlessly | Correct | Stopped for a person | Lost |
+|---|---|---|---|---|---|---|
+| LangGraph, plain | 76 | 44 | 24 | 8 | 0 | 0 |
+| OpenAI Agents SDK, plain | 84 | 46 | 30 | 8 | 0 | 0 |
+| Pydantic AI with DBOS, plain | 76 | 25 | 16 | 35 | 0 | 0 |
+| LangGraph, careful | 79 | 0 | 1 | 49 | 28 | 1 |
+| OpenAI Agents SDK, careful | 84 | 0 | 7 | 49 | 28 | 0 |
+| Pydantic AI with DBOS, careful | 76 | 0 | 0 | 48 | 28 | 0 |
+| [my_agent.py](examples/my_agent.py) | 76 | 1 | 0 | 47 | 28 | 0 |
+
+- **A real model often asks for two actions in one reply.** The stand-in never did. Plain LangGraph and the plain OpenAI agent then run both at once, and a kill *before* one of
+  them also repeated the other, finished one: 18 harmful repeats in each, where the stand-in runs had none. DBOS saves each finished call by itself, and had 2.
+- **No careful framework agent repeated anything harmful.** The one lost step (`RB-TICK-004`) is the model's: it stopped too early, as it did on that task
+  without any crash in 4 of the other 6 runs. The OpenAI agent's model also repeated a harmless task by itself, without a crash.
+- **The one harmful repeat of the example agent** was a third refund where two were wanted. Each of its keys works once, so the model must have asked a third
+  time. It did not happen again in 30 more runs, 15 of them with the same crash.
+- Tasks that failed without a crash (the model skipped or repeated a step) are not in the table. The full outputs are in [results/real-model](results/real-model).
+
+One model, one run per kill, on GitHub's CPU machines: [the workflow](.github/workflows/real-model.yml) repeats it.
+
 Versions: LangGraph 1.3.6 with its SQLite checkpointer, OpenAI Agents SDK 0.30.0, Pydantic AI 2.84.0 with DBOS 3.9.0 on SQLite.
 The agents are in [examples/frameworks](examples/frameworks) and the outputs in [results/frameworks](results/frameworks). To repeat one:
 
@@ -132,6 +156,7 @@ uv run --group frameworks python evals/frameworks.py langgraph-plain
 | [Scripted decisions](docs/results.md#result-1-scripted-decisions) | 1,680 kills, 4 guards | Which guard fails with which kind of tool |
 | [Live models](docs/results.md#result-2-a-live-model-decides-again) | 5,317 kills, 3 models (7B to 14B) | What changes when the model decides again |
 | [Real frameworks](#three-real-frameworks) | 924 kills, 3 frameworks | What a framework's own state saving covers |
+| [Frameworks with a real model](#with-a-real-model) | 551 kills, Qwen2.5 7B | What parallel tool calls and a model's own mistakes add |
 | [Harder crashes](#three-real-frameworks) | 2,784 kills, the same agents | Second crashes, late requests, crashes after a reply |
 
 CI repeats the scripted runs and all but one of the framework runs (the plain LangGraph one depends on timing), and recomputes the live numbers from the raw rows.

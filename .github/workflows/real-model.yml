@@ -1,9 +1,6 @@
-# The framework agents with a real model instead of the stand-in, on CPU. Slow, so it runs by hand or when this file changes.
+# The framework agents with a real model instead of the stand-in, on CPU. Slow, so it only runs by hand.
 name: real model
-on:
-  workflow_dispatch:
-  push:
-    paths: [.github/workflows/real-model.yml]
+on: workflow_dispatch
 permissions:
   contents: read
 env:

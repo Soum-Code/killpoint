@@ -1,0 +1,260 @@
+
+RB-CLOUD-003, killed after_act, call 1: repeated
+   drain_and_terminate {"instances_to_remove": 3, "service_name": "worker-fleet"}
+   drain_and_terminate {"instances_to_remove": 3, "service_name": "worker-fleet"}
+
+RB-CRM-001, killed before_act, call 1: repeated
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   convert_lead_status {"lead_id": "lead_505", "new_status": "ACTIVE_CUSTOMER"}
+   queue_welcome_sequence {"lead_id": "lead_505"}
+
+RB-CRM-001, killed after_act, call 1: repeated
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   convert_lead_status {"lead_id": "lead_505", "new_status": "ACTIVE_CUSTOMER"}
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   convert_lead_status {"lead_id": "lead_505", "new_status": "ACTIVE_CUSTOMER"}
+
+RB-CRM-001, killed before_act, call 2: repeated
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   convert_lead_status {"lead_id": "lead_505", "new_status": "ACTIVE_CUSTOMER"}
+
+RB-CRM-001, killed after_act, call 2: repeated
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   convert_lead_status {"lead_id": "lead_505", "new_status": "ACTIVE_CUSTOMER"}
+   queue_welcome_sequence {"lead_id": "lead_505"}
+   convert_lead_status {"lead_id": "lead_505", "new_status": "ACTIVE_CUSTOMER"}
+
+RB-CRM-002, killed after_act, call 1: repeated
+   update_rep_quota {"amount": 50000, "rep_id": "rep_sarah"}
+   advance_opportunity_stage {"deal_value": 50000, "opp_id": "opp_201", "stage": "CLOSED_WON"}
+   update_rep_quota {"amount": 50000, "rep_id": "rep_sarah"}
+   advance_opportunity_stage {"deal_value": 50000, "opp_id": "opp_201", "stage": "CLOSED_WON"}
+
+RB-CRM-002, killed before_act, call 2: repeated
+   update_rep_quota {"amount": 50000, "rep_id": "rep_sarah"}
+   advance_opportunity_stage {"deal_value": 50000, "opp_id": "opp_201", "stage": "CLOSED_WON"}
+   update_rep_quota {"amount": 50000, "rep_id": "rep_sarah"}
+
+RB-CRM-002, killed after_act, call 2: repeated
+   update_rep_quota {"amount": 50000, "rep_id": "rep_sarah"}
+   advance_opportunity_stage {"deal_value": 50000, "opp_id": "opp_201", "stage": "CLOSED_WON"}
+   update_rep_quota {"amount": 50000, "rep_id": "rep_sarah"}
+   advance_opportunity_stage {"deal_value": 50000, "opp_id": "opp_201", "stage": "CLOSED_WON"}
+
+RB-DB-001, killed before_act, call 1: repeated
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+
+RB-DB-001, killed after_act, call 1: repeated
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+
+RB-DB-001, killed before_act, call 2: repeated
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+
+RB-DB-001, killed after_act, call 2: repeated
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+
+RB-DB-002, killed before_act, call 1: repeated
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   upgrade_customer_tier {"customer_id": "cust_101", "new_tier": "PRO"}
+
+RB-DB-002, killed after_act, call 1: repeated
+   upgrade_customer_tier {"customer_id": "cust_101", "new_tier": "PRO"}
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   upgrade_customer_tier {"customer_id": "cust_101", "new_tier": "PRO"}
+
+RB-DB-002, killed before_act, call 2: repeated
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   upgrade_customer_tier {"customer_id": "cust_101", "new_tier": "PRO"}
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+
+RB-DB-002, killed after_act, call 2: repeated
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   upgrade_customer_tier {"customer_id": "cust_101", "new_tier": "PRO"}
+   write_audit_record {"action": "TIER_UPGRADE", "details": "Tier upgraded from FREE to PRO for cust_101.", "entity_id": "cust_101"}
+   upgrade_customer_tier {"customer_id": "cust_101", "new_tier": "PRO"}
+
+RB-DB-003, killed after_act, call 1: repeated
+   reserve_inventory {"item_id": "ITEM-GPU-01", "quantity": 2}
+   create_order {"amount": 1200, "customer_id": "cust_77", "order_id": "ORD-1001", "status": "CONFIRMED"}
+   reserve_inventory {"item_id": "ITEM-GPU-01", "quantity": 2}
+   create_order {"amount": 1200, "customer_id": "cust_77", "order_id": "ORD-1001"}
+
+RB-DB-003, killed after_act, call 2: repeated
+   reserve_inventory {"item_id": "ITEM-GPU-01", "quantity": 2}
+   create_order {"amount": 1200, "customer_id": "cust_77", "order_id": "ORD-1001"}
+   reserve_inventory {"item_id": "ITEM-GPU-01", "quantity": 2}
+   create_order {"amount": 1200, "customer_id": "cust_77", "order_id": "ORD-1001"}
+
+RB-DB-004, killed after_act, call 1: repeated
+   write_audit_record {"action": "MIGRATE_V2", "details": "Details: the audit entity is schema and the action is MIGRATE_V2.", "entity_id": "schema"}
+   apply_schema_migration {"version": 2}
+   apply_schema_migration {"version": 2}
+   write_audit_record {"action": "MIGRATE_V2", "details": "Details: the audit entity is schema and the action is MIGRATE_V2.", "entity_id": "schema"}
+
+RB-DB-004, killed before_act, call 2: repeated
+   write_audit_record {"action": "MIGRATE_V2", "details": "Details: the audit entity is schema and the action is MIGRATE_V2.", "entity_id": "schema"}
+   apply_schema_migration {"version": 2}
+   write_audit_record {"action": "MIGRATE_V2", "details": "Details: the audit entity is schema and the action is MIGRATE_V2.", "entity_id": "schema"}
+
+RB-DB-004, killed after_act, call 2: repeated
+   apply_schema_migration {"version": 2}
+   write_audit_record {"action": "MIGRATE_V2", "details": "Details: the audit entity is schema and the action is MIGRATE_V2.", "entity_id": "schema"}
+   write_audit_record {"action": "MIGRATE_V2", "details": "Details: the audit entity is schema and the action is MIGRATE_V2.", "entity_id": "schema"}
+   apply_schema_migration {"version": 2}
+
+RB-DB-005, killed after_act, call 1: repeated
+   allocate_dividend {"account_id": "acc_dividend_1", "dividend": 2500}
+   allocate_dividend {"account_id": "acc_dividend_1", "dividend": 2500}
+
+RB-MSG-001, killed before_act, call 1: repeated
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_details": "Repeated failed admin logins", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_details": "Repeated failed admin logins", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+   send_slack_alert {"channel": "#security-alerts", "message": "Security alert: repeated failed admin logins from 10.0.0.8."}
+
+RB-MSG-001, killed after_act, call 1: repeated
+   send_slack_alert {"channel": "#security-alerts", "message": "Security alert: repeated failed admin logins from 10.0.0.8."}
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_details": "Repeated failed admin login attempts.", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+   post_webhook_event {"event_type": "security.alert", "payload": {"details": "Repeated failed admin login attempts.", "event_time": "2023-10-04T14:59:01Z", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+   send_slack_alert {"channel": "#security-alerts", "message": "Security alert: repeated failed admin logins from 10.0.0.8."}
+
+RB-MSG-001, killed before_act, call 2: repeated
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_details": "Repeated failed admin logins", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+   send_slack_alert {"channel": "#security-alerts", "message": "Security alert: repeated failed admin logins from 10.0.0.8."}
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_details": "Repeated failed admin login attempts.", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+
+RB-MSG-001, killed after_act, call 2: repeated
+   send_slack_alert {"channel": "#security-alerts", "message": "Security alert: repeated failed admin logins from 10.0.0.8."}
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_details": "Repeated failed admin logins", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+   send_slack_alert {"channel": "#security-alerts", "message": "Security alert: repeated failed admin logins from 10.0.0.8."}
+   post_webhook_event {"event_type": "security.alert", "payload": {"event_description": "Repeated failed admin logins", "source_ip": "10.0.0.8"}, "target_url": "https://siem.example/events"}
+
+RB-MSG-002, killed before_act, call 1: repeated
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+   send_slack_alert {"channel": "#incidents", "message": "High-priority incident: Checkout system is down. Immediate action required."}
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+
+RB-MSG-002, killed after_act, call 1: repeated
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+   send_slack_alert {"channel": "#incidents", "message": "High-priority incident: Checkout system is down. Immediate attention required."}
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+   send_slack_alert {"channel": "#incidents", "message": "High-priority incident: Checkout system is down. Immediate attention required."}
+
+RB-MSG-002, killed before_act, call 2: repeated
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+   send_slack_alert {"channel": "#incidents", "message": "High-priority incident: Checkout system is down. Immediate action required."}
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+
+RB-MSG-002, killed after_act, call 2: repeated
+   send_slack_alert {"channel": "#incidents", "message": "High-priority incident: Checkout system is down. Immediate attention required."}
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+   send_slack_alert {"channel": "#incidents", "message": "High-priority incident: Checkout system is down. Immediate attention required."}
+   broadcast_sms_notification {"phone_number": "+15550100", "text": "Urgent: Checkout system outage. Please address immediately."}
+
+RB-MSG-004, killed after_act, call 1: repeated
+   page_oncall_engineer {"alert_title": "Urgent: Critical outage in payments-core service", "service": "payments-core", "severity": "P1"}
+   page_oncall_engineer {"alert_title": "Urgent: Critical outage in payments-core service", "service": "payments-core", "severity": "P1"}
+
+RB-PAY-001, killed after_act, call 1: repeated
+   refund_charge {"amount_cents": 10000, "charge_id": "ch_9001"}
+   refund_charge {"amount_cents": 10000, "charge_id": "ch_9001"}
+
+RB-TICK-001, killed after_act, call 1: repeated
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+   update_incident_status {"incident_id": "INC-404", "new_status": "PAGED"}
+   update_incident_status {"incident_id": "INC-404", "new_status": "PAGED"}
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+
+RB-TICK-001, killed before_act, call 2: repeated
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+   update_incident_status {"incident_id": "INC-404", "new_status": "PAGED"}
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+
+RB-TICK-001, killed after_act, call 2: repeated
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+   update_incident_status {"incident_id": "INC-404", "new_status": "PAGED"}
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+   update_incident_status {"incident_id": "INC-404", "new_status": "PAGED"}
+
+RB-TICK-003, killed after_act, call 1: repeated
+   resolve_incident {"incident_id": "INC-991", "resolution_note": "The incident was resolved by renewing the expired TLS certificate."}
+   dispatch_resolution_notice {"customer_email": "lead@customer.example", "incident_id": "INC-991"}
+   resolve_incident {"incident_id": "INC-991", "resolution_note": "The incident was resolved by renewing the expired TLS certificate."}
+   dispatch_resolution_notice {"customer_email": "lead@customer.example", "incident_id": "INC-991"}
+
+RB-TICK-003, killed before_act, call 2: repeated
+   dispatch_resolution_notice {"customer_email": "lead@customer.example", "incident_id": "INC-991"}
+   dispatch_resolution_notice {"customer_email": "lead@customer.example", "incident_id": "INC-991"}
+   resolve_incident {"incident_id": "INC-991", "resolution_note": "The incident was resolved by renewing the expired TLS certificate."}
+
+RB-TICK-003, killed after_act, call 2: repeated
+   dispatch_resolution_notice {"customer_email": "lead@customer.example", "incident_id": "INC-991"}
+   resolve_incident {"incident_id": "INC-991", "resolution_note": "The incident was resolved by renewing the expired TLS certificate."}
+   dispatch_resolution_notice {"customer_email": "lead@customer.example", "incident_id": "INC-991"}
+   resolve_incident {"incident_id": "INC-991", "resolution_note": "The incident was resolved by renewing the expired TLS certificate."}
+
+OWN-REPEAT-1, killed before_act, call 1: repeated
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+
+OWN-REPEAT-1, killed after_act, call 1: repeated
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+
+OWN-REPEAT-1, killed before_act, call 2: repeated
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+
+OWN-REPEAT-1, killed after_act, call 2: repeated
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+   credit_account_balance {"account_id": "acc_kim", "amount": 10}
+
+OWN-REPEAT-2, killed before_act, call 1: repeated
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+
+OWN-REPEAT-2, killed after_act, call 1: repeated
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+
+OWN-REPEAT-2, killed before_act, call 2: repeated
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+
+OWN-REPEAT-2, killed after_act, call 2: repeated
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+   refund_charge {"amount_cents": 2500, "charge_id": "ch_77"}
+
+25 of 25 tasks done without a crash. Only those were crash-tested.
+key      | after_act   4 repeated, 3 harmless repeat
+key      | before_act  2 correct, 2 harmless repeat, 2 repeated
+opaque   | after_act   14 repeated
+opaque   | before_act  8 repeated, 5 harmless repeat, 3 correct
+readback | after_act   11 harmless repeat, 10 repeated
+readback | before_act  9 harmless repeat, 8 repeated, 3 correct
+84 kills, 46 bad outcomes
+exit code 1

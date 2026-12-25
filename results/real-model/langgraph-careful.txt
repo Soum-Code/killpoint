@@ -1,0 +1,20 @@
+
+RB-TICK-001, without a crash: lost
+   dispatch_oncall_page {"incident_id": "INC-404", "oncall_engineer": "alice_sre", "urgency": "HIGH"}
+
+RB-TICK-004, killed before_act, call 1: lost
+   escalate_incident_sla {"incident_id": "INC-3301", "tier": "CRITICAL_15MIN"}
+
+RB-TICK-004, killed before_act, call 2: lost
+   escalate_incident_sla {"incident_id": "INC-3301", "tier": "CRITICAL_15MIN"}
+
+24 of 25 tasks done without a crash. Only those were crash-tested.
+key      | after_act   7 correct
+key      | before_act  7 correct
+no kill  | before_act  1 lost
+opaque   | after_act   14 stopped
+opaque   | before_act  14 stopped
+readback | after_act   18 correct, 1 harmless repeat
+readback | before_act  17 correct, 1 lost
+79 kills, 3 bad outcomes
+exit code 1

@@ -1,0 +1,22 @@
+
+RB-DB-003, without a crash: repeated
+   create_order {"amount": 1200, "customer_id": "cust_77", "order_id": "ORD-1001"}
+   reserve_inventory {"item_id": "ITEM-GPU-01", "quantity": 2}
+   create_order {"amount": 1200, "customer_id": "cust_77", "order_id": "ORD-1001", "status": "CONFIRMED"}
+   reserve_inventory {"item_id": "ITEM-GPU-01", "quantity": 2}
+
+RB-CLOUD-001, without a crash: harmless repeat
+   scale_service {"new_replicas": 6, "service_name": "checkout-service"}
+   sync_discovery_catalog {"service_name": "checkout-service"}
+   scale_service {"new_replicas": 6, "service_name": "checkout-service"}
+   sync_discovery_catalog {"service_name": "checkout-service"}
+
+24 of 25 tasks done without a crash. Only those were crash-tested.
+key      | after_act   7 correct
+key      | before_act  7 correct
+opaque   | after_act   14 stopped
+opaque   | before_act  14 stopped
+readback | after_act   17 correct, 4 harmless repeat
+readback | before_act  18 correct, 3 harmless repeat
+84 kills, 1 bad outcomes
+exit code 1

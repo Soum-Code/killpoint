@@ -175,3 +175,12 @@ Again no live run was repeated and the raw rows are unchanged.
 - A sixth independent review corrected the framework section. The OpenAI agent asks the model again and does not repeat a saved call. The careful
   LangGraph key used only the call ID, which loses an intended repeat if a provider reuses IDs: the key now has the position too, and
   a run with reused IDs tests it. The careful OpenAI agent stopped for a person even when the session already held the result: it now goes on.
+
+### The framework agents with a real model
+
+- Qwen2.5 7B, because it passed the no-crash gate of the earlier live runs. It ran on GitHub's CPU machines, since the free Kaggle GPU quota was used up. All agents
+  run at temperature 0. Only the basic kills were run, because a full run of one agent takes about an hour.
+- The careful LangGraph agent was fixed for two calls in one reply (see the seventh review) while these runs were under way. Its published result is a
+  second run with the fix. The run before the fix also repeated and lost nothing after a crash, but stopped for a person 38 times in 76 kills, 10 more than its tools need, because a call that
+  had to stop also stopped the one next to it.
+- The third refund of the example agent was followed up with 30 runs of that one task, 15 without a crash and 15 with it. All sent two.
