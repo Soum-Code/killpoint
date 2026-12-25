@@ -17,7 +17,8 @@ it should have done. It works on any agent that you can start from a command lin
 | OpenAI Agents SDK | 21 harmful repeats, 21 harmless | 27 correct, 15 stopped for a person |
 | Pydantic AI with DBOS | 21 harmful repeats, 21 harmless | 27 correct, 15 stopped for a person |
 
-A harmful repeat is a second refund or a second page. A harmless one sets the same value again. [These are not framework bugs](#three-real-frameworks).
+A harmful repeat is a second refund or a second page. A harmless one sets the same value again.
+The model was a stand-in with fixed answers. [These are not framework bugs](#three-real-frameworks).
 
 **The fix depends on the tool.** Save the model's decision *before* acting. After a crash:
 
@@ -40,8 +41,8 @@ git clone https://github.com/Soum-Code/killpoint && cd killpoint
 uv run killpoint -- /path/to/your/venv/bin/python my_agent.py
 ```
 
-Point your agent's tools at `KILLPOINT_URL`, which killpoint sets, and let it exit with 0 when done or 3 when it needs a person. No kill points
-or other changes are needed. A careless agent looks like this:
+Point your agent's tools at `KILLPOINT_URL`, which killpoint sets, and let it exit with 0 when done or 3 when it needs a person. It needs no
+kill points. A careless agent looks like this:
 
 ```
 RB-DB-001, killed after_act, call 1: repeated
