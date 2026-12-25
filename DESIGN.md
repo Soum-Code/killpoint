@@ -160,6 +160,8 @@ Again no live run was repeated and the raw rows are unchanged.
 - A seventh independent review found that the wait counted against `--timeout`, that agents which stopped after the first of two crashes were
   shown as "not reached", and that the careful LangGraph agent lost an action if the model asked for two identical calls in one reply. It now takes
   one call per reply, and a run with a model that asks for all calls at once tests it.
+- A later review found that a second, malformed call in the same reply stayed in the careful LangGraph agent's saved messages. A strict provider then refuses
+  every later request, so the job never ended after its action. The agent now drops such calls, and the same run sends one.
 
 ## Framework agents
 

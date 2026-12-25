@@ -81,6 +81,7 @@ def model(state: State):
     reply = llm.invoke(state["messages"])
     if CAREFUL:
         reply.tool_calls = reply.tool_calls[:1]  # the model asks for the others again in the next step
+        reply.invalid_tool_calls = []  # nothing would ever answer them, and a provider refuses that
     return {"messages": [reply]}
 
 

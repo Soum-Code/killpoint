@@ -15,6 +15,10 @@ class Oracle(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         messages = body["messages"]
+        asked = {c["id"] for m in messages for c in m.get("tool_calls") or []}
+        if asked - {m["tool_call_id"] for m in messages if m["role"] == "tool"}:
+            self.send_error(400, "a tool call has no answer")  # OpenAI refuses this too
+            return
         said = [m["content"] for m in messages if m["role"] == "user"]
         calls = next(t["calls"] for t in TASKS.values() if t["objective"] == said[0])
         step = sum(m["role"] == "tool" for m in messages)
@@ -28,6 +32,9 @@ class Oracle(BaseHTTPRequestHandler):
                 }
                 for c in calls[step : None if body["model"] == "all-at-once" else step + 1]
             ]
+            if body["model"] == "all-at-once":  # and one that is cut off, as real models sometimes send
+                broken = {"name": calls[step]["tool"], "arguments": '{"a": '}
+                tool_calls.append({"id": f"call_{uuid.uuid4().hex}", "type": "function", "function": broken})
             msg, finish = {"role": "assistant", "content": None, "tool_calls": tool_calls}, "tool_calls"
         out = json.dumps(
             {
