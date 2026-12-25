@@ -75,3 +75,5 @@ so round 2 tries `ministral-3:14b` (then `ministral-3:8b`) from another family a
 These were picked after the round 1 results were seen, but whether they are used depends only on the no-crash gate.
 Same tasks, seeds, prompts, code and 60% gate. Every model that passes is reported, whatever it shows. If none passes,
 the result stays a one-model result and says so. There is no round 3.
+
+Outcome: `qwen2.5:14b-instruct` (100%) and `ministral-3:8b` (96%) passed; `ministral-3:14b` (32%) failed. Both are in the README.

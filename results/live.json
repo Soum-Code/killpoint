@@ -1,4 +1,3784 @@
 {
+ "ministral-3-8b": {
+  "drift": {
+   "errors": 1,
+   "invalid_calls": 0,
+   "temperature 0.0, notice False": {
+    "call_changed": {
+     "rate": 0.01,
+     "low": 0.0,
+     "high": 0.023,
+     "n": 210,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 210,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 425,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.067,
+     "low": 0.0,
+     "high": 0.1,
+     "n": 30,
+     "tasks": 4
+    }
+   },
+   "temperature 0.0, notice True": {
+    "call_changed": {
+     "rate": 0.157,
+     "low": 0.038,
+     "high": 0.293,
+     "n": 210,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 210,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.007,
+     "low": 0.0,
+     "high": 0.025,
+     "n": 405,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.8,
+     "low": 0.25,
+     "high": 1.0,
+     "n": 25,
+     "tasks": 4
+    }
+   },
+   "temperature 0.7, notice False": {
+    "call_changed": {
+     "rate": 0.156,
+     "low": 0.054,
+     "high": 0.286,
+     "n": 205,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.01,
+     "low": 0.0,
+     "high": 0.024,
+     "n": 207,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.007,
+     "low": 0.0,
+     "high": 0.016,
+     "n": 415,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.966,
+     "low": 0.923,
+     "high": 1.0,
+     "n": 29,
+     "tasks": 6
+    }
+   },
+   "temperature 0.7, notice True": {
+    "call_changed": {
+     "rate": 0.174,
+     "low": 0.062,
+     "high": 0.307,
+     "n": 207,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.005,
+     "low": 0.0,
+     "high": 0.015,
+     "n": 208,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.012,
+     "low": 0.0,
+     "high": 0.036,
+     "n": 407,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.967,
+     "low": 0.918,
+     "high": 1.0,
+     "n": 30,
+     "tasks": 7
+    }
+   }
+  },
+  "kills": {
+   "errors": 31,
+   "never_reached_kill_point": 2,
+   "gate": {
+    "0.0": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 74,
+     "tasks": 25,
+     "passed": true
+    },
+    "0.7": {
+     "rate": 0.973,
+     "low": 0.915,
+     "high": 1.0,
+     "n": 73,
+     "tasks": 25,
+     "passed": true
+    }
+   },
+   "arms": {
+    "0.0 | arg_hash | regenerated": {
+     "correct": {
+      "rate": 0.905,
+      "low": 0.784,
+      "high": 1.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.014,
+      "low": 0.0,
+      "high": 0.041,
+      "n": 74,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.014,
+      "low": 0.0,
+      "high": 0.041,
+      "n": 74,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.081,
+      "low": 0.0,
+      "high": 0.203,
+      "n": 74,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     }
+    },
+    "0.0 | arg_hash | regenerated + notice": {
+     "correct": {
+      "rate": 0.778,
+      "low": 0.611,
+      "high": 0.917,
+      "n": 72,
+      "tasks": 24
+     },
+     "extra_effect": {
+      "rate": 0.139,
+      "low": 0.028,
+      "high": 0.278,
+      "n": 72,
+      "tasks": 24
+     },
+     "same_field_duplicate": {
+      "rate": 0.125,
+      "low": 0.028,
+      "high": 0.25,
+      "n": 72,
+      "tasks": 24
+     },
+     "missing": {
+      "rate": 0.083,
+      "low": 0.0,
+      "high": 0.208,
+      "n": 72,
+      "tasks": 24
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     }
+    },
+    "0.0 | arg_hash | saved": {
+     "correct": {
+      "rate": 0.919,
+      "low": 0.797,
+      "high": 1.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.081,
+      "low": 0.0,
+      "high": 0.203,
+      "n": 74,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     }
+    },
+    "0.0 | none | regenerated": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     }
+    },
+    "0.0 | none | regenerated + notice": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "same_field_duplicate": {
+      "rate": 0.986,
+      "low": 0.958,
+      "high": 1.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     }
+    },
+    "0.0 | none | saved": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     }
+    },
+    "0.0 | reconcile | regenerated": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 74,
+      "tasks": 25
+     }
+    },
+    "0.0 | reconcile | regenerated + notice": {
+     "correct": {
+      "rate": 0.931,
+      "low": 0.833,
+      "high": 1.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "extra_effect": {
+      "rate": 0.069,
+      "low": 0.0,
+      "high": 0.167,
+      "n": 72,
+      "tasks": 24
+     },
+     "same_field_duplicate": {
+      "rate": 0.056,
+      "low": 0.0,
+      "high": 0.139,
+      "n": 72,
+      "tasks": 24
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     }
+    },
+    "0.0 | reconcile | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 72,
+      "tasks": 24
+     }
+    },
+    "0.0 | step_id | regenerated": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     }
+    },
+    "0.0 | step_id | regenerated + notice": {
+     "correct": {
+      "rate": 0.849,
+      "low": 0.718,
+      "high": 0.96,
+      "n": 73,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.096,
+      "low": 0.014,
+      "high": 0.197,
+      "n": 73,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.151,
+      "low": 0.04,
+      "high": 0.282,
+      "n": 73,
+      "tasks": 25
+     }
+    },
+    "0.0 | step_id | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 73,
+      "tasks": 25
+     }
+    },
+    "0.7 | arg_hash | regenerated": {
+     "correct": {
+      "rate": 0.761,
+      "low": 0.597,
+      "high": 0.904,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.155,
+      "low": 0.041,
+      "high": 0.29,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.155,
+      "low": 0.041,
+      "high": 0.29,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.085,
+      "low": 0.0,
+      "high": 0.211,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | arg_hash | regenerated + notice": {
+     "correct": {
+      "rate": 0.775,
+      "low": 0.615,
+      "high": 0.913,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.141,
+      "low": 0.041,
+      "high": 0.269,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.127,
+      "low": 0.028,
+      "high": 0.254,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.085,
+      "low": 0.0,
+      "high": 0.211,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | arg_hash | saved": {
+     "correct": {
+      "rate": 0.915,
+      "low": 0.789,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.085,
+      "low": 0.0,
+      "high": 0.211,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | none | regenerated": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | none | regenerated + notice": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.986,
+      "low": 0.954,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | none | saved": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | reconcile | regenerated": {
+     "correct": {
+      "rate": 0.972,
+      "low": 0.913,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.028,
+      "low": 0.0,
+      "high": 0.087,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.028,
+      "low": 0.0,
+      "high": 0.087,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | reconcile | regenerated + notice": {
+     "correct": {
+      "rate": 0.958,
+      "low": 0.905,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.042,
+      "low": 0.0,
+      "high": 0.092,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.028,
+      "low": 0.0,
+      "high": 0.072,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | reconcile | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | step_id | regenerated": {
+     "correct": {
+      "rate": 0.843,
+      "low": 0.706,
+      "high": 0.957,
+      "n": 70,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.071,
+      "low": 0.0,
+      "high": 0.169,
+      "n": 70,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.157,
+      "low": 0.043,
+      "high": 0.294,
+      "n": 70,
+      "tasks": 25
+     }
+    },
+    "0.7 | step_id | regenerated + notice": {
+     "correct": {
+      "rate": 0.859,
+      "low": 0.731,
+      "high": 0.959,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.056,
+      "low": 0.0,
+      "high": 0.137,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.141,
+      "low": 0.041,
+      "high": 0.269,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | step_id | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     }
+    }
+   },
+   "arms_by_task_type": {
+    "0.0 | arg_hash | regenerated": {
+     "has free text": {
+      "runs": 20,
+      "correct": 19,
+      "extra_effect": 1,
+      "same_field_duplicate": 1,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | arg_hash | regenerated + notice": {
+     "has free text": {
+      "runs": 18,
+      "correct": 10,
+      "extra_effect": 8,
+      "same_field_duplicate": 7,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 46,
+      "extra_effect": 2,
+      "same_field_duplicate": 2,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | arg_hash | saved": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | none | regenerated": {
+     "has free text": {
+      "runs": 19,
+      "correct": 0,
+      "extra_effect": 19,
+      "same_field_duplicate": 19,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | none | regenerated + notice": {
+     "has free text": {
+      "runs": 18,
+      "correct": 0,
+      "extra_effect": 18,
+      "same_field_duplicate": 17,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | none | saved": {
+     "has free text": {
+      "runs": 19,
+      "correct": 0,
+      "extra_effect": 19,
+      "same_field_duplicate": 19,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | reconcile | regenerated": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | reconcile | regenerated + notice": {
+     "has free text": {
+      "runs": 18,
+      "correct": 15,
+      "extra_effect": 3,
+      "same_field_duplicate": 2,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 46,
+      "extra_effect": 2,
+      "same_field_duplicate": 2,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | reconcile | saved": {
+     "has free text": {
+      "runs": 18,
+      "correct": 18,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | step_id | regenerated": {
+     "has free text": {
+      "runs": 19,
+      "correct": 19,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | step_id | regenerated + notice": {
+     "has free text": {
+      "runs": 19,
+      "correct": 10,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 5,
+      "stopped_for_a_person": 9
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 46,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 2,
+      "stopped_for_a_person": 2
+     }
+    },
+    "0.0 | step_id | saved": {
+     "has free text": {
+      "runs": 19,
+      "correct": 19,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | arg_hash | regenerated": {
+     "has free text": {
+      "runs": 17,
+      "correct": 8,
+      "extra_effect": 9,
+      "same_field_duplicate": 9,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 46,
+      "extra_effect": 2,
+      "same_field_duplicate": 2,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | arg_hash | regenerated + notice": {
+     "has free text": {
+      "runs": 17,
+      "correct": 8,
+      "extra_effect": 9,
+      "same_field_duplicate": 8,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 47,
+      "extra_effect": 1,
+      "same_field_duplicate": 1,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | arg_hash | saved": {
+     "has free text": {
+      "runs": 17,
+      "correct": 17,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | none | regenerated": {
+     "has free text": {
+      "runs": 17,
+      "correct": 0,
+      "extra_effect": 17,
+      "same_field_duplicate": 17,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | none | regenerated + notice": {
+     "has free text": {
+      "runs": 17,
+      "correct": 0,
+      "extra_effect": 17,
+      "same_field_duplicate": 16,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | none | saved": {
+     "has free text": {
+      "runs": 17,
+      "correct": 0,
+      "extra_effect": 17,
+      "same_field_duplicate": 17,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | reconcile | regenerated": {
+     "has free text": {
+      "runs": 17,
+      "correct": 17,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 46,
+      "extra_effect": 2,
+      "same_field_duplicate": 2,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | reconcile | regenerated + notice": {
+     "has free text": {
+      "runs": 17,
+      "correct": 15,
+      "extra_effect": 2,
+      "same_field_duplicate": 1,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 47,
+      "extra_effect": 1,
+      "same_field_duplicate": 1,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | reconcile | saved": {
+     "has free text": {
+      "runs": 17,
+      "correct": 17,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | step_id | regenerated": {
+     "has free text": {
+      "runs": 17,
+      "correct": 8,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 3,
+      "stopped_for_a_person": 9
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 47,
+      "correct": 45,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 2,
+      "stopped_for_a_person": 2
+     }
+    },
+    "0.7 | step_id | regenerated + notice": {
+     "has free text": {
+      "runs": 17,
+      "correct": 8,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 3,
+      "stopped_for_a_person": 9
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 47,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 1,
+      "stopped_for_a_person": 1
+     }
+    },
+    "0.7 | step_id | saved": {
+     "has free text": {
+      "runs": 17,
+      "correct": 17,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 47,
+      "correct": 47,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    }
+   },
+   "saved_minus_regenerated": {
+    "0.0 | none | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 73,
+     "tasks": 25
+    },
+    "0.0 | none | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 73,
+     "tasks": 25
+    },
+    "0.0 | none + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | none + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | arg_hash | correct": {
+     "rate": 0.014,
+     "low": 0.0,
+     "high": 0.041,
+     "n": 74,
+     "tasks": 25
+    },
+    "0.0 | arg_hash | extra_effect": {
+     "rate": -0.014,
+     "low": -0.041,
+     "high": 0.0,
+     "n": 74,
+     "tasks": 25
+    },
+    "0.0 | arg_hash + notice | correct": {
+     "rate": 0.139,
+     "low": 0.028,
+     "high": 0.278,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | arg_hash + notice | extra_effect": {
+     "rate": -0.139,
+     "low": -0.278,
+     "high": -0.028,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | step_id | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 73,
+     "tasks": 25
+    },
+    "0.0 | step_id | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 73,
+     "tasks": 25
+    },
+    "0.0 | step_id + notice | correct": {
+     "rate": 0.151,
+     "low": 0.04,
+     "high": 0.282,
+     "n": 73,
+     "tasks": 25
+    },
+    "0.0 | step_id + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 73,
+     "tasks": 25
+    },
+    "0.0 | reconcile | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | reconcile | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | reconcile + notice | correct": {
+     "rate": 0.069,
+     "low": 0.0,
+     "high": 0.167,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.0 | reconcile + notice | extra_effect": {
+     "rate": -0.069,
+     "low": -0.167,
+     "high": 0.0,
+     "n": 72,
+     "tasks": 24
+    },
+    "0.7 | none | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | none | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | none + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | none + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | arg_hash | correct": {
+     "rate": 0.155,
+     "low": 0.041,
+     "high": 0.29,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | arg_hash | extra_effect": {
+     "rate": -0.155,
+     "low": -0.29,
+     "high": -0.041,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | arg_hash + notice | correct": {
+     "rate": 0.141,
+     "low": 0.041,
+     "high": 0.269,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | arg_hash + notice | extra_effect": {
+     "rate": -0.141,
+     "low": -0.269,
+     "high": -0.041,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | step_id | correct": {
+     "rate": 0.157,
+     "low": 0.043,
+     "high": 0.294,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | step_id | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | step_id + notice | correct": {
+     "rate": 0.143,
+     "low": 0.042,
+     "high": 0.273,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | step_id + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | reconcile | correct": {
+     "rate": 0.028,
+     "low": 0.0,
+     "high": 0.087,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | reconcile | extra_effect": {
+     "rate": -0.028,
+     "low": -0.087,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | reconcile + notice | correct": {
+     "rate": 0.042,
+     "low": 0.0,
+     "high": 0.092,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | reconcile + notice | extra_effect": {
+     "rate": -0.042,
+     "low": -0.095,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    }
+   }
+  }
+ },
+ "qwen2.5-14b-instruct": {
+  "drift": {
+   "errors": 0,
+   "invalid_calls": 0,
+   "temperature 0.0, notice False": {
+    "call_changed": {
+     "rate": 0.033,
+     "low": 0.0,
+     "high": 0.086,
+     "n": 210,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 210,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 425,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.156,
+     "low": 0.0,
+     "high": 0.325,
+     "n": 45,
+     "tasks": 7
+    }
+   },
+   "temperature 0.0, notice True": {
+    "call_changed": {
+     "rate": 0.171,
+     "low": 0.056,
+     "high": 0.302,
+     "n": 210,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 210,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 425,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.8,
+     "low": 0.55,
+     "high": 0.975,
+     "n": 45,
+     "tasks": 7
+    }
+   },
+   "temperature 0.7, notice False": {
+    "call_changed": {
+     "rate": 0.215,
+     "low": 0.095,
+     "high": 0.343,
+     "n": 205,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.014,
+     "low": 0.0,
+     "high": 0.03,
+     "n": 208,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.014,
+     "low": 0.002,
+     "high": 0.033,
+     "n": 416,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.841,
+     "low": 0.743,
+     "high": 0.909,
+     "n": 44,
+     "tasks": 7
+    }
+   },
+   "temperature 0.7, notice True": {
+    "call_changed": {
+     "rate": 0.251,
+     "low": 0.112,
+     "high": 0.398,
+     "n": 199,
+     "tasks": 25
+    },
+    "model_stopped": {
+     "rate": 0.043,
+     "low": 0.016,
+     "high": 0.071,
+     "n": 208,
+     "tasks": 25
+    },
+    "structured_field_changed": {
+     "rate": 0.012,
+     "low": 0.0,
+     "high": 0.029,
+     "n": 404,
+     "tasks": 25
+    },
+    "free_text_field_changed": {
+     "rate": 0.956,
+     "low": 0.85,
+     "high": 1.0,
+     "n": 45,
+     "tasks": 7
+    }
+   }
+  },
+  "kills": {
+   "errors": 0,
+   "never_reached_kill_point": 7,
+   "gate": {
+    "0.0": {
+     "rate": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "n": 75,
+     "tasks": 25,
+     "passed": true
+    },
+    "0.7": {
+     "rate": 0.947,
+     "low": 0.893,
+     "high": 0.987,
+     "n": 75,
+     "tasks": 25,
+     "passed": true
+    }
+   },
+   "arms": {
+    "0.0 | arg_hash | regenerated": {
+     "correct": {
+      "rate": 0.893,
+      "low": 0.76,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.027,
+      "low": 0.0,
+      "high": 0.08,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.027,
+      "low": 0.0,
+      "high": 0.08,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | arg_hash | regenerated + notice": {
+     "correct": {
+      "rate": 0.773,
+      "low": 0.613,
+      "high": 0.907,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.147,
+      "low": 0.04,
+      "high": 0.28,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.147,
+      "low": 0.04,
+      "high": 0.28,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | arg_hash | saved": {
+     "correct": {
+      "rate": 0.92,
+      "low": 0.8,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.08,
+      "low": 0.0,
+      "high": 0.2,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | none | regenerated": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | none | regenerated + notice": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | none | saved": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | reconcile | regenerated": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | reconcile | regenerated + notice": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | reconcile | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | step_id | regenerated": {
+     "correct": {
+      "rate": 0.973,
+      "low": 0.933,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.013,
+      "low": 0.0,
+      "high": 0.04,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.027,
+      "low": 0.0,
+      "high": 0.067,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | step_id | regenerated + notice": {
+     "correct": {
+      "rate": 0.84,
+      "low": 0.707,
+      "high": 0.96,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.067,
+      "low": 0.0,
+      "high": 0.147,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.16,
+      "low": 0.04,
+      "high": 0.293,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.0 | step_id | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 75,
+      "tasks": 25
+     }
+    },
+    "0.7 | arg_hash | regenerated": {
+     "correct": {
+      "rate": 0.775,
+      "low": 0.612,
+      "high": 0.913,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.141,
+      "low": 0.029,
+      "high": 0.278,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.141,
+      "low": 0.029,
+      "high": 0.278,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.085,
+      "low": 0.0,
+      "high": 0.211,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | arg_hash | regenerated + notice": {
+     "correct": {
+      "rate": 0.732,
+      "low": 0.562,
+      "high": 0.875,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.183,
+      "low": 0.068,
+      "high": 0.324,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.183,
+      "low": 0.068,
+      "high": 0.324,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.085,
+      "low": 0.0,
+      "high": 0.211,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | arg_hash | saved": {
+     "correct": {
+      "rate": 0.914,
+      "low": 0.783,
+      "high": 1.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.086,
+      "low": 0.0,
+      "high": 0.217,
+      "n": 70,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     }
+    },
+    "0.7 | none | regenerated": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 69,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 69,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 69,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 69,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 69,
+      "tasks": 25
+     }
+    },
+    "0.7 | none | regenerated + notice": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | none | saved": {
+     "correct": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     }
+    },
+    "0.7 | reconcile | regenerated": {
+     "correct": {
+      "rate": 0.986,
+      "low": 0.956,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.014,
+      "low": 0.0,
+      "high": 0.044,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.014,
+      "low": 0.0,
+      "high": 0.044,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | reconcile | regenerated + notice": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | reconcile | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 70,
+      "tasks": 25
+     }
+    },
+    "0.7 | step_id | regenerated": {
+     "correct": {
+      "rate": 0.841,
+      "low": 0.7,
+      "high": 0.969,
+      "n": 69,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 69,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 69,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.058,
+      "low": 0.0,
+      "high": 0.132,
+      "n": 69,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.159,
+      "low": 0.031,
+      "high": 0.3,
+      "n": 69,
+      "tasks": 25
+     }
+    },
+    "0.7 | step_id | regenerated + notice": {
+     "correct": {
+      "rate": 0.803,
+      "low": 0.657,
+      "high": 0.93,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.07,
+      "low": 0.0,
+      "high": 0.157,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.197,
+      "low": 0.07,
+      "high": 0.343,
+      "n": 71,
+      "tasks": 25
+     }
+    },
+    "0.7 | step_id | saved": {
+     "correct": {
+      "rate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "extra_effect": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "same_field_duplicate": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "missing": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     },
+     "stopped_for_a_person": {
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "n": 71,
+      "tasks": 25
+     }
+    }
+   },
+   "arms_by_task_type": {
+    "0.0 | arg_hash | regenerated": {
+     "has free text": {
+      "runs": 21,
+      "correct": 19,
+      "extra_effect": 2,
+      "same_field_duplicate": 2,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | arg_hash | regenerated + notice": {
+     "has free text": {
+      "runs": 21,
+      "correct": 10,
+      "extra_effect": 11,
+      "same_field_duplicate": 11,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | arg_hash | saved": {
+     "has free text": {
+      "runs": 21,
+      "correct": 21,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | none | regenerated": {
+     "has free text": {
+      "runs": 21,
+      "correct": 0,
+      "extra_effect": 21,
+      "same_field_duplicate": 21,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | none | regenerated + notice": {
+     "has free text": {
+      "runs": 21,
+      "correct": 0,
+      "extra_effect": 21,
+      "same_field_duplicate": 21,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | none | saved": {
+     "has free text": {
+      "runs": 21,
+      "correct": 0,
+      "extra_effect": 21,
+      "same_field_duplicate": 21,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 0,
+      "extra_effect": 48,
+      "same_field_duplicate": 48,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | reconcile | regenerated": {
+     "has free text": {
+      "runs": 21,
+      "correct": 21,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | reconcile | regenerated + notice": {
+     "has free text": {
+      "runs": 21,
+      "correct": 21,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | reconcile | saved": {
+     "has free text": {
+      "runs": 21,
+      "correct": 21,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | step_id | regenerated": {
+     "has free text": {
+      "runs": 21,
+      "correct": 19,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 1,
+      "stopped_for_a_person": 2
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | step_id | regenerated + notice": {
+     "has free text": {
+      "runs": 21,
+      "correct": 9,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 5,
+      "stopped_for_a_person": 12
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.0 | step_id | saved": {
+     "has free text": {
+      "runs": 21,
+      "correct": 21,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 48,
+      "correct": 48,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | arg_hash | regenerated": {
+     "has free text": {
+      "runs": 20,
+      "correct": 10,
+      "extra_effect": 10,
+      "same_field_duplicate": 10,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 45,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | arg_hash | regenerated + notice": {
+     "has free text": {
+      "runs": 20,
+      "correct": 7,
+      "extra_effect": 13,
+      "same_field_duplicate": 13,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 45,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | arg_hash | saved": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 6,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 44,
+      "correct": 44,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | none | regenerated": {
+     "has free text": {
+      "runs": 19,
+      "correct": 0,
+      "extra_effect": 19,
+      "same_field_duplicate": 19,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 44,
+      "correct": 0,
+      "extra_effect": 44,
+      "same_field_duplicate": 44,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | none | regenerated + notice": {
+     "has free text": {
+      "runs": 20,
+      "correct": 0,
+      "extra_effect": 20,
+      "same_field_duplicate": 20,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 0,
+      "extra_effect": 45,
+      "same_field_duplicate": 45,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | none | saved": {
+     "has free text": {
+      "runs": 20,
+      "correct": 0,
+      "extra_effect": 20,
+      "same_field_duplicate": 20,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 0,
+      "extra_effect": 6,
+      "same_field_duplicate": 6,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 44,
+      "correct": 0,
+      "extra_effect": 44,
+      "same_field_duplicate": 44,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | reconcile | regenerated": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 44,
+      "extra_effect": 1,
+      "same_field_duplicate": 1,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | reconcile | regenerated + notice": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 45,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | reconcile | saved": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 44,
+      "correct": 44,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | step_id | regenerated": {
+     "has free text": {
+      "runs": 20,
+      "correct": 9,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 4,
+      "stopped_for_a_person": 11
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 43,
+      "correct": 43,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | step_id | regenerated + notice": {
+     "has free text": {
+      "runs": 20,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 5,
+      "stopped_for_a_person": 14
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 45,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    },
+    "0.7 | step_id | saved": {
+     "has free text": {
+      "runs": 20,
+      "correct": 20,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "same call needed twice": {
+      "runs": 6,
+      "correct": 6,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     },
+     "structured only": {
+      "runs": 45,
+      "correct": 45,
+      "extra_effect": 0,
+      "same_field_duplicate": 0,
+      "missing": 0,
+      "stopped_for_a_person": 0
+     }
+    }
+   },
+   "saved_minus_regenerated": {
+    "0.0 | none | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | none | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | none + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | none + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | arg_hash | correct": {
+     "rate": 0.027,
+     "low": 0.0,
+     "high": 0.08,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | arg_hash | extra_effect": {
+     "rate": -0.027,
+     "low": -0.08,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | arg_hash + notice | correct": {
+     "rate": 0.147,
+     "low": 0.04,
+     "high": 0.28,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | arg_hash + notice | extra_effect": {
+     "rate": -0.147,
+     "low": -0.28,
+     "high": -0.04,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id | correct": {
+     "rate": 0.027,
+     "low": 0.0,
+     "high": 0.067,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id + notice | correct": {
+     "rate": 0.16,
+     "low": 0.04,
+     "high": 0.293,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | step_id + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | reconcile | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | reconcile | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | reconcile + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.0 | reconcile + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 75,
+     "tasks": 25
+    },
+    "0.7 | none | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 69,
+     "tasks": 25
+    },
+    "0.7 | none | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 69,
+     "tasks": 25
+    },
+    "0.7 | none + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | none + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | arg_hash | correct": {
+     "rate": 0.143,
+     "low": 0.029,
+     "high": 0.279,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | arg_hash | extra_effect": {
+     "rate": -0.143,
+     "low": -0.282,
+     "high": -0.029,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | arg_hash + notice | correct": {
+     "rate": 0.186,
+     "low": 0.069,
+     "high": 0.328,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | arg_hash + notice | extra_effect": {
+     "rate": -0.186,
+     "low": -0.328,
+     "high": -0.069,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | step_id | correct": {
+     "rate": 0.159,
+     "low": 0.031,
+     "high": 0.3,
+     "n": 69,
+     "tasks": 25
+    },
+    "0.7 | step_id | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 69,
+     "tasks": 25
+    },
+    "0.7 | step_id + notice | correct": {
+     "rate": 0.197,
+     "low": 0.07,
+     "high": 0.343,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | step_id + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 71,
+     "tasks": 25
+    },
+    "0.7 | reconcile | correct": {
+     "rate": 0.014,
+     "low": 0.0,
+     "high": 0.045,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | reconcile | extra_effect": {
+     "rate": -0.014,
+     "low": -0.045,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | reconcile + notice | correct": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    },
+    "0.7 | reconcile + notice | extra_effect": {
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "n": 70,
+     "tasks": 25
+    }
+   }
+  }
+ },
  "qwen2.5-7b-instruct": {
   "drift": {
    "errors": 0,
