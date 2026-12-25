@@ -6,19 +6,22 @@ It restarts. Does the customer pay twice?
 **Short answer:** with no guard, the call is always sent twice. Whether that hurts depends on the tool. Setting replicas to 6
 twice changes nothing. Refunding, charging or paging twice does. For those tools:
 
-- **The tool honours idempotency keys:** save the model's decision *before* acting, and use the step number as the key. That was right in
-  216 of 216 live runs over three models. A key hashed from the arguments is weaker. It dropped second refunds that were intended,
-  and without the saved decision it let the action repeat in 20 of 28 runs where the call carried free text (alerts, pages),
-  because the restarted model reworded it.
-- **The tool ignores keys, but keeps a record of each action you can query:** a key does nothing, even with a saved decision. Look for
-  your action in that record before retrying. A balance alone is not enough: it does not say who changed it.
+- **The tool honours idempotency keys:** save the model's decision *before* acting, and use a key made of a run ID that survives the
+  restart plus the step number. That was right in 216 of 216 live runs over three models. The step number alone is dangerous: the
+  next job's step 1 would look like a retry of this one, and its payment would be skipped. A key hashed from the arguments is weaker.
+  It dropped second refunds that were intended. Without the saved decision it also let the action repeat in 20 of 28 runs
+  where the call carried free text, because the restarted model reworded it. (Those runs simulate key support. Most of the
+  alert and paging tools in them take no key by themselves.)
+- **The tool ignores keys, but keeps a record of each action you can query:** a key does nothing, even with a saved decision. Before
+  acting, save how many entries the record has. After a crash, look for your action among the newer entries only, or an
+  earlier identical action will be taken for it. A balance alone is not enough: it does not say who changed it.
 - **Neither:** nothing here can know what happened. Stop and ask a person.
 
 Most tools in these tasks ignore keys. With each tool's own support, saving the decision and sending a step key still repeated 35 of
 42 actions, 17 of them harmful. Saving it and then reconciling (key, look-up or stop) repeated none: 35 were correct and 7
 stopped for a person.
 
-killpoint is a test harness for that moment. It runs a tool-using agent as a separate process, really kills it
+killpoint is an experiment on that moment. It runs its own small tool-using agent as a separate process, really kills it
 (SIGKILL on Linux, TerminateProcess on Windows) at a chosen point, restarts it, and checks an effect ledger that
 outlived the crash.
 
@@ -26,6 +29,24 @@ outlived the crash.
 decide -> [save decision] -> (before_act) -> act -> (after_act) -> checkpoint -> (after_checkpoint)
                                                         ^ the dangerous window
 ```
+
+## Apply this to your agent
+
+killpoint tests its built-in agent and cannot be pointed at yours. The order of steps carries over:
+
+```
+run_id, step, pending = load_state()          # run_id is made once per job and stored
+if nothing is pending:
+    decision = ask_model()
+    save_state(decision, record_length)       # on disk before anything happens
+elif the tool takes no key:                   # we crashed around this step
+    if it keeps no record:      stop and ask a person
+    if decision in new entries: skip the call
+call_tool(decision, key=f"{run_id}:step-{step}")
+save_state(step done)
+```
+
+[agent.py](src/killpoint/agent.py) is this loop in full.
 
 ## One failure, traced
 
@@ -93,7 +114,9 @@ ended before the kill point, and those are not counted either. That leaves 69 to
 - **Reworded text defeats the argument hash.** At temperature 0.7, a killed call with a free-text field had an extra effect in
   31 of 43 runs, over 7 tasks. In 28 of those runs a repeat would add something, such as a second page, and 20 failed. The
   other 15 set a status or create a named tag, which a real system would mostly absorb. A killed call with only structured fields
-  had an extra effect in 2 of 156. These splits were chosen after the results were seen. Tasks differ a lot: the two that write an audit
+  had an extra effect in 2 of 156. These splits were chosen after the results were seen. The hash includes the free text. In all 31
+  failures the other fields were the same, so a hash without the text would have stopped these repeats, but it would also
+  block two different alerts to one channel. Read-back does ignore the text, so the two rows are not on equal terms. Tasks differ a lot: the two that write an audit
   record failed in 1 of 6 runs, the other five in 30 of 37.
 - **Saving the decision before acting fixes it, if the tool honours the key.** With an argument hash at 0.7, saved minus asked again is -16, -14 and -15
   points, with 95% intervals of -29 to -4, -28 to -3 and -29 to -4 (bootstrap over tasks).

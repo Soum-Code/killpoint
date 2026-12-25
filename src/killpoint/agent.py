@@ -161,10 +161,12 @@ def run(cfg: dict[str, Any]) -> str:
             return "invalid_call"
         cap = cfg["capability"][call["tool"]]
         step = len(state["done"])
-        key = {"arg_hash": arg_hash(call["tool"], call["args"]), "step_id": f"step-{step}"}.get(guard)
+        # The run ID keeps the same step or the same call of another run apart. It is stored, so it survives a restart.
+        step_key = f"{cfg['run_id']}:step-{step}"
+        hash_key = f"{cfg['run_id']}:{arg_hash(call['tool'], call['args'])}"
+        key = {"arg_hash": hash_key, "step_id": step_key, "reconcile": step_key}.get(guard)
         already = False
         if guard == "reconcile":
-            key = f"step-{step}"
             if pending and cap == "opaque":
                 return "escalated"  # cannot know whether the action happened, so ask a person
             if pending and cap == "readback":

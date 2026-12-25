@@ -114,3 +114,11 @@ Again no live run was repeated and the raw rows are unchanged.
 
 - The restarted agent can be killed too (`second_kill`). Reconcile is tested with all four pairs of kill points for each kind of tool.
 - CI runs the tests and the whole scripted matrix on Windows as well, because both runner bugs above appeared only there.
+
+### Changes after a third independent review
+
+- Keys were only `step-0` or a bare hash, and the simulated service kept them apart by run. With one key namespace, as a real API has per
+  account, a second job's refund was taken for a retry and silently skipped. The service now has one namespace, the agent puts the
+  stored run ID in every key, and a test runs the same refund in two jobs. Each published run already had its own namespace, so the
+  results do not change.
+- The README now has the order of steps to copy, says that the agent is built in, and says that the free-text runs simulate key support.

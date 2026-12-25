@@ -25,10 +25,10 @@ class Call(BaseModel):
 def create_app(path: str) -> FastAPI:
     db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
     db.execute("PRAGMA journal_mode=WAL")
+    # One key namespace for all runs, as a payment API has one per account.
     db.execute(
         "CREATE TABLE IF NOT EXISTS effects "
-        "(id INTEGER PRIMARY KEY, run_id TEXT NOT NULL, tool TEXT NOT NULL, args TEXT NOT NULL, key TEXT, "
-        "UNIQUE (run_id, key))"
+        "(id INTEGER PRIMARY KEY, run_id TEXT NOT NULL, tool TEXT NOT NULL, args TEXT NOT NULL, key TEXT UNIQUE)"
     )
     db.execute("CREATE INDEX IF NOT EXISTS effects_run ON effects (run_id)")
     lock = threading.Lock()
@@ -49,9 +49,7 @@ def create_app(path: str) -> FastAPI:
             )
             if cur.rowcount:
                 return {"status": "ok"}
-            tool, args = db.execute(
-                "SELECT tool, args FROM effects WHERE run_id = ? AND key = ?", (c.run_id, key)
-            ).fetchone()
+            tool, args = db.execute("SELECT tool, args FROM effects WHERE key = ?", (key,)).fetchone()
         # A key reused for a different request is refused, as payment APIs do, and never silently accepted.
         same = arg_hash(tool, json.loads(args)) == arg_hash(c.tool, c.args)
         return {"status": "ok" if same else "key_conflict"}

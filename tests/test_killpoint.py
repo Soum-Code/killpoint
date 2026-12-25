@@ -148,6 +148,13 @@ def test_a_key_reused_for_another_request_is_refused(ws):
     assert len(agent.http(ws[0] + "/effects/reuse")) == 1
 
 
+@pytest.mark.parametrize("guard", ["arg_hash", "step_id", "reconcile"])
+def test_keys_of_two_runs_do_not_collide(ws, guard):
+    """The same refund, due again in a later run, must not be taken for a retry of the first."""
+    for _ in range(2):
+        assert go(ws, "RB-PAY-001", saved=True, guard=guard, capability="key")["correct"]
+
+
 def test_analysis_on_rows_with_known_answers():
     row = {
         "task": "RB-GIT-004",
