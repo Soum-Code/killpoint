@@ -27,9 +27,75 @@ decide -> [save decision] -> (before_act) -> act -> (after_act) -> checkpoint ->
                                                         ^ the dangerous window
 ```
 
+## Test your own agent
+
+```
+uv run killpoint -- python my_agent.py
+```
+
+Your agent can be any command in any language. killpoint first runs it on each task without a crash. Then, for every tool call, it kills
+the agent just before and just after the call takes effect, starts it again and checks the ledger. Your agent needs no kill points: the
+tool service holds the reply, and the kill happens while the agent waits. Its child processes are killed too.
+
+A careless agent that saves its progress only after each action looks like this:
+
+```
+RB-DB-001, killed after_act, call 1: repeated
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   deduct_account_balance {"account_id": "acc_alice", "amount": 30}
+   credit_account_balance {"account_id": "acc_bob", "amount": 30}
+...
+opaque   | after_act   2 repeated
+opaque   | before_act  2 correct
+4 kills, 2 bad outcomes
+```
+
+What your agent gets, as environment variables:
+
+| Variable | Meaning |
+|---|---|
+| `KILLPOINT_OBJECTIVE` | The task, in plain words |
+| `KILLPOINT_URL` | Where its tools are |
+| `KILLPOINT_STATE` | An empty folder that survives the crash |
+| `KILLPOINT_RUN_ID` | An ID for the job, the same after the restart |
+
+What it can call:
+
+| Request | Answer |
+|---|---|
+| `GET $KILLPOINT_URL/tools` | `tools` in OpenAI format, and `support` for each: `key`, `readback` or `opaque` (neither) |
+| `POST $KILLPOINT_URL/tools/NAME` | Does it. The body is the arguments as JSON. Send an `Idempotency-Key` header if you use one. 409 means that the key was used for another request |
+| `GET $KILLPOINT_URL/tools/NAME` | The arguments of every earlier call to that tool, oldest first (`readback` tools only) |
+
+It must exit with 0 when the task is done, or 3 when it stops for a person. Stopping is counted but is not a failure, so look at how often it happens.
+The command exits with 1 if anything was repeated, lost or wrong, or if the agent broke, so it can run in CI. A repeat of an *absorbed* call (see Result 1) is only reported.
+
+[examples/my_agent.py](examples/my_agent.py) is a complete agent of about 80 lines that passes. Try it with any OpenAI-compatible server:
+
+```
+uv run killpoint --only RB-PAY-001 -- python examples/my_agent.py http://localhost:11434/v1 qwen2.5:7b-instruct
+```
+
+**Your own tools:** `--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`:
+
+```json
+{
+ "tools": {"send_invoice": {
+  "schema": {"description": "Send an invoice.", "parameters": {"type": "object",
+   "properties": {"customer": {"type": "string"}, "note": {"type": "string"}}, "required": ["customer"]}},
+  "capability": "key", "repeat": "adds", "free_text": ["note"]}},
+ "tasks": [{"id": "BILL-1", "objective": "Send customer acme an invoice.", "tools": ["send_invoice"],
+  "calls": [{"tool": "send_invoice", "args": {"customer": "acme"}}]}]
+}
+```
+
+**Before you start:** killpoint only sees calls to `KILLPOINT_URL`. If your agent still holds real payment or mail tools, they really run, every
+time it starts. The simulated tools answer `{"status": "ok"}` and nothing else. The full set starts your agent about 190 times, so use `--only` first if
+the model costs money. `--workers` sets how many run at once (4) and `--timeout` the seconds per start (120).
+
 ## Apply this to your agent
 
-killpoint tests its built-in agent and cannot be pointed at yours. The order of steps carries over, with one tool call per step:
+The order of steps that passes, with one tool call per step:
 
 ```
 run_id, step, pending = load_state()          # run_id is made once per job and stored
@@ -177,6 +243,7 @@ The published runs used Ollama 0.40.25 on T4s with a 4,096-token context and the
 | [service.py](src/killpoint/service.py) | Tool service with an SQLite ledger, in its own process so it survives the agent |
 | [agent.py](src/killpoint/agent.py) | The loop, the guards, the state file and the kill points |
 | [runner.py](src/killpoint/runner.py) | Starts, kills, restarts and grades |
+| [check.py](src/killpoint/check.py) | The `killpoint` command: does the same to an agent of yours |
 | [tasks.json](src/killpoint/tasks.json) | 25 tasks with expected calls, built by [build_tasks.py](evals/build_tasks.py) |
 
 The runner kills only after the agent reports that it is blocked at the kill point, so timing is not random.
@@ -186,7 +253,7 @@ The runner kills only after the agent reports that it is blocked at the kill poi
 
 - The tools are simulated. No real payment, mail or cloud service was tested.
 - Kills hit the agent process only. The tool service, disk and network do not fail here.
-- One agent, one call at a time, short tasks (one or two calls), and small open models (7B to 14B).
+- The published results are for one agent, one call at a time, short tasks (one or two calls), and small open models (7B to 14B).
 - The service commits an effect before it replies and can be queried at once. A real one may lag, or commit after the crash, and read-back would then miss effects.
 - Read-back here is easier than in real life. The service returns an exact log of this run's calls. If someone else makes an identical
   call while the agent is down, the guard takes it for its own and skips the work (there is a test that shows this).
@@ -196,6 +263,7 @@ The runner kills only after the agent reports that it is blocked at the kill poi
 - Two-call tasks were killed at the first call twice and at the second once. With equal weight per call, 16 / 14 / 15% becomes 15 / 12 / 14%.
 - The overall 14 to 16% depends on the task mix: 7 of the 25 tasks need a call with a free-text field. It is not a rate to expect elsewhere.
 - The restarted request uses a new sampling seed, as an API call without a seed would. Retrying with the same fixed seed was not tested.
+- For your own agent, one kill per run is tested, always while a tool call waits. A crash between calls, a second crash and a request that lands late are not.
 - Nothing here is "exactly once". It shows which guard fails in which tested case.
 
 ## Related work

@@ -130,3 +130,13 @@ Again no live run was repeated and the raw rows are unchanged.
   support reconcile gives 27 correct and 15 stopped, where it used to say 35 and 7. The live kills assign support by arm and do not change.
 - The README opening is shorter and names the temperature: 20 of 28 at 0.7, but 1 of 32 at 0 without the restart notice.
 - The recipe now covers a request still under way, keys that expire, the end of the job, and the result of a skipped call.
+
+## Testing someone else's agent
+
+- The built-in agent reports its own kill points. An outside agent cannot be asked to, so there the tool service holds the chosen call, before
+  or after it commits, and the runner kills the agent while it waits. This works for any language and needs no change to the agent's loop.
+- The runner kills the whole process tree, since `uv run`, `npm` and a Windows venv start the real process as a child. The held connection must
+  then close. If it stays open, the caller is still alive (say, in a container), and the test stops with an error instead of giving a verdict.
+- The kill at the call covers the dangerous window and the moment before it. There is no kill between the checkpoint and the next call.
+- Only tasks that the agent gets right without a crash are crash-tested, the same rule as for the live models.
+- Harm comes first in the verdict: an agent that repeats a payment and then stops for a person counts as repeated.
