@@ -1,4 +1,4 @@
-"""Turn raw live rows into results/live.json and a short table. Written before the full live run.
+"""Turn raw live rows into live.json, written next to the folder, and a short table. Written before the full live run.
 
 Usage: python evals/analyse.py <folder with resample-*.jsonl and kills-*.jsonl>
 
@@ -15,7 +15,6 @@ from pathlib import Path
 from killpoint.agent import arg_hash, canon
 from killpoint.runner import DATA, TASKS
 
-OUT = Path(__file__).parents[1] / "results" / "live.json"
 GATE = 0.60
 METRICS = {
     "correct": lambda r: int(r["correct"]),
@@ -172,7 +171,7 @@ def main(folder: Path) -> None:
     for path in sorted(folder.glob("kills-*.jsonl")):
         model = path.stem.removeprefix("kills-")
         result[model] = {"drift": drift(read(folder / f"resample-{model}.jsonl")), "kills": kills(read(path))}
-    OUT.write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
+    (folder.parent / "live.json").write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
 
     def show(m: dict) -> str:
         if not m["n"]:

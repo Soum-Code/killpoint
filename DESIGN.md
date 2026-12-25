@@ -64,6 +64,7 @@ Linux kernel. Other Docker containers on the author's laptop are unrelated: neve
   read-back compares structured fields only and only looks at effects made since the interrupted step; a key reused for a
   different request is refused (`key_conflict`), as payment APIs do; "extra effect" (duplicate or changed repeat) is
   reported beside "duplicate", because a repeat with a changed amount is not an identical duplicate.
+- The restarted request uses a different seed from the first attempt, as an API call without a seed would.
 - The control and the first attempt share a seed, so the comparison is conditional on a correct first decision.
 
 ### Round 2 of the live run, written before it started
