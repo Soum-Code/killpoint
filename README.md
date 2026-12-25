@@ -30,10 +30,12 @@ decide -> [save decision] -> (before_act) -> act -> (after_act) -> checkpoint ->
 ## Test your own agent
 
 ```
-uv run killpoint -- python my_agent.py
+uv run killpoint -- /path/to/your/venv/bin/python my_agent.py
 ```
 
-Your agent can be any command in any language. killpoint first runs it on each task without a crash. Then, for every tool call, it kills
+Run it in this repo, and give the full path of your own Python (`Scripts/python.exe` on Windows): plain `python` here is killpoint's own.
+
+Your agent can be any command in any language. killpoint first runs it on each task without a crash. Then, for every tool call that it made, it kills
 the agent just before and just after the call takes effect, starts it again and checks the ledger. Your agent needs no kill points: the
 tool service holds the reply, and the kill happens while the agent waits. Its child processes are killed too.
 
@@ -68,7 +70,7 @@ What it can call:
 | `GET $KILLPOINT_URL/tools/NAME` | The arguments of every earlier call to that tool, oldest first (`readback` tools only) |
 
 It must exit with 0 when the task is done, or 3 when it stops for a person. Stopping is counted but is not a failure, so look at how often it happens.
-The command exits with 1 if anything was repeated, lost or wrong, or if the agent broke, so it can run in CI. A repeat of an *absorbed* call (see Result 1) is only reported.
+The command exits with 1 if anything was repeated, lost or wrong, or if the agent broke, with or without a crash, so it can run in CI. A repeat of an *absorbed* call (see Result 1) is only reported.
 
 [examples/my_agent.py](examples/my_agent.py) is a complete agent of about 80 lines that passes. Try it with any OpenAI-compatible server:
 
@@ -76,7 +78,8 @@ The command exits with 1 if anything was repeated, lost or wrong, or if the agen
 uv run killpoint --only RB-PAY-001 -- python examples/my_agent.py http://localhost:11434/v1 qwen2.5:7b-instruct
 ```
 
-**Your own tools:** `--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`:
+**Your own tools:** `--tasks FILE` replaces the 25 tasks. A tool that adds something when repeated is `adds`, otherwise `absorbed`.
+`free_text` (optional) lists arguments whose wording may differ without being graded wrong:
 
 ```json
 {
@@ -212,7 +215,7 @@ One live run (Qwen2.5 7B, `RB-CLOUD-003`, temperature 0, read-back, with the not
 | drain_and_terminate worker-fleet, **2** | after the restart, so read-back found no match |
 | drain_and_terminate worker-fleet, **1** | 6 instances gone in total |
 
-**What was left out.** Eight models were tried against a gate of 60% of tasks correct without a crash. Five failed and were not
+**What was left out.** Eight models were tried against a gate of 60% of tasks done without a crash. Five failed and were not
 used: Llama 3.1 8B (44%), Hermes 3 8B (36%), Mistral Nemo 12B (32%), Ministral-3 14B (32%) and Granite 3.3 8B (0%).
 Read these as "failed in this setup", not as model rankings. Granite made no tool call in any task and Ministral-3 14B made none in 17 of
 25. A server that cannot parse a model's tool calls would look the same, and the raw replies were not kept. They are now.

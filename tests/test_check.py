@@ -70,7 +70,7 @@ def model():
 def test_the_example_agent_passes_every_task(model):
     code, out = killpoint("--workers", "8", "--", sys.executable, EXAMPLE, model, "oracle")
     assert code == 0, out
-    assert "25 of 25 tasks correct" in out and "84 kills, 0 bad outcomes" in out
+    assert "25 of 25 tasks done" in out and "84 kills, 0 bad outcomes" in out
     assert "key      | after_act   7 correct" in out
     assert "readback | after_act   20 correct" in out
     assert "opaque   | after_act   15 stopped" in out
@@ -103,6 +103,78 @@ def test_an_agent_that_fails_or_hangs_is_reported():
     sleep = "import time; time.sleep(60)"
     code, out = killpoint("--only", "RB-DB-001", "--timeout", "1", "--", sys.executable, "-c", sleep)
     assert code == 1 and "timed out" in out and "0 of 1 tasks" in out
+
+
+def own_tasks(path, *tasks):
+    """Each task is (id, calls). The tools are pay (takes a key), log (has a record), mail (neither) and tag (absorbed)."""
+    kinds = {
+        "pay": ("key", "adds"),
+        "log": ("readback", "adds"),
+        "mail": ("opaque", "adds"),
+        "tag": ("opaque", "absorbed"),
+    }
+    schema = {"description": "d", "parameters": {"type": "object", "properties": {"x": {"type": "integer"}}}}
+    tools = {n: {"schema": schema, "capability": c, "repeat": r} for n, (c, r) in kinds.items()}
+    rows = [
+        {
+            "id": i,
+            "objective": i,
+            "tools": list(kinds),
+            "calls": [{"tool": n, "args": {"x": 1}} for n in calls],
+        }
+        for i, calls in tasks
+    ]
+    path.write_text(json.dumps({"tools": tools, "tasks": rows}))
+    return rows
+
+
+# Makes the calls listed for its task, always from the start. "pay" carries a stable key. "!" fails.
+SCRIPTED = """
+import json, os, pathlib, sys, urllib.request
+if pathlib.Path(sys.argv[2]).exists(): sys.exit(0)  # progress kept in the wrong place: see the test
+for i, name in enumerate(json.loads(sys.argv[1])[os.environ["KILLPOINT_OBJECTIVE"]]):
+    if name == "!": sys.stdout.buffer.write("\u2705 boom".encode()); sys.exit(1)
+    if name == "forget": pathlib.Path(sys.argv[2]).touch(); continue
+    head = {"Idempotency-Key": os.environ["KILLPOINT_RUN_ID"] + name}
+    url = os.environ["KILLPOINT_URL"] + "/tools/" + name
+    urllib.request.urlopen(urllib.request.Request(url, b'{"x": 1}', head)).close()
+"""
+
+
+def scripted(tmp_path, expected, actual):
+    own_tasks(tmp_path / "own.json", *expected.items())
+    agent = [sys.executable, "-c", SCRIPTED, json.dumps(actual), str(tmp_path / "progress")]
+    return killpoint("--tasks", str(tmp_path / "own.json"), "--workers", "1", "--", *agent)
+
+
+def test_a_failure_without_a_crash_fails_the_command(tmp_path):
+    """One good task used to be enough for success. The printed check mark used to break the report on Windows."""
+    expected = {"GOOD": ["pay"], "TWICE": ["mail"], "BROKEN": ["pay"]}
+    code, out = scripted(tmp_path, expected, {"GOOD": ["pay"], "TWICE": ["mail", "mail"], "BROKEN": ["!"]})
+    assert code == 1 and "TWICE, without a crash: repeated" in out and "boom" in out
+    assert "1 of 3 tasks done" in out and "2 kills, 2 bad outcomes" in out
+
+
+def test_a_run_that_did_nothing_is_lost_and_not_just_unreached(tmp_path):
+    code, out = scripted(tmp_path, {"A": ["pay"]}, {"A": ["pay", "forget"]})
+    assert code == 1 and "killed before_act, call 1: lost" in out
+
+
+def test_calls_beyond_the_expected_ones_are_killed_too(tmp_path):
+    """The keyed retry and the harmless repeat are allowed. The unguarded mail after them is the bug to find."""
+    code, out = scripted(tmp_path, {"A": ["pay", "mail"]}, {"A": ["pay", "pay", "mail"]})
+    assert code == 1 and "killed after_act, call 3: repeated" in out
+    assert "key      | after_act   2 correct" in out and "opaque   | after_act   1 repeated" in out
+    code, out = scripted(tmp_path, {"A": ["tag", "mail"]}, {"A": ["tag", "tag", "mail"]})
+    assert code == 1 and "killed after_act, call 3: repeated" in out
+
+
+def test_the_example_agent_looks_at_new_entries_only(model, tmp_path, monkeypatch):
+    path = tmp_path / "own.json"
+    (task,) = own_tasks(path, ("TWO", ["log", "log"]))
+    monkeypatch.setitem(TASKS, "TWO", task)  # so that the model stand-in knows it
+    code, out = killpoint("--tasks", str(path), "--", sys.executable, EXAMPLE, model, "oracle")
+    assert code == 0 and "4 kills, 0 bad outcomes" in out
 
 
 def test_your_own_tools_and_tasks(tmp_path):

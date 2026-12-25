@@ -140,3 +140,12 @@ Again no live run was repeated and the raw rows are unchanged.
 - The kill at the call covers the dangerous window and the moment before it. There is no kill between the checkpoint and the next call.
 - Only tasks that the agent gets right without a crash are crash-tested, the same rule as for the live models.
 - Harm comes first in the verdict: an agent that repeats a payment and then stops for a person counts as repeated.
+
+### Changes after a fifth independent review
+
+- The command could exit with 0 for a broken agent: failures without a crash were printed but not counted, and a run whose kill never came was
+  shown as "not reached" even if its work was lost. Both now count. "Not reached" is left for runs that were correct without being killed.
+- Kill points followed the expected calls. An agent that made an extra harmless call had its last call never tested. The kill points now follow
+  the calls made in the run without a crash, and the table names the tool whose call was really killed.
+- A harmless repeat without a crash no longer excludes a task from crash testing.
+- The report no longer breaks on Windows when an agent prints characters that the pipe cannot encode.

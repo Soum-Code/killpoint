@@ -113,13 +113,16 @@ def run_agent(
         finally:
             if p.poll() is None:
                 kill_tree(p)
-    effects = http(f"{url}/effects/{run_id}")
+    effects, run = http(f"{url}/effects/{run_id}"), http(run_url)
+    result = label(task, effects, outcome)
     return {
         "task": task["id"],
         "kill": kill,
         "kill_step": kill_step,
         "killed": killed,
-        "label": label(task, effects, outcome) if killed or kill == "none" else "not reached",
+        "label": result if killed or kill == "none" or result in BAD else "not reached",
+        "calls": run["calls"],
+        "tool": run["held"],
         "effects": effects,
         "log": log.read_text("utf-8", errors="replace")[-600:],
     }
@@ -129,6 +132,7 @@ def load_tasks(path: Path) -> None:
     """Replace the built-in tasks. A wrong label would give a wrong verdict without a word, so it is refused."""
     data = json.loads(path.read_text("utf-8"))
     for name, tool in data["tools"].items():
+        tool.setdefault("free_text", [])
         if tool["capability"] not in get_args(Capability) or tool["repeat"] not in ("adds", "absorbed"):
             raise ValueError(f"{name}: capability is key, readback or opaque, and repeat is adds or absorbed")
         fields = tool["schema"]["parameters"]["properties"]
@@ -139,6 +143,10 @@ def load_tasks(path: Path) -> None:
             data["tools"]
         ):
             raise ValueError(f"{task['id']}: needs at least one call, and only tools that the file describes")
+        if not all(isinstance(c.get("args"), dict) for c in task["calls"]):
+            raise ValueError(f"{task['id']}: every expected call needs args")
+    if len({t["id"] for t in data["tasks"]}) < len(data["tasks"]):
+        raise ValueError("two tasks have the same id")
     DATA.update(data)
     TASKS.clear()
     TASKS.update({t["id"]: t for t in data["tasks"]})
@@ -152,6 +160,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=120, help="seconds per start of the agent")
     parser.add_argument("command", nargs="+", help="the command that starts your agent, after --")
     a = parser.parse_args(argv)
+    sys.stdout.reconfigure(errors="replace")  # an agent may print what a Windows pipe cannot encode
     if a.tasks:
         try:
             load_tasks(a.tasks)
@@ -171,27 +180,32 @@ def main(argv: list[str] | None = None) -> int:
             return run_agent(url, folder, command, *job, timeout=a.timeout)
 
         controls = list(pool.map(go, [(t,) for t in tasks]))
-        able = [t for t, r in zip(tasks, controls, strict=True) if r["label"] == "correct"]
-        jobs = [(t, k, s) for t in able for s in range(len(t["calls"])) for k in ("before_act", "after_act")]
+        # Kill at every call that the agent made, which can be more than the task needs.
+        able = [
+            (t, r["calls"])
+            for t, r in zip(tasks, controls, strict=True)
+            if r["label"] in ("correct", "harmless repeat")
+        ]
+        jobs = [(t, k, s) for t, calls in able for s in range(calls) for k in ("before_act", "after_act")]
         rows = list(pool.map(go, jobs))
 
-    for r in [r for r in controls if r["label"] != "correct"] + [r for r in rows if r["label"] in BAD]:
+    bad = [r for r in controls + rows if r["label"] in BAD]
+    for r in bad + [r for r in controls if r["label"] not in ("correct", *BAD)]:
         where = "without a crash" if r["kill"] == "none" else f"killed {r['kill']}, call {r['kill_step'] + 1}"
         print(f"\n{r['task']}, {where}: {r['label']}")
         for e in r["effects"]:
             print("  ", e["tool"], json.dumps(e["args"]))
         if r["label"] in ("failed", "timed out"):
             print("   output:", r["log"].strip() or "(none)")
-    print(f"\n{len(able)} of {len(tasks)} tasks correct without a crash. Only those were crash-tested.")
+    print(f"\n{len(able)} of {len(tasks)} tasks done without a crash. Only those were crash-tested.")
     table: dict[str, Counter] = {}
     for r in rows:
-        tool = DATA["tools"][TASKS[r["task"]]["calls"][r["kill_step"]]["tool"]]
-        table.setdefault(f"{tool['capability']:8} | {r['kill']}", Counter())[r["label"]] += 1
+        support = DATA["tools"][r["tool"]]["capability"] if r["killed"] else "no kill"
+        table.setdefault(f"{support:8} | {r['kill']}", Counter())[r["label"]] += 1
     for name, counts in sorted(table.items()):
         print(f"{name:22}", ", ".join(f"{n} {k}" for k, n in counts.most_common()))
-    bad = sum(r["label"] in BAD for r in rows)
-    print(f"{sum(r['killed'] for r in rows)} kills, {bad} bad outcomes")
-    return int(bad > 0 or not any(r["killed"] for r in rows))
+    print(f"{sum(r['killed'] for r in rows)} kills, {len(bad)} bad outcomes")
+    return int(bool(bad) or not any(r["killed"] for r in rows))
 
 
 if __name__ == "__main__":

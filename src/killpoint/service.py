@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import logging
 import os
 import sqlite3
 import threading
@@ -31,7 +32,7 @@ class Run(BaseModel):
     kill: Literal["none", "before_act", "after_act"]
     kill_step: int
     calls: int = 0
-    held: bool = False
+    held: str | None = None  # the tool whose call is held
     caller_gone: bool = False
 
 
@@ -114,7 +115,7 @@ def create_app(path: str) -> FastAPI:
         run.calls += 1
 
         async def hold() -> None:
-            run.held = True  # the runner sees this and kills the agent
+            run.held = tool  # the runner sees this and kills the agent
             while not await request.is_disconnected():
                 await asyncio.sleep(0.02)
             run.caller_gone = True  # its connection closed, so the process that made the call is dead
@@ -134,4 +135,5 @@ def create_app(path: str) -> FastAPI:
 
 
 def app() -> FastAPI:
+    logging.getLogger("asyncio").setLevel(logging.CRITICAL)  # Windows logs a traceback for each killed caller
     return create_app(os.environ["KILLPOINT_DB"])
