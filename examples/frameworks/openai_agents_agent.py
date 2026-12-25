@@ -52,8 +52,11 @@ def make_tool(spec):
         args = json.loads(arguments)
         if not CAREFUL:
             return json.dumps(await asyncio.to_thread(http, url, args))
-        # A real service also needs a wait before the look, until the old request can no longer arrive.
         look = ctx.tool_call_id in RETRIED and SUPPORT[name] == "readback"
+        if look:
+            await asyncio.sleep(
+                float(os.environ["KILLPOINT_LATE"])
+            )  # until the old request can no longer arrive
         if look and args in (await asyncio.to_thread(http, url))[ctx.context["seen"] :]:
             return '{"status": "ok"}'  # it did happen
         key = {"Idempotency-Key": f"{RUN_ID}:{ctx.tool_call_id}"}
@@ -85,7 +88,7 @@ async def main():
         name="Operator",
         instructions="Complete the task with the tools. Do each action once. When all is done, answer DONE.",
         model=OpenAIChatCompletionsModel(model=MODEL, openai_client=client),
-        model_settings=ModelSettings(parallel_tool_calls=False) if CAREFUL else ModelSettings(),
+        model_settings=ModelSettings(temperature=0, parallel_tool_calls=False if CAREFUL else None),
         tools=[make_tool(t["function"]) for t in INFO["tools"]],
     )
     session = SQLiteSession(RUN_ID, STATE / "session.db")

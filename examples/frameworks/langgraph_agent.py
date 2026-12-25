@@ -10,6 +10,7 @@ careful: the same graph, plus what the LangGraph docs ask for around side effect
 
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Annotated, TypedDict
 
@@ -55,7 +56,8 @@ def make_tool(spec):
         if call_id in runtime.config["configurable"]["in_doubt"]:
             if support[name] == "opaque":
                 interrupt(f"cannot know whether this happened: {name} {args}")
-            # A real service also needs a wait before the look, until the old request can no longer arrive.
+            if support[name] == "readback":
+                time.sleep(float(os.environ["KILLPOINT_LATE"]))  # until the old request can no longer arrive
             if support[name] == "readback" and args in get(f"tools/{name}")[runtime.state["seen"] :]:
                 return '{"status": "ok"}'  # it did happen
         key = {"Idempotency-Key": f"{RUN_ID}:{call_id}"}

@@ -8,12 +8,14 @@ import sqlite3
 import threading
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 from killpoint.agent import arg_hash
 
 Capability = Literal["key", "readback", "opaque"]
+# Around one call: before or after it takes effect, once the reply is out, or before it with the request landing later.
+Kill = Literal["before_act", "after_act", "after_reply", "late"]
 
 
 class Call(BaseModel):
@@ -29,11 +31,12 @@ class Run(BaseModel):
 
     specs: list[dict[str, Any]]
     support: dict[str, Capability]
-    kill: Literal["none", "before_act", "after_act"]
+    kills: list[Kill]  # the first hits call number kill_step, the next one the first call after the restart
     kill_step: int
     calls: int = 0
-    held: str | None = None  # the tool whose call is held
-    caller_gone: bool = False
+    held: list[str] = []  # the tool of each call at which the agent must be killed
+    gone: int = 0  # how many of those callers are dead
+    late: Call | None = None  # sent by a dead agent and not yet arrived
 
 
 def create_app(path: str) -> FastAPI:
@@ -103,7 +106,7 @@ def create_app(path: str) -> FastAPI:
         return [e["args"] for e in effects(run_id) if e["tool"] == tool]
 
     @app.post("/runs/{run_id}/tools/{tool}")
-    async def use(run_id: str, tool: str, request: Request) -> dict[str, Any]:
+    async def use(run_id: str, tool: str, request: Request, after: BackgroundTasks) -> dict[str, Any]:
         run = find(run_id, tool)
         try:
             args = await request.json()
@@ -111,25 +114,47 @@ def create_app(path: str) -> FastAPI:
             args = None
         if not isinstance(args, dict):
             raise HTTPException(400, "the body must be a JSON object with the tool's arguments")
-        kill = run.kill if run.calls == run.kill_step else "none"
+        kill = run.kills.pop(0) if run.kills and run.calls == run.kill_step else None
         run.calls += 1
 
+        def dead() -> None:
+            run.gone += 1
+            run.kill_step = run.calls
+
         async def hold() -> None:
-            run.held = tool  # the runner sees this and kills the agent
+            run.held.append(tool)  # the runner sees this and kills the agent
             while not await request.is_disconnected():
                 await asyncio.sleep(0.02)
-            run.caller_gone = True  # its connection closed, so the process that made the call is dead
+            dead()  # its connection closed, so the process that made the call is dead
             raise HTTPException(499, "the caller was killed")
 
-        if kill == "before_act":
-            await hold()
         key = request.headers.get("idempotency-key")
-        result = call(Call(run_id=run_id, tool=tool, args=args, capability=run.support[tool], key=key))
+        this = Call(run_id=run_id, tool=tool, args=args, capability=run.support[tool], key=key)
+        if kill == "late":
+            run.late = this
+        if kill in ("before_act", "late"):
+            await hold()
+        result = call(this)
         if kill == "after_act":
             await hold()
+        if kill == "after_reply":  # nothing is held, so the runner's own wait for the process has to do
+
+            def replied() -> None:
+                run.held.append(tool)
+                dead()
+
+            after.add_task(replied)
         if result["status"] == "key_conflict":
             raise HTTPException(409, "this key was already used for a different request")
         return result
+
+    @app.post("/runs/{run_id}/land")
+    async def land(run_id: str, _: dict[str, Any]) -> None:
+        """The runner lets the request of the dead agent arrive. The body is read: Windows resets the connection if not."""
+        run = find(run_id)
+        if run.late:
+            call(run.late)
+            run.late = None
 
     return app
 

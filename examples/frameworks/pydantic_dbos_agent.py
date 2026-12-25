@@ -52,9 +52,12 @@ async def call_tool_once(name: str, args: dict, key: str, before: dict) -> dict:
     if before["process"] != PROCESS:  # recovered: the call may have been made already
         if INFO["support"][name] == "opaque":
             raise OutcomeUnknown(f"{name} {args}")
-        # A real service also needs a wait before the look, until the old request can no longer arrive.
-        if INFO["support"][name] == "readback" and args in (await request("GET", name))[before["seen"] :]:
-            return {"status": "ok"}
+        if INFO["support"][name] == "readback":
+            await asyncio.sleep(
+                float(os.environ["KILLPOINT_LATE"])
+            )  # until the old request can no longer arrive
+            if args in (await request("GET", name))[before["seen"] :]:
+                return {"status": "ok"}
     return await request("POST", name, json=args, headers={"Idempotency-Key": key})
 
 
@@ -75,6 +78,7 @@ agent = Agent(
         MODEL, provider=OpenAIProvider(base_url=LLM, api_key=os.environ.get("LLM_API_KEY", "none"))
     ),
     name="killpoint_agent",
+    model_settings={"temperature": 0},
     tools=[make_tool(t["function"]) for t in INFO["tools"]],
     # Reading records back can only tell calls apart if they run one at a time.
     capabilities=[DBOSDurability(parallel_execution_mode="sequential")]

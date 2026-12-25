@@ -1,0 +1,53 @@
+# The framework agents with a real model instead of the stand-in, on CPU. Slow, so it runs by hand or when this file changes.
+name: real model
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/real-model.yml]
+permissions:
+  contents: read
+env:
+  MODEL: qwen2.5:7b-instruct
+  OLLAMA_CONTEXT_LENGTH: 4096
+  OLLAMA_KEEP_ALIVE: -1
+  OLLAMA_NUM_PARALLEL: 2
+jobs:
+  crash-test:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: langgraph-plain, agent: frameworks/langgraph_agent.py plain async}
+          - {name: langgraph-careful, agent: frameworks/langgraph_agent.py careful sync}
+          - {name: openai-agents-plain, agent: frameworks/openai_agents_agent.py plain}
+          - {name: openai-agents-careful, agent: frameworks/openai_agents_agent.py careful}
+          - {name: pydantic-dbos-plain, agent: frameworks/pydantic_dbos_agent.py plain}
+          - {name: pydantic-dbos-careful, agent: frameworks/pydantic_dbos_agent.py careful}
+          - {name: my-agent, agent: my_agent.py}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --group frameworks
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: |
+          sudo systemctl stop ollama || true
+          nohup ollama serve > ollama.log 2>&1 &
+          sleep 5
+          ollama --version
+          ollama pull "$MODEL" 2>/dev/null
+          ollama list
+      # The exit code is part of the result, so a bad outcome does not fail the job.
+      - run: |
+          code=0
+          .venv/bin/killpoint --workers 2 --timeout 900 -- .venv/bin/python examples/${{ matrix.agent }} \
+            http://127.0.0.1:11434/v1 "$MODEL" > ${{ matrix.name }}.txt || code=$?
+          echo "exit code $code" >> ${{ matrix.name }}.txt
+          cat ${{ matrix.name }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}.txt

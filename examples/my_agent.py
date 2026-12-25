@@ -8,6 +8,7 @@ It never repeats an action after a crash, because it saves each decision before 
 import json
 import os
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -57,6 +58,8 @@ def main():
         if crashed and support == "opaque":
             print("cannot know whether this happened:", todo)
             return 3  # ask a person
+        if crashed and support == "readback":
+            time.sleep(float(os.environ["KILLPOINT_LATE"]))  # until the old request can no longer arrive
         if not (crashed and support == "readback" and todo["args"] in http(tool)[todo["seen"] :]):
             step = len(state["messages"])  # grows with each step and is saved, so a retry has the same key
             http(tool, todo["args"], **{"Idempotency-Key": f"{RUN_ID}:step-{step}"})

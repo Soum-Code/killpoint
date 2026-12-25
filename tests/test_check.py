@@ -71,7 +71,43 @@ def test_a_caller_that_survives_the_kill_is_an_error_and_not_a_pass(monkeypatch)
     task = TASKS["RB-DB-001"]
     command = [sys.executable, "-c", WRAPPER, "-c", CARELESS, json.dumps(task["calls"])]
     with workspace() as (url, folder), pytest.raises(RuntimeError, match="survived"):
-        check.run_agent(url, folder, command, task, "after_act")
+        check.run_agent(url, folder, command, task, ("after_act",))
+
+
+def test_the_example_agent_passes_the_deep_test(model):
+    """One task for each kind of tool: a key, a record, neither."""
+    tasks = [x for t in ("RB-PAY-001", "RB-STOR-004", "RB-MSG-004") for x in ("--only", t)]
+    code, out = killpoint("--deep", "--workers", "8", *tasks, "--", sys.executable, EXAMPLE, model, "oracle")
+    assert code == 0, out
+    for kind in ("key     ", "readback"):
+        for kill in ("late", "before_act + before_act", "before_act + after_act"):
+            assert f"{kind} | {kill:23} 1 correct" in out
+    assert f"key      | {'after_act + after_act':23} 1 correct" in out  # with a record, nothing is sent again
+    assert f"opaque   | {'late':23} 1 stopped" in out
+
+
+def test_an_agent_that_looks_without_waiting_repeats_a_late_request(model, tmp_path):
+    hasty = tmp_path / "hasty.py"
+    source = Path(EXAMPLE).read_text("utf-8")
+    hasty.write_text(source.replace('float(os.environ["KILLPOINT_LATE"])', "0"), "utf-8")
+    with workspace() as (url, folder):
+
+        def go(agent):
+            command = [sys.executable, str(agent), model, "oracle"]
+            return check.run_agent(url, folder, command, TASKS["RB-DB-002"], ("late",), 1, late=5)["label"]
+
+        assert (go(EXAMPLE), go(hasty)) == ("correct", "repeated")
+
+
+def test_a_crash_after_the_reply_finds_a_slow_save():
+    slow = CARELESS.replace("    done.write", "    time.sleep(3)\n    done.write").replace(
+        "import json", "import time, json"
+    )
+    task = TASKS["RB-DB-001"]
+    with workspace() as (url, folder):
+        command = [sys.executable, "-c", slow, json.dumps(task["calls"])]
+        r = check.run_agent(url, folder, command, task, ("after_reply",), 1)
+    assert (r["label"], r["kills"]) == ("repeated", 1)
 
 
 def test_a_repeat_that_changes_nothing_is_not_a_failure():

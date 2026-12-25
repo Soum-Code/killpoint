@@ -1,9 +1,10 @@
 """Test your own agent: run it, kill it around each tool call, restart it and grade what it did.
 
-Usage: killpoint [--tasks FILE] [--only ID ...] [--workers N] [--timeout S] -- COMMAND ...
+Usage: killpoint [--deep] [--tasks FILE] [--only ID ...] [--workers N] [--timeout S] -- COMMAND ...
 
 The agent is any command. It gets KILLPOINT_OBJECTIVE, KILLPOINT_URL (its tools), KILLPOINT_STATE (a folder that
 survives the crash) and KILLPOINT_RUN_ID. It exits with 0 when done, or 3 when it stops for a person.
+KILLPOINT_LATE is how many seconds after a restart a request of the dead process can still arrive (0 without --deep).
 """
 
 import argparse
@@ -23,10 +24,21 @@ from typing import Any, get_args
 
 from killpoint.agent import http
 from killpoint.runner import DATA, TASKS, grade, tool_specs, workspace
-from killpoint.service import Capability
+from killpoint.service import Capability, Kill
 
 STOPPED = 3  # exit code of an agent that asks for a person
 BAD = ("repeated", "lost", "wrong", "failed", "timed out")
+LATE = 10.0  # long enough for a slow framework to start and look before the request arrives
+BASIC: list[tuple[Kill, ...]] = [("before_act",), ("after_act",)]
+DEEP: list[tuple[Kill, ...]] = [
+    *BASIC,
+    ("after_reply",),
+    ("late",),
+    ("before_act", "before_act"),
+    ("before_act", "after_act"),
+    ("after_act", "before_act"),
+    ("after_act", "after_act"),
+]
 
 
 def kill_tree(p: subprocess.Popen) -> None:
@@ -59,14 +71,15 @@ def run_agent(
     folder: Path,
     command: list[str],
     task: dict[str, Any],
-    kill: str = "none",
+    kills: tuple[Kill, ...] = (),
     kill_step: int = 0,
     timeout: float = 120,
+    late: float = 0,
 ) -> dict[str, Any]:
     run_id = uuid.uuid4().hex
     run_url = f"{url}/runs/{run_id}"
     support = {n: DATA["tools"][n]["capability"] for n in task["tools"]}
-    body = {"specs": tool_specs(task), "support": support, "kill": kill, "kill_step": kill_step}
+    body = {"specs": tool_specs(task), "support": support, "kills": kills, "kill_step": kill_step}
     request = urllib.request.Request(
         run_url, json.dumps(body).encode(), {"Content-Type": "application/json"}, method="PUT"
     )
@@ -78,9 +91,10 @@ def run_agent(
         "KILLPOINT_URL": run_url,
         "KILLPOINT_STATE": str(state),
         "KILLPOINT_RUN_ID": run_id,
+        "KILLPOINT_LATE": str(late),
     }
     log = folder / f"{run_id}.log"
-    killed, outcome = False, ""
+    killed, outcome, in_flight = 0, "", "late" in kills
     while not outcome:
         with log.open("ab") as out:
             p = subprocess.Popen(
@@ -92,19 +106,25 @@ def run_agent(
                 start_new_session=True,
             )
         try:
-            deadline = time.monotonic() + timeout
+            start = time.monotonic()
             while p.poll() is None:
-                if not killed and http(run_url)["held"]:
+                # A second early, so that an agent that waits the full time is never blamed.
+                if killed and in_flight and time.monotonic() > start + late - 1:
+                    http(f"{run_url}/land", {})
+                    in_flight = False
+                if killed < len(kills) and len(http(run_url)["held"]) > killed:
                     kill_tree(p)
-                    killed = True
+                    if p.returncode in (0, STOPPED):
+                        continue  # it had ended by itself just before
+                    killed += 1
                     for _ in range(100):
-                        if http(run_url)["caller_gone"]:
+                        if http(run_url)["gone"] >= killed:
                             break
                         time.sleep(0.1)
                     else:
                         raise RuntimeError("the process that called the tool survived the kill of the agent")
                     break  # start it again
-                if time.monotonic() > deadline:
+                if time.monotonic() > start + timeout:
                     outcome = "timed out"
                     break
                 time.sleep(0.05)
@@ -113,16 +133,17 @@ def run_agent(
         finally:
             if p.poll() is None:
                 kill_tree(p)
+    http(f"{run_url}/land", {})  # nobody is left to act, so the rest of the wait would change nothing
     effects, run = http(f"{url}/effects/{run_id}"), http(run_url)
     result = label(task, effects, outcome)
     return {
         "task": task["id"],
-        "kill": kill,
+        "kill": " + ".join(kills) or "none",
         "kill_step": kill_step,
-        "killed": killed,
-        "label": result if killed or kill == "none" or result in BAD else "not reached",
+        "kills": killed,
+        "label": result if killed == len(kills) or result in BAD else "not reached",
         "calls": run["calls"],
-        "tool": run["held"],
+        "tool": run["held"][0] if killed else None,
         "effects": effects,
         "log": log.read_text("utf-8", errors="replace")[-600:],
     }
@@ -156,6 +177,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="killpoint", description="Kill your agent around each tool call.")
     parser.add_argument("--tasks", type=Path, help="your own tools and tasks, in the format of tasks.json")
     parser.add_argument("--only", action="append", metavar="ID", help="test this task only (can be repeated)")
+    parser.add_argument(
+        "--deep",
+        action="store_true",
+        help="also crash after a reply, crash twice, and let a request arrive late",
+    )
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--timeout", type=float, default=120, help="seconds per start of the agent")
     parser.add_argument("command", nargs="+", help="the command that starts your agent, after --")
@@ -177,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     with workspace() as (url, folder), ThreadPoolExecutor(a.workers) as pool:
 
         def go(job: tuple[Any, ...]) -> dict[str, Any]:
-            return run_agent(url, folder, command, *job, timeout=a.timeout)
+            return run_agent(url, folder, command, *job, timeout=a.timeout, late=LATE if a.deep else 0)
 
         controls = list(pool.map(go, [(t,) for t in tasks]))
         # Kill at every call that the agent made, which can be more than the task needs.
@@ -186,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
             for t, r in zip(tasks, controls, strict=True)
             if r["label"] in ("correct", "harmless repeat")
         ]
-        jobs = [(t, k, s) for t, calls in able for s in range(calls) for k in ("before_act", "after_act")]
+        jobs = [(t, k, s) for t, calls in able for s in range(calls) for k in (DEEP if a.deep else BASIC)]
         rows = list(pool.map(go, jobs))
 
     bad = [r for r in controls + rows if r["label"] in BAD]
@@ -199,13 +225,14 @@ def main(argv: list[str] | None = None) -> int:
             print("   output:", r["log"].strip() or "(none)")
     print(f"\n{len(able)} of {len(tasks)} tasks done without a crash. Only those were crash-tested.")
     table: dict[str, Counter] = {}
+    width = 23 if a.deep else 11
     for r in rows:
-        support = DATA["tools"][r["tool"]]["capability"] if r["killed"] else "no kill"
-        table.setdefault(f"{support:8} | {r['kill']}", Counter())[r["label"]] += 1
+        support = DATA["tools"][r["tool"]]["capability"] if r["tool"] else "no kill"
+        table.setdefault(f"{support:8} | {r['kill']:{width}}", Counter())[r["label"]] += 1
     for name, counts in sorted(table.items()):
-        print(f"{name:22}", ", ".join(f"{n} {k}" for k, n in counts.most_common()))
-    print(f"{sum(r['killed'] for r in rows)} kills, {len(bad)} bad outcomes")
-    return int(bool(bad) or not any(r["killed"] for r in rows))
+        print(name, ", ".join(f"{n} {k}" for k, n in counts.most_common()))
+    print(f"{sum(r['kills'] for r in rows)} kills, {len(bad)} bad outcomes")
+    return int(bool(bad) or not any(r["kills"] for r in rows))
 
 
 if __name__ == "__main__":
