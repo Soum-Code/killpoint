@@ -70,7 +70,8 @@ unique ID or name, otherwise *adds*. This is a judgement from the tool descripti
 - When a tool accepts no key and cannot be queried, no guard here can know what happened. The honest result is to stop and ask.
   This also stops runs where the action had not happened yet (42 of 42 `before_act` kills).
 
-CI repeats all runs on Linux and fails if any count changes.
+CI repeats all runs on Linux and Windows and fails if any count changes. Tests also crash the agent a second time while it recovers:
+reconcile still repeats and loses nothing.
 
 ## Result 2: a live model decides again
 

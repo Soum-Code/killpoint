@@ -146,7 +146,8 @@ def run(cfg: dict[str, Any]) -> str:
         return arg_hash(call["tool"], {k: v for k, v in call["args"].items() if k not in text})
 
     def point(name: str, step: int) -> None:
-        if state["attempt"] == 1 and cfg["kill"] == name and cfg["kill_step"] == step:
+        kill = {1: cfg["kill"], 2: cfg.get("second_kill")}.get(state["attempt"])
+        if kill == name and cfg["kill_step"] == step:
             print("AT_KILL_POINT", flush=True)
             sys.stdin.read()  # blocked here until the runner kills this process
 

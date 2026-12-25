@@ -97,6 +97,7 @@ def run_one(
     guard: str,
     kill: str,
     kill_step: int = 0,
+    second_kill: str | None = None,  # kill the restarted agent too, at the same step
     capability: str = "native",
     llm: dict[str, Any] | None = None,
     seed: int = 0,
@@ -115,6 +116,7 @@ def run_one(
         "guard": guard,
         "kill": kill,
         "kill_step": kill_step,
+        "second_kill": second_kill,
         "seed": seed,
         "notice": notice,
         "free_text": {n: DATA["tools"][n]["free_text"] for n in task["tools"]},
@@ -129,8 +131,8 @@ def run_one(
     log = (
         folder / f"{run_id}.log"
     )  # a file, because a long traceback fills a pipe and both sides then wait for ever
-    start, killed, outcome = time.perf_counter(), False, "crashed"
-    for _ in range(2):
+    start, killed, outcome = time.perf_counter(), 0, "crashed"
+    for _ in range(3):
         with log.open("w") as stderr:
             p = subprocess.Popen(
                 [sys.executable, "-m", "killpoint.agent", str(cfg_path)],
@@ -144,7 +146,7 @@ def run_one(
         if line == "AT_KILL_POINT":
             p.kill()  # SIGKILL on Linux, TerminateProcess on Windows: no cleanup code runs
             p.stdout.read()  # wait until it is dead: on Windows it could see its input close first and run on
-            killed = True
+            killed += 1
         elif line.startswith("RESULT "):
             outcome = line.removeprefix("RESULT ")
         p.communicate()
@@ -164,7 +166,8 @@ def run_one(
         "capability": capability,
         "seed": seed,
         "notice": notice,
-        "killed": killed,
+        "killed": killed > 0,
+        "kills": killed,
         "outcome": outcome,
         **g,
         "correct": outcome == "finished" and not any(g.values()),

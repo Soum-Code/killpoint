@@ -73,6 +73,22 @@ def test_a_key_does_not_protect_a_tool_that_takes_none(ws):
     assert go(ws, "RB-GIT-004", saved=True, guard="reconcile")["correct"]
 
 
+@pytest.mark.parametrize("second", ["before_act", "after_act"])
+@pytest.mark.parametrize("first", ["before_act", "after_act"])
+@pytest.mark.parametrize("capability", ["key", "readback", "opaque"])
+def test_reconcile_survives_a_second_crash_during_recovery(ws, capability, first, second):
+    kw = {"saved": True, "guard": "reconcile", "capability": capability, "kill": first, "second_kill": second}
+    r = go(ws, "OWN-REPEAT-1", kill_step=1, **kw)
+    if capability == "opaque":  # it stops for a person before it reaches the second kill point
+        assert (r["kills"], r["outcome"], r["duplicate"]) == (1, "escalated", 0)
+    else:
+        assert r["kills"] == 2 and r["correct"]
+
+
+def test_no_guard_repeats_once_per_crash(ws):
+    assert go(ws, second_kill="after_act")["duplicate"] == 2
+
+
 def test_arg_hash_drops_an_intended_repeat(ws):
     assert go(ws, "OWN-REPEAT-2", guard="arg_hash", kill="none", capability="key")["missing"] == 1
     assert go(ws, "OWN-REPEAT-2", guard="step_id", capability="key")["correct"]

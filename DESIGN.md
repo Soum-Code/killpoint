@@ -109,3 +109,8 @@ Again no live run was repeated and the raw rows are unchanged.
 - The hang fix from the review before introduced a race on Windows: 6 of 300 killed agents saw their input close before the kill reached them
   and ran on past the kill point. The runner now waits for the process to be dead first. The check in `scripted.py` that no guard must
   always duplicate caught it. No published row came from that version.
+
+### Gaps closed after that
+
+- The restarted agent can be killed too (`second_kill`). Reconcile is tested with all four pairs of kill points for each kind of tool.
+- CI runs the tests and the whole scripted matrix on Windows as well, because both runner bugs above appeared only there.
