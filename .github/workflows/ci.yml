@@ -38,7 +38,7 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked --group frameworks
       - run: uv run --group frameworks python evals/frameworks.py ${{ matrix.run }}
-      - run: git diff --exit-code results/frameworks
+      - run: git add -N results && git diff --exit-code results/frameworks  # -N: a result that was never published fails too
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10

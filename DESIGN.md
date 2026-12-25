@@ -156,4 +156,8 @@ Again no live run was repeated and the raw rows are unchanged.
   Careful adds only what the documentation offers. LangGraph also ran with `durability="sync"`, since a reader would ask for it.
 - `durability="exit"` was left out: LangGraph's documentation says that it cannot recover from a crash of the process.
 - The model has fixed answers and gives each tool call a new ID, as a real model does. An ID that repeats would make a key look stable when it is not.
-- The outcome was open when the agents were written. No agent or task was changed after the full runs.
+- The outcome was open when the agents were written.
+- When CI repeated the runs, one plain LangGraph run differed: a kill *before* the second call had repeated the first. The default `async` mode
+  saves in the background, so the save was probably not finished. 204 more such kills at normal speed did not show it again. With one second added to each save, all
+  of them did, and none with `sync`. The slow-disk runs were added because of this, after the first results. CI does not compare the plain
+  run at normal speed, because it depends on this race.

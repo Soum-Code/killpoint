@@ -1,0 +1,9 @@
+25 of 25 tasks done without a crash
+key      | after_act   4 repeated, 3 harmless repeat
+key      | before_act  4 correct, 2 repeated, 1 harmless repeat
+opaque   | after_act   15 repeated
+opaque   | before_act  8 correct, 4 harmless repeat, 3 repeated
+readback | after_act   17 harmless repeat, 3 repeated
+readback | before_act  13 correct, 6 harmless repeat, 1 repeated
+84 kills, 28 bad outcomes
+exit code 1
