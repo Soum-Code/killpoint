@@ -1,0 +1,19 @@
+2 of 2 tasks done without a crash
+key      | after_act               2 correct
+key      | after_act + after_act   2 correct
+key      | after_act + before_act  2 correct
+key      | after_reply             2 correct
+key      | before_act              2 correct
+key      | before_act + after_act  2 correct
+key      | before_act + before_act 2 correct
+key      | late                    2 correct
+readback | after_act               2 correct
+readback | after_act + after_act   1 correct, 1 not reached
+readback | after_act + before_act  1 correct, 1 not reached
+readback | after_reply             2 correct
+readback | before_act              2 correct
+readback | before_act + after_act  2 correct
+readback | before_act + before_act 2 correct
+readback | late                    2 correct
+46 kills, 0 bad outcomes
+exit code 0
