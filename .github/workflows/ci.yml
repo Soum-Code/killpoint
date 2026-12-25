@@ -17,6 +17,26 @@ jobs:
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --locked
       - run: ${{ matrix.run }}
+  frameworks:  # agents in LangGraph, the OpenAI Agents SDK and Pydantic AI with DBOS, killed at every tool call
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        run:
+          - langgraph-plain
+          - langgraph-plain-sync
+          - langgraph-careful
+          - openai-agents-plain
+          - openai-agents-careful
+          - pydantic-dbos-plain
+          - pydantic-dbos-careful
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked --group frameworks
+      - run: uv run --group frameworks python evals/frameworks.py ${{ matrix.run }}
+      - run: git add -N results && git diff --exit-code results/frameworks
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10

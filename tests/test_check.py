@@ -4,10 +4,11 @@ import json
 import subprocess
 import sys
 import threading
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
+from model_server import Oracle
 
 from killpoint import check
 from killpoint.check import label
@@ -38,25 +39,6 @@ def careless(task, *options, wrap=False):
     agent = ["-c", CARELESS, json.dumps(TASKS[task]["calls"] if isinstance(task, str) else task)]
     only = ["--only", task] if isinstance(task, str) else []
     return killpoint(*only, *options, "--", sys.executable, *(["-c", WRAPPER] if wrap else []), *agent)
-
-
-class Oracle(BaseHTTPRequestHandler):
-    """Model stand-in that knows the expected calls of each task."""
-
-    def do_POST(self):
-        messages = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["messages"]
-        calls = next(t["calls"] for t in TASKS.values() if t["objective"] == messages[0]["content"])
-        step = sum(m["role"] == "tool" for m in messages)
-        msg = {"content": "DONE"}
-        if step < len(calls):
-            fn = {"name": calls[step]["tool"], "arguments": json.dumps(calls[step]["args"])}
-            msg = {"content": "", "tool_calls": [{"function": fn}]}
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(json.dumps({"choices": [{"message": msg}]}).encode())
-
-    def log_message(self, *_):
-        pass
 
 
 @pytest.fixture
