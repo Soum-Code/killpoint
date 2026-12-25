@@ -131,5 +131,10 @@ The runner kills only after the agent reports that it is blocked at the kill poi
 Crash testing of agents is not new, and this repo does not claim to be first. See arXiv 2611.23353, 2608.03836, 2603.20625
 (ACRFence), 2611.31554 and 2609.29095 (Limbo), and [UndoBench](https://github.com/tradertanmay/undobench). DESIGN.md states what differs.
 
-23 task objectives and all tool schemas are adapted from UndoBench (data CC BY 4.0), commit 4a25c4f. Details were added where an objective left an
+23 task objectives and all tool schemas are adapted from UndoBench, commit 4a25c4f. Details were added where an objective left an
 argument open. Expected calls, the service and the grading are this repo's own.
+
+## Licence
+
+[MIT](LICENSE) for this repo's own work. The UndoBench task objectives stay under CC BY 4.0 and its tool schemas under
+Apache 2.0: see the [notice](third_party/undobench/NOTICE.md).

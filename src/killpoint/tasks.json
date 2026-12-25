@@ -1,5 +1,5 @@
 {
- "source": "Objectives and tool schemas adapted from UndoBench (CC BY 4.0), commit 4a25c4f; see evals/build_tasks.py",
+ "source": "Objectives (CC BY 4.0) and tool schemas (Apache-2.0) adapted from UndoBench, commit 4a25c4f; see third_party/undobench",
  "tools": {
   "advance_opportunity_stage": {
    "schema": {

@@ -2,6 +2,8 @@
 name = "killpoint"
 version = "0.1.0"
 description = "Crash-and-resume test harness for AI agents whose tools have side effects"
+license = "MIT AND CC-BY-4.0 AND Apache-2.0"
+license-files = ["LICENSE", "third_party/undobench/*"]
 requires-python = ">=3.11"
 dependencies = ["fastapi>=0.115", "uvicorn>=0.30"]
 

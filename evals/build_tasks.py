@@ -2,7 +2,7 @@
 
 Usage: python evals/build_tasks.py <undobench checkout>
 
-Source: github.com/tradertanmay/undobench, commit 4a25c4f, artifacts CC BY 4.0. Objectives are quoted, with details
+Source: github.com/tradertanmay/undobench, commit 4a25c4f, licences in third_party/undobench. Objectives are quoted, with details
 added after "Details:" when the objective leaves a structured argument open. Selection rule, fixed before any run:
 every UndoBench task whose objective, with such details, fixes all structured arguments and needs no earlier output.
 The two OWN tasks need the same call twice on purpose; UndoBench has none.
@@ -268,7 +268,10 @@ def main(root: Path) -> None:
         for i, o, calls in T
     ]
     out = Path(__file__).parents[1] / "src/killpoint/tasks.json"
-    source = "Objectives and tool schemas adapted from UndoBench (CC BY 4.0), commit 4a25c4f; see evals/build_tasks.py"
+    source = (
+        "Objectives (CC BY 4.0) and tool schemas (Apache-2.0) adapted from UndoBench, commit 4a25c4f; "
+        "see third_party/undobench"
+    )
     out.write_text(
         json.dumps({"source": source, "tools": tools, "tasks": tasks}, indent=1) + "\n", "utf-8", newline="\n"
     )
