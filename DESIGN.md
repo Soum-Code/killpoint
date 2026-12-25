@@ -149,3 +149,11 @@ Again no live run was repeated and the raw rows are unchanged.
   the calls made in the run without a crash, and the table names the tool whose call was really killed.
 - A harmless repeat without a crash no longer excludes a task from crash testing.
 - The report no longer breaks on Windows when an agent prints characters that the pipe cannot encode.
+
+## Framework agents
+
+- One plain and one careful agent per framework, written from the documentation of the pinned version. Plain has the framework's persistence on.
+  Careful adds only what the documentation offers. LangGraph also ran with `durability="sync"`, since a reader would ask for it.
+- `durability="exit"` was left out: LangGraph's documentation says that it cannot recover from a crash of the process.
+- The model has fixed answers and gives each tool call a new ID, as a real model does. An ID that repeats would make a key look stable when it is not.
+- The outcome was open when the agents were written. No agent or task was changed after the full runs.

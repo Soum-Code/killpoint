@@ -1,0 +1,9 @@
+25 of 25 tasks done without a crash
+key      | after_act   7 correct
+key      | before_act  7 correct
+opaque   | after_act   15 stopped
+opaque   | before_act  15 stopped
+readback | after_act   20 correct
+readback | before_act  20 correct
+84 kills, 0 bad outcomes
+exit code 0

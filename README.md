@@ -15,6 +15,9 @@ What to do depends on the tool:
 | Ignores keys, but records each action | Save the decision, then look for it among the new records | 42 of 42 scripted kills correct |
 | Neither, such as a bare balance or an alert | Stop and ask a person | No repeats, but a person is needed every time |
 
+The same happens in agents built with LangGraph, the OpenAI Agents SDK and Pydantic AI with DBOS, unless you follow
+[their own advice](#three-real-frameworks). You can also [test your own agent](#test-your-own-agent).
+
 Two shortcuts fail:
 
 - **A key made from the call's content.** The restarted model rewords its text, so the key changes. At temperature 0.7, 20 of 28 calls
@@ -95,6 +98,35 @@ uv run killpoint --only RB-PAY-001 -- python examples/my_agent.py http://localho
 **Before you start:** killpoint only sees calls to `KILLPOINT_URL`. If your agent still holds real payment or mail tools, they really run, every
 time it starts. The simulated tools answer `{"status": "ok"}` and nothing else. The full set starts your agent about 190 times, so use `--only` first if
 the model costs money. `--workers` sets how many run at once (4) and `--timeout` the seconds per start (120).
+
+## Three real frameworks
+
+Does a framework that saves its state protect you? Not by itself. Each agent here ran all 25 tasks and was killed 84 times, once before and once
+after each call took effect. The model is a stand-in with fixed answers, so what fails is the resume and not the model.
+
+| Kills after the action (42 per agent) | Plain: state saved, tools just act | Careful: follows the table at the top |
+|---|---|---|
+| LangGraph 1.3.6 with its SQLite checkpointer | 21 harmful repeats, 21 harmless | 27 correct, 15 stopped for a person |
+| OpenAI Agents SDK 0.30.0 with SQLiteSession | 21 harmful repeats, 21 harmless | 27 correct, 15 stopped for a person |
+| Pydantic AI 2.84.0 with DBOS 3.9.0 on SQLite | 21 harmful repeats, 21 harmless | 27 correct, 15 stopped for a person |
+
+**These are not bugs in the frameworks.** Their documentation says that a step cut off by a crash can run again, and what to do about it:
+[LangGraph](https://docs.langchain.com/oss/python/langgraph/fault-tolerance),
+[OpenAI Agents SDK](https://openai.github.io/openai-agents-python/human_in_the_loop/) ("Recovering after a crash"),
+[DBOS](https://docs.dbos.dev/python/tutorials/workflow-tutorial). The runs show what happens if you skip that advice, and that following it works.
+
+- The rows are equal because all three repeat the one step that was cut off, and the tasks are the same. This is not a ranking.
+- LangGraph's stricter `durability="sync"` does not change the plain result. It saves the state sooner, but the action still comes before the save.
+- The careful versions save something before each call: LangGraph a checkpoint, the OpenAI SDK a `RunState` paused for an approval that the code
+  gives itself, DBOS a small step. The key is built from the run ID and the saved tool call ID.
+- `SQLiteSession` stores the conversation and is not made for crash recovery. Starting again on the same session was this repo's choice.
+- With a real model, an agent that asks again after the crash could also change its call, as in Result 2. That was not tested here.
+
+The agents are in [examples/frameworks](examples/frameworks) and the full output in [results/frameworks](results/frameworks). CI repeats all runs. To run one:
+
+```
+uv run --group frameworks python evals/frameworks.py langgraph-plain
+```
 
 ## Apply this to your agent
 
