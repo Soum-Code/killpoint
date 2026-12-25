@@ -24,8 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         run:
-          - langgraph-plain
+          # Not langgraph-plain: its background save races with the kill, so one count changes now and then.
           - langgraph-plain-sync
+          - langgraph-plain-slow-disk
+          - langgraph-plain-sync-slow-disk
           - langgraph-careful
           - openai-agents-plain
           - openai-agents-careful

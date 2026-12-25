@@ -17,6 +17,8 @@ from model_server import Oracle
 RUNS = {
     "langgraph-plain": ["langgraph_agent.py", "plain", "async"],  # async is LangGraph's default
     "langgraph-plain-sync": ["langgraph_agent.py", "plain", "sync"],
+    "langgraph-plain-slow-disk": ["../../evals/langgraph_slow_save.py", "plain", "async"],
+    "langgraph-plain-sync-slow-disk": ["../../evals/langgraph_slow_save.py", "plain", "sync"],
     "langgraph-careful": ["langgraph_agent.py", "careful", "sync"],
     "openai-agents-plain": ["openai_agents_agent.py", "plain"],
     "openai-agents-careful": ["openai_agents_agent.py", "careful"],
