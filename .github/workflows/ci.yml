@@ -29,6 +29,7 @@ jobs:
           - langgraph-plain-slow-disk
           - langgraph-plain-sync-slow-disk
           - langgraph-careful
+          - langgraph-careful-reused-ids
           - openai-agents-plain
           - openai-agents-careful
           - pydantic-dbos-plain

@@ -20,6 +20,11 @@ RUNS = {
     "langgraph-plain-slow-disk": ["../../evals/langgraph_slow_save.py", "plain", "async"],
     "langgraph-plain-sync-slow-disk": ["../../evals/langgraph_slow_save.py", "plain", "sync"],
     "langgraph-careful": ["langgraph_agent.py", "careful", "sync"],
+    "langgraph-careful-reused-ids": [
+        "langgraph_agent.py",
+        "careful",
+        "sync",
+    ],  # the model repeats its call IDs
     "openai-agents-plain": ["openai_agents_agent.py", "plain"],
     "openai-agents-careful": ["openai_agents_agent.py", "careful"],
     "pydantic-dbos-plain": ["pydantic_dbos_agent.py", "plain"],
@@ -32,7 +37,10 @@ def main(name: str, workers: str = "4") -> None:
     ThreadingHTTPServer.handle_error = lambda *_: None  # agents get killed, so their connections break
     server = ThreadingHTTPServer(("127.0.0.1", 0), Oracle)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    model = [f"http://127.0.0.1:{server.server_port}/v1", "oracle"]
+    model = [
+        f"http://127.0.0.1:{server.server_port}/v1",
+        "reused-ids" if name.endswith("reused-ids") else "oracle",
+    ]
     command = [sys.executable, "-m", "killpoint.check", "--workers", workers, "--"]
     command += [sys.executable, str(AGENTS / agent), *options, *model]
     p = subprocess.run(command, check=False, stdout=subprocess.PIPE, text=True)

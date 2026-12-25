@@ -161,3 +161,6 @@ Again no live run was repeated and the raw rows are unchanged.
   saves in the background, so the save was probably not finished. 204 more such kills at normal speed did not show it again. With one second added to each save, all
   of them did, and none with `sync`. The slow-disk runs were added because of this, after the first results. CI does not compare the plain
   run at normal speed, because it depends on this race.
+- A sixth independent review corrected the framework section. The OpenAI agent asks the model again and does not repeat a saved call. The careful
+  LangGraph key used only the call ID, which loses an intended repeat if a provider reuses IDs: the key now has the position too, and
+  a run with reused IDs tests it. The careful OpenAI agent stopped for a person even when the session already held the result: it now goes on.

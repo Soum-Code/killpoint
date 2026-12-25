@@ -52,6 +52,7 @@ async def call_tool_once(name: str, args: dict, key: str, before: dict) -> dict:
     if before["process"] != PROCESS:  # recovered: the call may have been made already
         if INFO["support"][name] == "opaque":
             raise OutcomeUnknown(f"{name} {args}")
+        # A real service also needs a wait before the look, until the old request can no longer arrive.
         if INFO["support"][name] == "readback" and args in (await request("GET", name))[before["seen"] :]:
             return {"status": "ok"}
     return await request("POST", name, json=args, headers={"Idempotency-Key": key})

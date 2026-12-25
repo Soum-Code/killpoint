@@ -49,10 +49,13 @@ def make_tool(spec):
         return http.post(f"{URL}/tools/{name}", json=args).raise_for_status().text
 
     def careful(runtime: ToolRuntime, **args):
-        call_id = runtime.tool_call_id  # part of the saved AI message, so the same after a restart
+        # Both parts are in the saved state, so the same after a restart. Some model providers reuse call IDs,
+        # so the ID alone would make a second, intended refund look like a retry of the first.
+        call_id = f"{len(runtime.state['messages'])}:{runtime.tool_call_id}"
         if call_id in runtime.config["configurable"]["in_doubt"]:
             if support[name] == "opaque":
                 interrupt(f"cannot know whether this happened: {name} {args}")
+            # A real service also needs a wait before the look, until the old request can no longer arrive.
             if support[name] == "readback" and args in get(f"tools/{name}")[runtime.state["seen"] :]:
                 return '{"status": "ok"}'  # it did happen
         key = {"Idempotency-Key": f"{RUN_ID}:{call_id}"}
@@ -104,7 +107,7 @@ with SqliteSaver.from_conn_string(str(Path(os.environ["KILLPOINT_STATE"]) / "che
     if CAREFUL:
         crashed = "tools" in saved.next
         calls = saved.values["messages"][-1].tool_calls if crashed else []
-        config["configurable"]["in_doubt"] = [c["id"] for c in calls]
+        config["configurable"]["in_doubt"] = [f"{len(saved.values['messages'])}:{c['id']}" for c in calls]
     print("start:", saved.next, saved.metadata and saved.metadata["step"], flush=True)
     result = graph.invoke(start, config, durability=DURABILITY)
 

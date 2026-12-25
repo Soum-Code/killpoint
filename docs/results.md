@@ -110,7 +110,7 @@ The published runs used Ollama 0.40.25 on T4s with a 4,096-token context and the
 
 - The tools are simulated. No real payment, mail or cloud service was tested.
 - Kills hit the agent process only. The tool service, disk and network do not fail here.
-- The published results are for one agent, one call at a time, short tasks (one or two calls), and small open models (7B to 14B).
+- Results 1 and 2 are for one agent, one call at a time, short tasks (one or two calls), and small open models (7B to 14B).
 - The service commits an effect before it replies and can be queried at once. A real one may lag, or commit after the crash, and read-back would then miss effects.
 - Read-back here is easier than in real life. The service returns an exact log of this run's calls. If someone else makes an identical
   call while the agent is down, the guard takes it for its own and skips the work (there is a test that shows this).

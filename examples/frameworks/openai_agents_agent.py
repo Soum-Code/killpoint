@@ -3,6 +3,7 @@
 plain    SQLiteSession, tools that just act. After a restart it runs again on the same session.
 careful  Also saves the SDK's RunState before each tool call: every tool needs approval, the code approves it itself.
          A retry then has the same tool call ID (used in the Idempotency-Key) and the same arguments.
+         This needs a model provider that never uses a call ID twice in one run. The SDK relies on that too.
 """
 
 import asyncio
@@ -90,17 +91,19 @@ async def main():
     session = SQLiteSession(RUN_ID, STATE / "session.db")
     fresh = {"context": {"seen": 0}}  # app context: saved inside the RunState
 
-    if CAREFUL and SAVED.exists():  # we crashed around the call that this state approved
-        todo = await RunState.from_string(agent, SAVED.read_text("utf-8"))
-        fresh = {}  # the saved state brings its own context
-        call = todo.get_interruptions()[0]
+    items = await session.get_items()
+    finished = {i["call_id"] for i in items if i.get("type") == "function_call_output"}
+    saved = await RunState.from_string(agent, SAVED.read_text("utf-8")) if SAVED.exists() else None
+    call = saved.get_interruptions()[0] if saved else None
+    if call and call.call_id not in finished:  # we crashed around the call that this state approved
+        todo, fresh = saved, {}  # the saved state brings its own context
         if SUPPORT[call.name] == "opaque":
             print("cannot know whether this happened:", call.name, call.arguments)
             return 3  # ask a person
         RETRIED.add(call.call_id)
     else:
         # After a crash the session already holds the task, so nothing new is said.
-        todo = [] if await session.get_items() else os.environ["KILLPOINT_OBJECTIVE"]
+        todo = [] if items else os.environ["KILLPOINT_OBJECTIVE"]
 
     while True:
         result = await Runner.run(agent, todo, session=session, **fresh)

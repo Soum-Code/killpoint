@@ -87,17 +87,22 @@ The wait and the expiry check are advice. killpoint does not test them.
 Each agent ran all 25 tasks and was killed 84 times, once before and once after every action. "Plain" has the framework's state saving on
 and tools that just act. The model is a stand-in with fixed answers, so what fails is the resume and not the model.
 
-**These are not framework bugs.** The documentation says that a step cut off by a crash can run again, and what to do about it:
+**These are not framework bugs.** Their documentation says that a step cut off by a crash can run again, and what to do about it:
 [LangGraph](https://docs.langchain.com/oss/python/langgraph/fault-tolerance),
 [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/human_in_the_loop/) ("Recovering after a crash"),
-[DBOS](https://docs.dbos.dev/python/tutorials/workflow-tutorial). The runs show what happens if you skip that advice, and that following it works.
+[Pydantic AI with DBOS](https://ai.pydantic.dev/durable_execution/dbos/) ("Tools with Side Effects"). The runs show what happens if you skip that
+advice. Following it repeated and lost nothing here. The price: the careful agents also stopped in 15 of the 42 kills *before* an action, when nothing had happened yet.
 
-- **This is not a ranking.** The rows are equal because all three repeat the one step that was cut off, and the tasks are the same.
+- **This is not a ranking.** The rows are equal because the tasks and the model's answers are the same.
+- **What repeats differs.** LangGraph and DBOS send the saved call again. The OpenAI agent's session held only the user's message, so it asks the
+  model again. A real model could then change the call, as in the [live results](docs/results.md#result-2-a-live-model-decides-again).
 - **LangGraph's default mode can also repeat a finished step.** It saves in the background. With a slow disk (one second per save), all 17
   agents killed just before their second action did the first one again, 6 of them harmfully. With `durability="sync"` none did. At normal speed
   this was seen once. `sync` does not help with the step that was cut off.
 - **The careful agents save something before each call.** LangGraph saves a checkpoint, the OpenAI SDK a `RunState` paused for an approval that the
-  code gives itself, and DBOS a small step. The key is built from the run ID and the saved tool call ID.
+  code gives itself, and DBOS a small step. The key is the run ID, the saved position in the run and the tool call ID. The ID alone is not enough, because some
+  model providers reuse IDs. The OpenAI agent uses only the ID, since the SDK itself needs unique ones.
+- **They do not wait for late requests** before they look at the records. A real service needs that.
 - `SQLiteSession` stores the conversation and is not made for crash recovery. Starting again on the same session was this repo's choice.
 
 Versions: LangGraph 1.3.6 with its SQLite checkpointer, OpenAI Agents SDK 0.30.0, Pydantic AI 2.84.0 with DBOS 3.9.0 on SQLite.
@@ -113,7 +118,7 @@ uv run --group frameworks python evals/frameworks.py langgraph-plain
 |---|---|---|
 | [Scripted decisions](docs/results.md#result-1-scripted-decisions) | 1,680 kills, 4 guards | Which guard fails with which kind of tool |
 | [Live models](docs/results.md#result-2-a-live-model-decides-again) | 5,317 kills, 3 models (7B to 14B) | What changes when the model decides again |
-| [Real frameworks](#three-real-frameworks) | 756 kills, 3 frameworks | What a framework's own state saving covers |
+| [Real frameworks](#three-real-frameworks) | 840 kills, 3 frameworks | What a framework's own state saving covers |
 
 CI repeats the scripted runs and all but one of the framework runs (the plain LangGraph one depends on timing), and recomputes the live numbers from the raw rows.
 

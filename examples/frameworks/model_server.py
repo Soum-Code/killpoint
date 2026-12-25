@@ -20,9 +20,9 @@ class Oracle(BaseHTTPRequestHandler):
         step = sum(m["role"] == "tool" for m in messages)
         msg, finish = {"role": "assistant", "content": "DONE"}, "stop"
         if step < len(calls):
-            tool_calls = [  # new IDs each time, like a real model
+            tool_calls = [  # new IDs each time, unless asked to act like a provider that reuses them
                 {
-                    "id": f"call_{uuid.uuid4().hex}",
+                    "id": "call_0" if body["model"] == "reused-ids" else f"call_{uuid.uuid4().hex}",
                     "type": "function",
                     "function": {"name": c["tool"], "arguments": json.dumps(c["args"])},
                 }
