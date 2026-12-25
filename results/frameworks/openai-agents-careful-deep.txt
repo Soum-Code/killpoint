@@ -8,12 +8,12 @@ key      | before_act + after_act  7 correct
 key      | before_act + before_act 7 correct
 key      | late                    7 correct
 opaque   | after_act               15 stopped
-opaque   | after_act + after_act   15 not reached
-opaque   | after_act + before_act  15 not reached
-opaque   | after_reply             14 correct, 1 stopped
+opaque   | after_act + after_act   15 stopped
+opaque   | after_act + before_act  15 stopped
+opaque   | after_reply             15 correct
 opaque   | before_act              15 stopped
-opaque   | before_act + after_act  15 not reached
-opaque   | before_act + before_act 15 not reached
+opaque   | before_act + after_act  15 stopped
+opaque   | before_act + before_act 15 stopped
 opaque   | late                    15 stopped
 readback | after_act               20 correct
 readback | after_act + after_act   10 not reached, 6 correct, 4 stopped

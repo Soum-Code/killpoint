@@ -2,7 +2,7 @@
 key      | after_act               4 repeated, 3 harmless repeat
 key      | after_act + after_act   4 repeated, 3 harmless repeat
 key      | after_act + before_act  4 repeated, 3 harmless repeat
-key      | after_reply             6 correct, 1 repeated
+key      | after_reply             7 correct
 key      | before_act              7 correct
 key      | before_act + after_act  4 repeated, 3 harmless repeat
 key      | before_act + before_act 7 correct
@@ -10,7 +10,7 @@ key      | late                    4 repeated, 3 harmless repeat
 opaque   | after_act               15 repeated
 opaque   | after_act + after_act   15 repeated
 opaque   | after_act + before_act  15 repeated
-opaque   | after_reply             13 correct, 2 repeated
+opaque   | after_reply             14 correct, 1 repeated
 opaque   | before_act              15 correct
 opaque   | before_act + after_act  15 repeated
 opaque   | before_act + before_act 15 correct
@@ -18,10 +18,10 @@ opaque   | late                    15 repeated
 readback | after_act               18 harmless repeat, 2 repeated
 readback | after_act + after_act   18 harmless repeat, 2 repeated
 readback | after_act + before_act  18 harmless repeat, 2 repeated
-readback | after_reply             19 correct, 1 repeated
+readback | after_reply             19 correct, 1 harmless repeat
 readback | before_act              20 correct
 readback | before_act + after_act  18 harmless repeat, 2 repeated
 readback | before_act + before_act 20 correct
 readback | late                    18 harmless repeat, 2 repeated
-504 kills, 109 bad outcomes
+504 kills, 106 bad outcomes
 exit code 1
